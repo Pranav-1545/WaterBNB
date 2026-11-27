@@ -1,0 +1,35 @@
+{
+ "attach_files": "",
+ "attach_print": 0,
+ "channel": "Email",
+ "condition": "doc.status == \"Rejected\"",
+ "condition_type": "Python",
+ "creation": "2026-11-26 13:19:42.993218",
+ "days_in_advance": 0,
+ "docstatus": 0,
+ "doctype": "Notification",
+ "document_type": "Booking",
+ "email_template": "WaterBNB Booking Rejected",
+ "enabled": 1,
+ "event": "Value Change",
+ "idx": 0,
+ "is_standard": 1,
+ "message": "Add your message here",
+ "message_type": "HTML",
+ "minutes_offset": 0,
+ "modified": "2026-11-26 15:06:46.088339",
+ "modified_by": "Administrator",
+ "module": "WaterBNB",
+ "name": "Booking Rejected Email",
+ "notification_type": "Alert",
+ "owner": "Administrator",
+ "recipients": [
+  {
+   "receiver_by_document_field": "customer"
+  }
+ ],
+ "send_system_notification": 0,
+ "send_to_all_assignees": 0,
+ "subject": "Update on your WaterBNB booking",
+ "value_changed": "status"
+}

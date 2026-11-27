@@ -67,7 +67,7 @@ app_license = "mit"
 # ----------
 
 # application home page (will override Website Settings)
-# home_page = "login"
+home_page = "properties"
 
 # website user home page (by Role)
 # role_home_page = {
@@ -279,3 +279,32 @@ app_license = "mit"
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
 
+# =========================================================
+# GLOBAL WEBSITE ASSETS
+# =========================================================
+
+# WaterBNB global website styling layer
+web_include_css = "/assets/waterbnb/css/waterbnb-global.css"
+
+
+# =========================================================
+# DOCUMENT EVENTS
+# =========================================================
+
+doc_events = {
+    "Property Listing": {
+        "after_insert": "waterbnb.host.promote_listing_owner_to_host"
+    },
+    "User": {
+        "after_insert": "waterbnb.user_hooks.assign_waterbnb_role"
+    }
+}
+
+# WaterBNB post-stay booking completion and review invitations
+scheduler_events = {
+    "cron": {
+        "* * * * *": [
+            "waterbnb.tasks.process_completed_bookings"
+        ]
+    }
+}

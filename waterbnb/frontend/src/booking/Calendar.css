@@ -1,0 +1,81 @@
+/* WaterBNB booking calendar — responsive styling only */
+.booking-calendar {
+    width: 100%;
+    min-width: 0;
+    color: #202020;
+    font-family: inherit;
+}
+.booking-calendar-header {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+.booking-calendar-month { min-width: 0; font-size: 17px; font-weight: 700; text-align: center; }
+.booking-calendar-nav {
+    display: inline-flex;
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #e8e8e8;
+    border-radius: 50%;
+    background: white;
+    color: #21845a;
+    font-size: 24px;
+    cursor: pointer;
+    transition: .2s ease;
+}
+.booking-calendar-nav:hover { background: #21845a; color: white; border-color: #21845a; }
+.booking-calendar-grid {
+    display: grid;
+    width: 100%;
+    min-width: 0;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 7px;
+}
+.booking-calendar-weekday { min-width: 0; text-align: center; color: #7b887f; font-size: 11px; font-weight: 700; padding: 8px 0; }
+.booking-calendar-empty { min-width: 0; height: 44px; }
+.booking-calendar-day {
+    width: 100%;
+    min-width: 0;
+    height: 44px;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 11px;
+    background: transparent;
+    color: #242424;
+    font-size: 13px;
+    cursor: pointer;
+    transition: .18s ease;
+}
+.booking-calendar-day:hover:not(:disabled) { border-color: #21845a; background: #f1f8f4; color: #176b47; }
+.booking-calendar-day:disabled { cursor: not-allowed; }
+.booking-calendar-unavailable { color: #b7b7b7; text-decoration: line-through; background: #f5f5f5; }
+.booking-calendar-requested { background: #fff4df; color: #a16c10; }
+.booking-calendar-checkin, .booking-calendar-checkout { background: #21845a !important; border-color: #21845a !important; color: white !important; border-radius: 11px; font-weight: 750; }
+.booking-calendar-checkin:hover, .booking-calendar-checkout:hover { background: #176b47 !important; }
+.booking-calendar-range { background: #e6f3eb; border-radius: 10px; color: #176b47; }
+.booking-calendar-legend { display: flex; flex-wrap: wrap; gap: 12px 18px; margin-top: 22px; font-size: 12px; color: #777; }
+.booking-calendar-legend span { display: flex; align-items: center; gap: 7px; }
+.booking-calendar-legend i { display: inline-block; width: 11px; height: 11px; flex: 0 0 11px; border-radius: 3px; }
+.legend-available { background: white; border: 1px solid #b8c9be; }
+.legend-booked { background: #ddd; }
+.legend-requested { background: #ffdf9e; }
+@media (max-width: 600px) {
+    .booking-calendar-header { margin-bottom: 16px; }
+    .booking-calendar-month { font-size: 15px; }
+    .booking-calendar-grid { gap: 4px; }
+    .booking-calendar-weekday { font-size: 10px; padding: 6px 0; }
+    .booking-calendar-empty { height: 38px; }
+    .booking-calendar-day { height: clamp(34px, 8.5vw, 40px); border-radius: 8px; font-size: 12px; }
+    .booking-calendar-legend { gap: 10px 12px; margin-top: 18px; font-size: 11px; }
+}
+@media (max-width: 360px) {
+    .booking-calendar-grid { gap: 3px; }
+    .booking-calendar-day { height: 34px; }
+    .booking-calendar-nav { flex-basis: 34px; width: 34px; height: 34px; }
+}

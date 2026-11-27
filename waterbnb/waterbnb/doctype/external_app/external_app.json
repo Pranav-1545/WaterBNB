@@ -1,0 +1,75 @@
+{
+  "doctype": "DocType",
+  "name": "External App",
+  "module": "WaterBNB",
+  "custom": 0,
+  "is_submittable": 0,
+  "autoname": "field:app_id",
+  "title_field": "app_name",
+  "search_fields": "app_name,app_id",
+  "fields": [
+    {
+      "fieldname": "app_id",
+      "label": "App ID",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "unique": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "app_name",
+      "label": "App Name",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "description",
+      "label": "Description",
+      "fieldtype": "Small Text"
+    },
+    {
+      "fieldname": "app_url",
+      "label": "Application URL",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "icon",
+      "label": "Icon",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "category",
+      "label": "Category",
+      "fieldtype": "Select",
+      "options": "Channel Manager\nProperty Management\nAnalytics\nOther",
+      "default": "Other"
+    },
+    {
+      "fieldname": "enabled",
+      "label": "Enabled",
+      "fieldtype": "Check",
+      "default": 1
+    },
+    {
+      "fieldname": "supports_property_mapping",
+      "label": "Supports Property Mapping",
+      "fieldtype": "Check",
+      "default": 1
+    },
+    {
+      "fieldname": "integration_notes",
+      "label": "Integration Notes",
+      "fieldtype": "Small Text"
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1
+    }
+  ]
+}

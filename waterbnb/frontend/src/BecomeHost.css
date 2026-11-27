@@ -1,0 +1,1243 @@
+
+/* =====================================================
+   WATERBNB HOST ONBOARDING
+   Clean white + forest green
+===================================================== */
+
+.waterbnb-host-page {
+    --wh-green: #176b45;
+    --wh-green-dark: #115438;
+    --wh-green-light: #eaf4ed;
+    --wh-text: #25332a;
+    --wh-muted: #77837b;
+    --wh-border: #e4ebe6;
+
+    min-height: 100vh;
+    background: #f8faf8;
+    color: var(--wh-text);
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* Header */
+
+.wh-header {
+    height: 76px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #ffffff;
+    border-bottom: 1px solid var(--wh-border);
+}
+
+.wh-brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    text-decoration: none;
+    color: var(--wh-green-dark);
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.wh-brand-mark {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    background: var(--wh-green);
+    color: white;
+    font-size: 20px;
+}
+
+.wh-exit {
+    color: var(--wh-muted);
+    text-decoration: none;
+    font-size: 13px;
+    padding: 10px 14px;
+    border: 1px solid var(--wh-border);
+    border-radius: 8px;
+    transition: 0.15s;
+}
+
+.wh-exit:hover {
+    color: var(--wh-green);
+    border-color: #bdd6c6;
+    background: #f5faf6;
+}
+
+/* Main */
+
+.wh-main {
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 45px 24px 60px;
+}
+
+.wh-intro {
+    margin-bottom: 35px;
+}
+
+.wh-eyebrow {
+    color: var(--wh-green);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 14px;
+}
+
+.wh-intro h1 {
+    margin: 0;
+    color: #21392b;
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: -1px;
+}
+
+.wh-intro p {
+    margin-top: 12px;
+    color: var(--wh-muted);
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* Progress */
+
+.wh-progress {
+    margin-bottom: 26px;
+}
+
+.wh-progress-top {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    color: var(--wh-muted);
+    font-size: 12px;
+}
+
+.wh-progress-top span:last-child {
+    color: var(--wh-green);
+    font-weight: 600;
+}
+
+.wh-progress-track {
+    height: 5px;
+    width: 100%;
+    background: #e5ece7;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.wh-progress-fill {
+    height: 100%;
+    background: var(--wh-green);
+    border-radius: 10px;
+    transition: width 0.25s ease;
+}
+
+.wh-step-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 12px;
+}
+
+.wh-step-labels span {
+    font-size: 11px;
+    color: #a1aaa4;
+}
+
+.wh-step-labels .wh-step-active {
+    color: var(--wh-green);
+    font-weight: 600;
+}
+
+/* Form card */
+
+.wh-card {
+    background: white;
+    border: 1px solid var(--wh-border);
+    border-radius: 14px;
+    box-shadow: 0 2px 8px rgba(25, 55, 35, 0.025);
+    overflow: hidden;
+}
+
+.wh-step-content {
+    padding: 32px;
+    min-height: 380px;
+}
+
+.wh-section-heading {
+    margin-bottom: 30px;
+}
+
+.wh-section-heading h2 {
+    font-size: 22px;
+    color: var(--wh-text);
+    margin: 0;
+    font-weight: 650;
+    letter-spacing: -0.4px;
+}
+
+.wh-section-heading p {
+    margin-top: 8px;
+    color: var(--wh-muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Fields */
+
+.wh-field {
+    margin-bottom: 24px;
+}
+
+.wh-field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 9px;
+    color: #34443a;
+}
+
+.wh-field label span {
+    color: #d65b5b;
+}
+
+.wh-field input,
+.wh-field textarea {
+    width: 100%;
+    border: 1px solid #dfe8e2;
+    border-radius: 9px;
+    padding: 12px 13px;
+    color: var(--wh-text);
+    background: white;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.wh-field input {
+    height: 46px;
+}
+
+.wh-field textarea {
+    resize: vertical;
+    line-height: 1.6;
+    min-height: 110px;
+}
+
+.wh-field input:focus,
+.wh-field textarea:focus {
+    border-color: #68a681;
+    box-shadow: 0 0 0 3px rgba(23, 107, 69, 0.07);
+}
+
+.wh-field input::placeholder,
+.wh-field textarea::placeholder {
+    color: #a2ada5;
+}
+
+.wh-field small {
+    display: block;
+    color: var(--wh-muted);
+    margin-top: 8px;
+    font-size: 11px;
+}
+
+/* Property selection */
+
+.wh-property-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.wh-property-option {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 13px;
+    padding: 17px;
+    min-height: 105px;
+    border: 1px solid var(--wh-border);
+    border-radius: 10px;
+    background: white;
+    color: var(--wh-text);
+    font-size: 13px;
+    font-weight: 500;
+    text-align: left;
+    transition: 0.15s;
+}
+
+.wh-property-option:hover {
+    border-color: #b4d0be;
+    background: #fbfdfb;
+}
+
+.wh-property-option.selected {
+    border: 1.5px solid var(--wh-green);
+    background: #f1f8f3;
+    color: var(--wh-green-dark);
+}
+
+.wh-type-icon {
+    font-size: 23px;
+}
+
+/* Booking options */
+
+.wh-choice-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.wh-choice {
+    padding: 13px;
+    border: 1px solid var(--wh-border);
+    border-radius: 9px;
+    background: white;
+    color: #536057;
+    text-align: left;
+    font-size: 12px;
+    transition: 0.15s;
+}
+
+.wh-choice:hover {
+    border-color: #b4d0be;
+}
+
+.wh-choice.selected {
+    background: var(--wh-green-light);
+    color: var(--wh-green-dark);
+    border-color: var(--wh-green);
+    font-weight: 600;
+}
+
+/* Counters */
+
+.wh-counter {
+    width: 150px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px solid var(--wh-border);
+    border-radius: 9px;
+    padding: 5px;
+}
+
+.wh-counter button {
+    width: 32px;
+    height: 32px;
+    background: #f3f7f4;
+    border: none;
+    border-radius: 7px;
+    color: var(--wh-green);
+    font-size: 20px;
+}
+
+.wh-counter span {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.wh-number-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+/* Map placeholder */
+
+.wh-location-placeholder {
+    padding: 25px;
+    text-align: center;
+    background: #f7faf8;
+    border: 1px dashed #cbdcd0;
+    border-radius: 11px;
+    margin-top: 25px;
+}
+
+.wh-location-icon {
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.wh-location-placeholder strong {
+    display: block;
+    font-size: 13px;
+}
+
+.wh-location-placeholder p {
+    margin: 7px 0 0;
+    font-size: 12px;
+    color: var(--wh-muted);
+}
+
+/* Amenities */
+
+.wh-amenities-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 11px;
+}
+
+.wh-amenity {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 47px;
+    padding: 10px 12px;
+    border: 1px solid var(--wh-border);
+    border-radius: 9px;
+    background: white;
+    color: #4b594f;
+    text-align: left;
+    font-size: 12px;
+    transition: 0.15s;
+}
+
+.wh-amenity:hover {
+    border-color: #b4d0be;
+    background: #fbfdfb;
+}
+
+.wh-amenity > span {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f1f5f2;
+    color: #708077;
+    font-size: 13px;
+}
+
+.wh-amenity.selected {
+    background: #f1f8f3;
+    border-color: #83b495;
+    color: var(--wh-green-dark);
+}
+
+.wh-amenity.selected > span {
+    background: var(--wh-green);
+    color: white;
+}
+
+.wh-selected-count {
+    margin-top: 18px;
+    color: var(--wh-green);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Photo section */
+
+.wh-photo-placeholder {
+    padding: 38px 20px;
+    text-align: center;
+    border: 1px dashed #cbdcd0;
+    border-radius: 11px;
+    background: #f9fbf9;
+}
+
+.wh-photo-icon {
+    font-size: 32px;
+    color: var(--wh-green);
+}
+
+.wh-photo-placeholder h3 {
+    font-size: 15px;
+    margin: 12px 0 8px;
+}
+
+.wh-photo-placeholder p {
+    color: var(--wh-muted);
+    font-size: 12px;
+    margin-bottom: 18px;
+}
+
+.wh-upload-button {
+    padding: 10px 16px;
+    background: white;
+    color: var(--wh-green);
+    border: 1px solid #bcd5c5;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.wh-upload-button:hover {
+    background: var(--wh-green-light);
+}
+/* Photo preview gallery */
+.wh-photo-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 24px;
+}
+
+.wh-photo-item {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: 14px;
+    background: #f1f1f1;
+}
+
+.wh-photo-preview {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.wh-photo-remove {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.wh-photo-remove:hover {
+    background: #d93636;
+    transform: scale(1.08);
+}
+
+/* Responsive gallery */
+@media (max-width: 768px) {
+    .wh-photo-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+}
+
+/* Summary */
+
+.wh-summary {
+    margin-top: 30px;
+    padding: 20px;
+    background: #f8faf8;
+    border: 1px solid var(--wh-border);
+    border-radius: 10px;
+}
+
+.wh-summary h3 {
+    margin: 0 0 15px;
+    font-size: 14px;
+}
+
+.wh-summary > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 10px 0;
+    border-bottom: 1px solid #e8eee9;
+    font-size: 12px;
+}
+
+.wh-summary > div:last-child {
+    border-bottom: none;
+}
+
+.wh-summary > div span {
+    color: var(--wh-muted);
+}
+
+.wh-summary > div strong {
+    text-align: right;
+    font-weight: 600;
+}
+
+.wh-price-field {
+    margin-top: 25px;
+}
+
+/* Footer */
+
+.wh-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 32px;
+    border-top: 1px solid var(--wh-border);
+    background: #ffffff;
+}
+
+.wh-back-button {
+    border: none;
+    background: transparent;
+    color: #59675e;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 11px 8px;
+}
+
+.wh-back-button:hover {
+    color: var(--wh-green);
+}
+
+.wh-next-button {
+    min-width: 135px;
+    display: inline-flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 12px 17px;
+    border: 1px solid var(--wh-green);
+    border-radius: 9px;
+    background: var(--wh-green);
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.15s;
+}
+
+.wh-next-button:hover {
+    background: var(--wh-green-dark);
+}
+
+.wh-next-button span {
+    font-size: 16px;
+}
+
+/* Bottom */
+
+.wh-bottom-note {
+    text-align: center;
+    color: #89958d;
+    font-size: 11px;
+    margin-top: 22px;
+}
+
+/* Responsive */
+
+@media (max-width: 650px) {
+    .wh-header {
+        height: 65px;
+        padding: 0 18px;
+    }
+
+    .wh-brand {
+        font-size: 16px;
+    }
+
+    .wh-main {
+        padding: 28px 14px 40px;
+    }
+
+    .wh-intro h1 {
+        font-size: 27px;
+    }
+
+    .wh-step-content {
+        padding: 22px 18px;
+    }
+
+    .wh-property-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .wh-amenities-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .wh-footer {
+        padding: 17px 18px;
+    }
+
+    .wh-step-labels span {
+        font-size: 9px;
+    }
+
+}
+
+/* State and City dropdowns */
+.wh-field select {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid #dcded9;
+    border-radius: 12px;
+    background-color: #ffffff;
+    color: #222;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.wh-field select:focus {
+    border-color: #426b50;
+    box-shadow: 0 0 0 3px rgba(66, 107, 80, 0.1);
+}
+
+.wh-field select:disabled {
+    background-color: #f5f6f4;
+    color: #888;
+    cursor: not-allowed;
+}
+
+/* API errors */
+.wh-error {
+    color: #b42318;
+    font-size: 13px;
+    margin-top: 7px;
+    line-height: 1.5;
+}
+
+/* Photo list */
+.wh-photo-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.wh-photo-item > span:nth-child(2) {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Remove photo */
+.wh-photo-item button {
+    flex-shrink: 0;
+    border: none;
+    background: transparent;
+    color: #777;
+    font-size: 16px;
+    cursor: pointer;
+    padding: 5px 8px;
+    border-radius: 6px;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.wh-photo-item button:hover {
+    background: #fff0f0;
+    color: #b42318;
+}
+
+/* =====================================================
+   Leaflet property location picker
+===================================================== */
+.wh-map-section {
+    margin-top: 26px;
+    border: 1px solid var(--wh-border);
+    border-radius: 13px;
+    padding: 16px;
+    background: #fff;
+}
+.wh-map-heading { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:14px; }
+.wh-map-heading strong { font-size:14px; color:var(--wh-text); }
+.wh-map-heading p { margin:6px 0 0; color:var(--wh-muted); font-size:12px; line-height:1.5; }
+.wh-map-badge { white-space:nowrap; background:#f1f7f2; color:var(--wh-green); padding:6px 9px; border-radius:999px; font-size:10px; font-weight:600; }
+.wh-map-search { display:flex; gap:8px; margin-bottom:12px; }
+.wh-map-search input { min-width:0; flex:1; height:42px; padding:10px 12px; border:1px solid #dfe8e2; border-radius:8px; font-size:12px; outline:none; }
+.wh-map-search input:focus { border-color:#68a681; box-shadow:0 0 0 3px rgba(23,107,69,.07); }
+.wh-map-search button { border:1px solid var(--wh-green); background:var(--wh-green); color:#fff; border-radius:8px; padding:0 13px; font-size:12px; font-weight:600; cursor:pointer; }
+.wh-map-search button:disabled { opacity:.65; cursor:wait; }
+.wh-map-error { margin:0 0 10px; }
+.wh-leaflet-map { width:100%; height:340px; overflow:hidden; border-radius:10px; border:1px solid #e1e8e2; z-index:0; }
+.wh-leaflet-map .leaflet-container { width:100%; height:100%; font-family:inherit; }
+.wh-map-instructions { display:flex; gap:8px; align-items:flex-start; margin-top:11px; color:var(--wh-muted); font-size:11px; line-height:1.5; }
+.wh-coordinate-display { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:12px; padding:10px 12px; border-radius:8px; background:#f7faf8; font-size:11px; color:var(--wh-muted); }
+.wh-coordinate-display strong { color:var(--wh-text); font-family:monospace; margin-left:4px; }
+.wh-coordinate-display button { margin-left:auto; border:0; background:transparent; color:#b42318; font-size:11px; cursor:pointer; }
+@media (max-width:650px) {
+  .wh-map-section { padding:12px; }
+  .wh-map-search { flex-direction:column; }
+  .wh-map-search button { min-height:40px; }
+  .wh-leaflet-map { height:290px; }
+  .wh-coordinate-display button { margin-left:0; }
+}
+
+
+/* Location search, autocomplete, and manual map selection */
+.wh-location-search-section {
+    position: relative;
+    margin: 8px 0 26px;
+}
+
+
+.wh-location-search-field {
+    margin-bottom: 18px;
+}
+
+
+.wh-location-search-wrap {
+    position: relative;
+    display: flex;
+    gap: 9px;
+}
+
+
+.wh-location-search-wrap input {
+    flex: 1;
+    min-width: 0;
+    height: 46px;
+    padding: 0 14px;
+    border: 1px solid #dfe8e2;
+    border-radius: 10px;
+    background: #fff;
+    color: var(--wh-text);
+    font-size: 14px;
+    outline: none;
+}
+
+
+.wh-location-search-wrap input:focus {
+    border-color: #68a681;
+    box-shadow: 0 0 0 3px rgba(23, 107, 69, .08);
+}
+
+
+.wh-location-search-wrap > button {
+    flex-shrink: 0;
+    padding: 0 18px;
+    border: 1px solid var(--wh-green);
+    border-radius: 10px;
+    background: var(--wh-green);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+
+.wh-location-search-wrap > button:disabled {
+    opacity: .65;
+    cursor: wait;
+}
+
+
+.wh-location-suggestions {
+    position: absolute;
+    top: calc(100% + 5px);
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    max-height: 300px;
+    overflow-y: auto;
+    background: #fff;
+    border: 1px solid #dfe8e2;
+    border-radius: 10px;
+    box-shadow: 0 10px 24px rgba(23, 45, 31, .12);
+}
+
+
+.wh-location-suggestion {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    text-align: left;
+    border: 0;
+    border-bottom: 1px solid #edf1ee;
+    background: #fff;
+    cursor: pointer;
+}
+
+
+.wh-location-suggestion:last-child {
+    border-bottom: 0;
+}
+
+
+.wh-location-suggestion:hover,
+.wh-location-suggestion:focus {
+    background: #f5faf6;
+    outline: none;
+}
+
+
+.wh-suggestion-icon {
+    width: 30px;
+    height: 30px;
+    flex: 0 0 30px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #eaf4ed;
+    color: var(--wh-green);
+    font-size: 17px;
+}
+
+
+.wh-suggestion-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 3px;
+}
+
+
+.wh-suggestion-text strong {
+    color: var(--wh-text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+.wh-suggestion-text small {
+    color: var(--wh-muted);
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+
+.wh-select-map-action {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 15px 16px;
+    border: 1px solid var(--wh-border);
+    border-radius: 12px;
+    background: #f8faf8;
+    margin: 6px 0 20px;
+}
+
+
+.wh-select-map-copy strong {
+    display: block;
+    font-size: 13px;
+    color: var(--wh-text);
+}
+
+
+.wh-select-map-copy p {
+    margin: 5px 0 0;
+    color: var(--wh-muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+
+.wh-select-map-button {
+    flex-shrink: 0;
+    border: 1px solid #bcd5c5;
+    border-radius: 9px;
+    background: #fff;
+    color: var(--wh-green);
+    padding: 11px 15px;
+    font-size: 12px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: .15s;
+}
+
+
+.wh-select-map-button:hover {
+    background: var(--wh-green-light);
+    border-color: var(--wh-green);
+}
+
+
+.wh-location-search-field small {
+    margin-top: 7px;
+}
+
+
+@media (max-width: 650px) {
+    .wh-location-search-wrap {
+        flex-direction: column;
+    }
+
+    .wh-location-search-wrap > button {
+        min-height: 42px;
+    }
+
+    .wh-select-map-action {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .wh-select-map-button {
+        width: 100%;
+        min-height: 42px;
+    }
+}
+
+.wh-remove-pin {
+    display: inline-flex;
+    margin-top: 10px;
+    padding: 7px 10px;
+    border: 1px solid #e4ebe6;
+    border-radius: 7px;
+    background: #fff;
+    color: #b42318;
+    font-size: 11px;
+    cursor: pointer;
+
+}
+/* Subtle map location reminder */
+.wh-map-location-warning {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: #f8f6f1;
+    color: #77736b;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.wh-map-location-warning > span:first-child {
+    flex-shrink: 0;
+    font-size: 15px;
+    color: #a18b65;
+}
+
+/* =====================================================
+   WATERBNB HOST ONBOARDING — DARK THEME OVERRIDES
+   Scoped to host onboarding; layout rules are intentionally untouched.
+===================================================== */
+.waterbnb-host-page {
+    --wh-green: #21A889;
+    --wh-green-dark: #159875;
+    --wh-green-light: rgba(33, 168, 137, 0.13);
+    --wh-text: #E5ECE9;
+    --wh-muted: #96A39E;
+    --wh-border: rgba(255, 255, 255, 0.09);
+    background: #121615 !important;
+    color: var(--wh-text) !important;
+}
+
+.waterbnb-host-page .wh-header,
+.waterbnb-host-page .wh-footer {
+    background: #1B2220 !important;
+    border-color: var(--wh-border) !important;
+}
+
+.waterbnb-host-page .wh-brand,
+.waterbnb-host-page .wh-intro h1,
+.waterbnb-host-page .wh-section-heading h2,
+.waterbnb-host-page .wh-photo-placeholder h3,
+.waterbnb-host-page .wh-summary h3,
+.waterbnb-host-page .wh-summary > div strong,
+.waterbnb-host-page .wh-map-heading strong,
+.waterbnb-host-page .wh-select-map-copy strong,
+.waterbnb-host-page .wh-location-placeholder strong {
+    color: #E5ECE9 !important;
+}
+
+.waterbnb-host-page .wh-brand-mark {
+    background: #21A889 !important;
+    color: #071C16 !important;
+}
+
+.waterbnb-host-page .wh-exit,
+.waterbnb-host-page .wh-back-button {
+    color: #96A39E !important;
+    border-color: var(--wh-border) !important;
+}
+
+.waterbnb-host-page .wh-exit:hover,
+.waterbnb-host-page .wh-back-button:hover {
+    color: #21A889 !important;
+    background: #242D2A !important;
+}
+
+.waterbnb-host-page .wh-intro p,
+.waterbnb-host-page .wh-section-heading p,
+.waterbnb-host-page .wh-field small,
+.waterbnb-host-page .wh-bottom-note,
+.waterbnb-host-page .wh-map-heading p,
+.waterbnb-host-page .wh-map-instructions,
+.waterbnb-host-page .wh-coordinate-display,
+.waterbnb-host-page .wh-location-placeholder p,
+.waterbnb-host-page .wh-select-map-copy p,
+.waterbnb-host-page .wh-summary > div span,
+.waterbnb-host-page .wh-photo-placeholder p {
+    color: #96A39E !important;
+}
+
+.waterbnb-host-page .wh-eyebrow,
+.waterbnb-host-page .wh-progress-top span:last-child,
+.waterbnb-host-page .wh-step-labels .wh-step-active,
+.waterbnb-host-page .wh-selected-count {
+    color: #21A889 !important;
+}
+
+.waterbnb-host-page .wh-progress-top,
+.waterbnb-host-page .wh-step-labels span {
+    color: #96A39E !important;
+}
+
+.waterbnb-host-page .wh-progress-track {
+    background: #29332F !important;
+}
+
+.waterbnb-host-page .wh-progress-fill {
+    background: #21A889 !important;
+}
+
+.waterbnb-host-page .wh-card,
+.waterbnb-host-page .wh-map-section {
+    background: #1B2220 !important;
+    border-color: var(--wh-border) !important;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18) !important;
+}
+
+.waterbnb-host-page .wh-field label {
+    color: #DCE5E1 !important;
+}
+
+.waterbnb-host-page .wh-field input,
+.waterbnb-host-page .wh-field textarea,
+.waterbnb-host-page .wh-field select,
+.waterbnb-host-page .wh-map-search input,
+.waterbnb-host-page .wh-location-search-wrap input {
+    background: #242D2A !important;
+    color: #E5ECE9 !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+.waterbnb-host-page .wh-field input::placeholder,
+.waterbnb-host-page .wh-field textarea::placeholder,
+.waterbnb-host-page .wh-map-search input::placeholder,
+.waterbnb-host-page .wh-location-search-wrap input::placeholder {
+    color: #788781 !important;
+}
+
+.waterbnb-host-page .wh-field select:disabled {
+    background: #1E2623 !important;
+    color: #77857E !important;
+}
+
+.waterbnb-host-page .wh-property-option,
+.waterbnb-host-page .wh-choice,
+.waterbnb-host-page .wh-amenity,
+.waterbnb-host-page .wh-counter,
+.waterbnb-host-page .wh-location-suggestion,
+.waterbnb-host-page .wh-select-map-button,
+.waterbnb-host-page .wh-remove-pin,
+.waterbnb-host-page .wh-upload-button {
+    background: #242D2A !important;
+    color: #DCE5E1 !important;
+    border-color: var(--wh-border) !important;
+}
+
+.waterbnb-host-page .wh-property-option:hover,
+.waterbnb-host-page .wh-choice:hover,
+.waterbnb-host-page .wh-amenity:hover,
+.waterbnb-host-page .wh-location-suggestion:hover,
+.waterbnb-host-page .wh-location-suggestion:focus,
+.waterbnb-host-page .wh-select-map-button:hover {
+    background: #293632 !important;
+    border-color: #21A889 !important;
+}
+
+.waterbnb-host-page .wh-property-option.selected,
+.waterbnb-host-page .wh-choice.selected,
+.waterbnb-host-page .wh-amenity.selected {
+    background: rgba(33, 168, 137, 0.13) !important;
+    border-color: #21A889 !important;
+    color: #67D7B7 !important;
+}
+
+.waterbnb-host-page .wh-amenity > span {
+    background: #303C37 !important;
+    color: #96A39E !important;
+}
+
+.waterbnb-host-page .wh-amenity.selected > span {
+    background: #21A889 !important;
+    color: #071C16 !important;
+}
+
+.waterbnb-host-page .wh-counter button {
+    background: #303C37 !important;
+    color: #21A889 !important;
+}
+
+.waterbnb-host-page .wh-location-placeholder,
+.waterbnb-host-page .wh-select-map-action,
+.waterbnb-host-page .wh-coordinate-display,
+.waterbnb-host-page .wh-photo-placeholder,
+.waterbnb-host-page .wh-summary {
+    background: #242D2A !important;
+    border-color: var(--wh-border) !important;
+}
+
+.waterbnb-host-page .wh-location-suggestions {
+    background: #1B2220 !important;
+    border-color: var(--wh-border) !important;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35) !important;
+}
+
+.waterbnb-host-page .wh-location-suggestion {
+    border-bottom-color: rgba(255, 255, 255, 0.06) !important;
+}
+
+.waterbnb-host-page .wh-suggestion-icon {
+    background: rgba(33, 168, 137, 0.13) !important;
+    color: #21A889 !important;
+}
+
+.waterbnb-host-page .wh-map-badge {
+    background: rgba(33, 168, 137, 0.13) !important;
+    color: #21A889 !important;
+}
+
+.waterbnb-host-page .wh-map-search button,
+.waterbnb-host-page .wh-location-search-wrap > button,
+.waterbnb-host-page .wh-next-button {
+    background: #21A889 !important;
+    color: #071C16 !important;
+    border-color: #21A889 !important;
+}
+
+.waterbnb-host-page .wh-next-button:hover,
+.waterbnb-host-page .wh-map-search button:hover,
+.waterbnb-host-page .wh-location-search-wrap > button:hover {
+    background: #159875 !important;
+    border-color: #159875 !important;
+}
+
+.waterbnb-host-page .wh-photo-item {
+    background: #242D2A !important;
+}
+
+.waterbnb-host-page .wh-photo-remove {
+    background: rgba(0, 0, 0, 0.72) !important;
+    color: #FFFFFF !important;
+}
+
+.waterbnb-host-page .wh-summary > div {
+    border-color: rgba(255, 255, 255, 0.07) !important;
+}
+
+.waterbnb-host-page .wh-map-location-warning {
+    background: #2C2922 !important;
+    color: #B9B1A1 !important;
+}
+
+.waterbnb-host-page .wh-map-location-warning > span:first-child {
+    color: #D1AA71 !important;
+}
+
+.waterbnb-host-page .wh-error {
+    color: #F87171 !important;
+}
+

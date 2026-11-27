@@ -1,0 +1,81 @@
+{
+ "doctype": "DocType",
+ "name": "Locality",
+ "module": "WaterBNB",
+ "autoname": "hash",
+ "naming_rule": "Random",
+ "engine": "InnoDB",
+ "title_field": "locality_name",
+ "sort_field": "locality_name",
+ "sort_order": "ASC",
+ "field_order": [
+  "locality_name",
+  "city",
+  "coordinates_section",
+  "latitude",
+  "longitude",
+  "is_active"
+ ],
+ "fields": [
+  {
+   "fieldname": "locality_name",
+   "label": "Locality Name",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "city",
+   "label": "City",
+   "fieldtype": "Link",
+   "options": "City",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "coordinates_section",
+   "label": "Coordinates",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "latitude",
+   "label": "Latitude",
+   "fieldtype": "Float",
+   "precision": "7"
+  },
+  {
+   "fieldname": "longitude",
+   "label": "Longitude",
+   "fieldtype": "Float",
+   "precision": "7"
+  },
+  {
+   "fieldname": "is_active",
+   "label": "Is Active?",
+   "fieldtype": "Check",
+   "default": "1",
+   "in_list_view": 1
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "share": 1
+  },
+  {
+   "role": "WaterBNB User",
+   "read": 1
+  }
+ ],
+ "allow_rename": 1,
+ "allow_import": 1,
+ "allow_export": 1,
+ "index_web_pages_for_search": 1
+}

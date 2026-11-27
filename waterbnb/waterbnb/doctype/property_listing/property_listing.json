@@ -1,0 +1,288 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_guest_to_view": 1,
+ "allow_rename": 1,
+ "autoname": "Property-.###",
+ "creation": "2026-11-17 13:25:54.433900",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "property_details_section",
+  "listing_title",
+  "description",
+  "property_type",
+  "use_custom_property_type",
+  "custom_property_type",
+  "booking_arrangement",
+  "use_custom_booking_arrangement",
+  "custom_booking_arrangement",
+  "address",
+  "state",
+  "city",
+  "locality",
+  "use_custom_city",
+  "custom_city",
+  "column_break_tyqz",
+  "latitude",
+  "longitude",
+  "pricing_and_capacities_section",
+  "price_per_night",
+  "maximum_capacity",
+  "amenties_section",
+  "select_amenities",
+  "custom_amenities",
+  "host_information_section",
+  "host_name",
+  "images_section",
+  "cover_image",
+  "uploaded_photo_json",
+  "publishing_and_administration_section",
+  "route",
+  "is_published",
+  "approve",
+  "status"
+ ],
+ "fields": [
+  {
+   "fieldname": "property_details_section",
+   "fieldtype": "Section Break",
+   "label": "Property Details"
+  },
+  {
+   "fieldname": "listing_title",
+   "fieldtype": "Data",
+   "label": "Listing Title",
+   "unique": 1
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Text Editor",
+   "label": "Description"
+  },
+  {
+   "fieldname": "property_type",
+   "fieldtype": "Link",
+   "label": "Property Type",
+   "options": "Property Type"
+  },
+  {
+   "fieldname": "booking_arrangement",
+   "fieldtype": "Select",
+   "label": "Booking Arrangement",
+   "options": "Entire Place\nPrivate Room\nShared Room\nOther"
+  },
+  {
+   "fieldname": "address",
+   "fieldtype": "Small Text",
+   "label": "Address"
+  },
+  {
+   "fieldname": "city",
+   "fieldtype": "Link",
+   "label": "City",
+   "options": "City"
+  },
+  {
+   "fieldname": "locality",
+   "label": "Locality",
+   "fieldtype": "Link",
+   "options": "Locality",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "pricing_and_capacities_section",
+   "fieldtype": "Section Break",
+   "label": "Pricing and capacities"
+  },
+  {
+   "fieldname": "price_per_night",
+   "fieldtype": "Currency",
+   "label": "Price per night"
+  },
+  {
+   "fieldname": "maximum_capacity",
+   "fieldtype": "Int",
+   "label": "Maximum Capacity"
+  },
+  {
+   "fieldname": "amenties_section",
+   "fieldtype": "Section Break",
+   "label": "Amenties"
+  },
+  {
+   "fieldname": "host_information_section",
+   "fieldtype": "Section Break",
+   "label": "Host Information"
+  },
+  {
+   "fieldname": "host_name",
+   "fieldtype": "Data",
+   "label": "Host Name"
+  },
+  {
+   "fieldname": "images_section",
+   "fieldtype": "Section Break",
+   "label": "Images"
+  },
+  {
+   "fieldname": "cover_image",
+   "fieldtype": "Attach Image",
+   "label": "Cover Image"
+  },
+  {
+   "fieldname": "uploaded_photo_json",
+   "fieldtype": "Text",
+   "label": "uploaded photo json"
+  },
+  {
+   "fieldname": "publishing_and_administration_section",
+   "fieldtype": "Section Break",
+   "label": "Publishing and administration"
+  },
+  {
+   "fieldname": "route",
+   "fieldtype": "Data",
+   "label": "Route",
+   "permlevel": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "is_published",
+   "fieldtype": "Check",
+   "label": "Is Published?",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "approve",
+   "fieldtype": "Select",
+   "label": "Approve",
+   "options": "Pending\nApproved\nRejected",
+   "permlevel": 1
+  },
+  {
+   "default": "Published",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nPublished\nUnpublished",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "column_break_tyqz",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "longitude",
+   "fieldtype": "Float",
+   "label": "Longitude",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "latitude",
+   "fieldtype": "Float",
+   "label": "Latitude",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "select_amenities",
+   "fieldtype": "Table",
+   "label": "Select Amenities",
+   "options": "Property Listing Amenity"
+  },
+  {
+   "fieldname": "state",
+   "fieldtype": "Link",
+   "label": "State",
+   "options": "State"
+  },
+  {
+   "default": "0",
+   "fieldname": "use_custom_property_type",
+   "fieldtype": "Check",
+   "hidden": 1,
+   "label": "Use Custom Property Type"
+  },
+  {
+   "depends_on": "doc.custom_use_custom_property_type;",
+   "fieldname": "custom_property_type",
+   "fieldtype": "Data",
+   "label": "Custom Property Type"
+  },
+  {
+   "depends_on": "\tdoc.custom_use_custom_city;",
+   "fieldname": "custom_city",
+   "fieldtype": "Data",
+   "label": "Custom City"
+  },
+  {
+   "default": "0",
+   "fieldname": "use_custom_city",
+   "fieldtype": "Check",
+   "hidden": 1,
+   "label": "Use Custom CIty "
+  },
+  {
+   "default": "0",
+   "fieldname": "use_custom_booking_arrangement",
+   "fieldtype": "Check",
+   "hidden": 1,
+   "label": "use custom booking arrangement"
+  },
+  {
+   "fieldname": "custom_booking_arrangement",
+   "fieldtype": "Data",
+   "label": "Custom Booking Arrangement"
+  },
+  {
+   "fieldname": "custom_amenities",
+   "fieldtype": "Small Text",
+   "label": "Custom Amenities"
+  }
+ ],
+ "grid_page_length": 50,
+ "has_web_view": 1,
+ "index_web_pages_for_search": 1,
+ "is_published_field": "is_published",
+ "links": [],
+ "modified": "2026-11-19 11:38:32.903383",
+ "modified_by": "Administrator",
+ "module": "WaterBNB",
+ "name": "Property Listing",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "permlevel": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "route": "route",
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "show_title_field_in_link": 1,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "listing_title"
+}

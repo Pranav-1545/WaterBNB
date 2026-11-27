@@ -1,0 +1,33 @@
+{
+ "attach_files": "",
+ "attach_print": 0,
+ "channel": "Email",
+ "condition": "doc.status == \"Completed\"",
+ "condition_type": "Python",
+ "creation": "2026-11-26 12:37:18.670987",
+ "days_in_advance": 0,
+ "docstatus": 0,
+ "doctype": "Notification",
+ "document_type": "Booking",
+ "enabled": 1,
+ "event": "Custom",
+ "idx": 0,
+ "is_standard": 1,
+ "message": "\n        <p>Hope you enjoyed your stay!</p>\n        <p>We would love to hear about your experience.</p>\n        ",
+ "message_type": "HTML",
+ "minutes_offset": 0,
+ "modified": "2026-11-26 15:13:49.120143",
+ "modified_by": "Administrator",
+ "module": "WaterBNB",
+ "name": "Post Stay Review Invitation",
+ "notification_type": "Alert",
+ "owner": "Administrator",
+ "recipients": [
+  {
+   "receiver_by_document_field": "owner"
+  }
+ ],
+ "send_system_notification": 0,
+ "send_to_all_assignees": 0,
+ "subject": "Hope you enjoyed your WaterBNB stay!"
+}

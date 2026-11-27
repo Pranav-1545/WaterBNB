@@ -1,0 +1,50 @@
+{% set guest_name = frappe.db.get_value("User", doc.customer, "full_name") or "Guest" %}
+{% set property_title = frappe.db.get_value("Property Listing", doc.property, "title") or doc.property %}
+
+<!DOCTYPE html>
+<html>
+<body style="margin:0;padding:0;background:#f3f6f4;font-family:Arial,sans-serif;color:#26352f;">
+<table width="100%" cellpadding="0" cellspacing="0" style="padding:35px 15px;">
+<tr><td align="center">
+<table width="600" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff;border-radius:10px;overflow:hidden;">
+<tr>
+<td style="background:#17271f;padding:25px 30px;color:#65c99b;font-size:26px;font-weight:bold;">WaterBNB</td>
+</tr>
+<tr>
+<td style="padding:35px 30px;">
+<p style="color:#b77928;font-weight:bold;font-size:13px;letter-spacing:1px;">BOOKING UPDATE</p>
+<h1 style="font-size:25px;color:#26352f;">An update on your booking</h1>
+<p>Hello {{ guest_name }},</p>
+<p>Unfortunately, your booking request could not be approved by the host.</p>
+
+<div style="background:#f2f6f3;padding:22px;border-radius:8px;margin:25px 0;">
+<h2 style="margin-top:0;font-size:20px;">{{ property_title }}</h2>
+<p><strong>Booking reference:</strong> {{ doc.name }}</p>
+<p><strong>Check-in:</strong> {{ doc.check_in }} {{ doc.check_in_time or "15:00:00" }}</p>
+<p><strong>Check-out:</strong> {{ doc.check_out }} {{ doc.check_out_time or "11:00:00" }}</p>
+<p><strong>Status:</strong> Rejected</p>
+</div>
+
+<p>Don't worry! There are other great stays waiting to be discovered on WaterBNB.</p>
+
+<p style="text-align:center;margin:30px 0;">
+<a href="{{ frappe.utils.get_url('/properties') }}"
+style="display:inline-block;background:#285747;color:#ffffff;text-decoration:none;padding:15px 30px;border-radius:7px;font-weight:bold;">
+Explore Other Stays
+</a>
+</p>
+
+<p>Thank you for considering WaterBNB.</p>
+<p style="color:#718078;">Team WaterBNB</p>
+</td>
+</tr>
+<tr>
+<td style="background:#f3f6f4;padding:20px 30px;text-align:center;color:#84918a;font-size:12px;">
+YOUR STAY. YOUR STORY.
+</td>
+</tr>
+</table>
+</td></tr>
+</table>
+</body>
+</html>

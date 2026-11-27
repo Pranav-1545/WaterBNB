@@ -1,0 +1,35 @@
+{
+ "attach_files": "",
+ "attach_print": 0,
+ "channel": "Email",
+ "condition": "doc.status == \"Approved\"",
+ "condition_type": "Python",
+ "creation": "2026-11-26 13:19:42.961071",
+ "days_in_advance": 0,
+ "docstatus": 0,
+ "doctype": "Notification",
+ "document_type": "Booking",
+ "email_template": "WaterBNB Booking Approved",
+ "enabled": 1,
+ "event": "Value Change",
+ "idx": 0,
+ "is_standard": 1,
+ "message": "Add your message here",
+ "message_type": "HTML",
+ "minutes_offset": 0,
+ "modified": "2026-11-26 15:06:49.622449",
+ "modified_by": "Administrator",
+ "module": "WaterBNB",
+ "name": "Booking Approved Email",
+ "notification_type": "Alert",
+ "owner": "Administrator",
+ "recipients": [
+  {
+   "receiver_by_document_field": "customer"
+  }
+ ],
+ "send_system_notification": 0,
+ "send_to_all_assignees": 0,
+ "subject": "Your WaterBNB booking is confirmed!",
+ "value_changed": "status"
+}

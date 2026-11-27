@@ -1,0 +1,418 @@
+
+/* =========================================================
+   WATERBNB — GLOBAL WEBSITE OVERRIDES
+   Loaded through hooks.py
+   Does not modify Frappe core.
+   ========================================================= */
+
+
+/* =========================================================
+   1. REMOVE DEFAULT FRAPPE WEBSITE NAVBAR
+   ========================================================= */
+
+body > nav.navbar,
+nav.navbar.navbar-light,
+.navbar.navbar-expand-lg {
+    display: none !important;
+}
+
+
+/* =========================================================
+   2. REMOVE DEFAULT FRAPPE WEBSITE FOOTER
+   ========================================================= */
+
+footer.web-footer {
+    display: none !important;
+}
+
+
+/* =========================================================
+   3. REMOVE UNNECESSARY PAGE SPACING
+   ========================================================= */
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+}
+
+
+/* =========================================================
+   4. GLOBAL SCROLL BEHAVIOR
+   ========================================================= */
+
+html {
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: #34413c #121615;
+}
+
+
+/* =========================================================
+   5. CUSTOM DARK SCROLLBAR — CHROMIUM / WEBKIT
+   ========================================================= */
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #121615;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #34413c;
+    border-radius: 10px;
+    border: 2px solid #121615;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #21a889;
+}
+
+::-webkit-scrollbar-corner {
+    background: #121615;
+}
+
+
+/* =========================================================
+   6. TEXT SELECTION
+   ========================================================= */
+
+::selection {
+    background: rgba(33, 168, 137, 0.35);
+    color: #ffffff;
+}
+
+
+/* =========================================================
+   7. ACCESSIBILITY — RESPECT REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+/* =========================================================
+   WATERBNB — BOOKING PAGE DARK THEME
+   Scoped to the React booking page. Visual-only overrides.
+   ========================================================= */
+
+body:has(#waterbnb-booking-react) {
+    background: #121615 !important;
+    color: #E5ECE9 !important;
+}
+
+#waterbnb-booking-react,
+#waterbnb-booking-react .booking-page {
+    background: #121615 !important;
+    color: #E5ECE9 !important;
+}
+
+/* Typography */
+#waterbnb-booking-react .booking-page h1,
+#waterbnb-booking-react .booking-page h2,
+#waterbnb-booking-react .booking-page h3,
+#waterbnb-booking-react .booking-page strong {
+    color: #E5ECE9 !important;
+}
+
+#waterbnb-booking-react .booking-eyebrow,
+#waterbnb-booking-react .booking-subtitle,
+#waterbnb-booking-react .booking-property-details p,
+#waterbnb-booking-react .booking-section-heading p,
+#waterbnb-booking-react .booking-no-charge,
+#waterbnb-booking-react .booking-help p,
+#waterbnb-booking-react .booking-price-row span,
+#waterbnb-booking-react .booking-price-label,
+#waterbnb-booking-react .booking-calendar-weekday,
+#waterbnb-booking-react .booking-calendar-legend {
+    color: #96A39E !important;
+}
+
+/* Property summary */
+#waterbnb-booking-react .booking-property,
+#waterbnb-booking-react .booking-section {
+    border-color: #303A36 !important;
+}
+
+#waterbnb-booking-react .booking-property-image,
+#waterbnb-booking-react .booking-property-image-placeholder {
+    background: #242D2A !important;
+}
+
+#waterbnb-booking-react .booking-property-image-placeholder {
+    color: #96A39E !important;
+}
+
+/* Calendar controls */
+#waterbnb-booking-react .booking-calendar-month {
+    color: #E5ECE9 !important;
+}
+
+#waterbnb-booking-react .booking-calendar-nav {
+    background: #1B2220 !important;
+    color: #21A889 !important;
+    border-color: #35423D !important;
+}
+
+#waterbnb-booking-react .booking-calendar-nav:hover {
+    background: #21A889 !important;
+    color: #FFFFFF !important;
+    border-color: #21A889 !important;
+}
+
+/* Calendar date cells */
+#waterbnb-booking-react .booking-calendar-day {
+    color: #E5ECE9 !important;
+    background: #242D2A !important;
+    border-color: transparent !important;
+}
+
+#waterbnb-booking-react .booking-calendar-day:hover:not(:disabled) {
+    background: #30463E !important;
+    color: #FFFFFF !important;
+    border-color: #21A889 !important;
+}
+
+#waterbnb-booking-react .booking-calendar-unavailable,
+#waterbnb-booking-react .booking-calendar-day:disabled {
+    color: #77827D !important;
+    background: #1B2220 !important;
+    border-color: transparent !important;
+}
+
+#waterbnb-booking-react .booking-calendar-requested {
+    color: #E9BC70 !important;
+    background: #42351F !important;
+}
+
+#waterbnb-booking-react .booking-calendar-checkin,
+#waterbnb-booking-react .booking-calendar-checkout {
+    color: #FFFFFF !important;
+    background: #21A889 !important;
+    border-color: #21A889 !important;
+}
+
+#waterbnb-booking-react .booking-calendar-checkin:hover,
+#waterbnb-booking-react .booking-calendar-checkout:hover {
+    background: #16896E !important;
+}
+
+#waterbnb-booking-react .booking-calendar-range {
+    color: #70D9B8 !important;
+    background: #1C3930 !important;
+}
+
+/* Calendar legend */
+#waterbnb-booking-react .legend-available {
+    background: #1B2220 !important;
+    border-color: #64766D !important;
+}
+
+#waterbnb-booking-react .legend-booked {
+    background: #39413D !important;
+}
+
+#waterbnb-booking-react .legend-requested {
+    background: #66502C !important;
+}
+
+/* Date summary */
+#waterbnb-booking-react .booking-date-summary {
+    background: #1B2220 !important;
+    border: 1px solid #303A36 !important;
+}
+
+#waterbnb-booking-react .booking-date-summary span,
+#waterbnb-booking-react .booking-date-divider {
+    color: #96A39E !important;
+}
+
+#waterbnb-booking-react .booking-date-summary strong {
+    color: #E5ECE9 !important;
+}
+
+/* Guest controls */
+#waterbnb-booking-react .booking-guests strong,
+#waterbnb-booking-react .booking-guest-controls span {
+    color: #E5ECE9 !important;
+}
+
+#waterbnb-booking-react .booking-guests span {
+    color: #96A39E !important;
+}
+
+#waterbnb-booking-react .booking-guest-controls button {
+    color: #E5ECE9 !important;
+    background: #242D2A !important;
+    border-color: #394640 !important;
+}
+
+#waterbnb-booking-react .booking-guest-controls button:hover:not(:disabled) {
+    color: #21A889 !important;
+    background: #1D3830 !important;
+    border-color: #21A889 !important;
+}
+
+#waterbnb-booking-react .booking-guest-controls button:disabled {
+    color: #58635E !important;
+    background: #1B2220 !important;
+    border-color: #303A36 !important;
+}
+
+/* Special requests */
+#waterbnb-booking-react .booking-requests {
+    color: #E5ECE9 !important;
+    background: #1B2220 !important;
+    border-color: #394640 !important;
+}
+
+#waterbnb-booking-react .booking-requests::placeholder {
+    color: #718079 !important;
+}
+
+#waterbnb-booking-react .booking-requests:focus {
+    border-color: #21A889 !important;
+    box-shadow: 0 0 0 2px rgba(33, 168, 137, 0.12) !important;
+}
+
+/* Price card */
+#waterbnb-booking-react .booking-price-card {
+    color: #E5ECE9 !important;
+    background: #1B2220 !important;
+    border-color: #303A36 !important;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.22) !important;
+}
+
+#waterbnb-booking-react .booking-price-header h2 {
+    color: #FFFFFF !important;
+}
+
+#waterbnb-booking-react .booking-price-divider {
+    background: #303A36 !important;
+}
+
+#waterbnb-booking-react .booking-price-row strong,
+#waterbnb-booking-react .booking-total,
+#waterbnb-booking-react .booking-total strong {
+    color: #E5ECE9 !important;
+}
+
+/* CTA */
+#waterbnb-booking-react .booking-submit {
+    color: #FFFFFF !important;
+    background: #21A889 !important;
+    border-color: #21A889 !important;
+}
+
+#waterbnb-booking-react .booking-submit:hover:not(:disabled) {
+    background: #16896E !important;
+    border-color: #16896E !important;
+}
+
+#waterbnb-booking-react .booking-submit:disabled {
+    color: #84918B !important;
+    background: #303A36 !important;
+    border-color: #303A36 !important;
+}
+
+/* Help card */
+#waterbnb-booking-react .booking-help {
+    color: #E5ECE9 !important;
+    background: #1B2220 !important;
+    border-color: #303A36 !important;
+}
+
+#waterbnb-booking-react .booking-help-icon {
+    color: #21A889 !important;
+    background: #2A3531 !important;
+}
+
+#waterbnb-booking-react .booking-help strong {
+    color: #E5ECE9 !important;
+}
+
+/* Status and loading */
+#waterbnb-booking-react .booking-inline-error {
+    color: #FF8D85 !important;
+}
+
+#waterbnb-booking-react .booking-loading p,
+#waterbnb-booking-react .booking-error p {
+    color: #96A39E !important;
+}
+
+#waterbnb-booking-react .booking-loader {
+    border-color: #303A36 !important;
+    border-top-color: #21A889 !important;
+}
+
+#waterbnb-booking-react ::selection {
+    background: rgba(33, 168, 137, 0.35);
+    color: #FFFFFF;
+}
+
+
+/* =========================================================
+   WATERBNB — BECOME HOST FULL-WIDTH BREAKOUT
+   Scoped to host onboarding; leaves other pages unchanged.
+   ========================================================= */
+
+body:has(.waterbnb-host-page) {
+    overflow-x: hidden;
+    background: #121615 !important;
+}
+
+body:has(.waterbnb-host-page) #page-container,
+body:has(.waterbnb-host-page) .page-container,
+body:has(.waterbnb-host-page) .page_content,
+body:has(.waterbnb-host-page) .page-content,
+body:has(.waterbnb-host-page) .layout-main-section-wrapper,
+body:has(.waterbnb-host-page) .layout-main-section,
+body:has(.waterbnb-host-page) .container,
+body:has(.waterbnb-host-page) .container-fluid {
+    width: 100% !important;
+    max-width: none !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+body:has(.waterbnb-host-page) .waterbnb-host-page {
+    width: 100vw !important;
+    max-width: 100vw !important;
+    min-height: 100vh !important;
+    position: relative !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+    background: #121615 !important;
+}
+
+body:has(.waterbnb-host-page) .waterbnb-host-page .wh-header {
+    width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+body:has(.waterbnb-host-page) .waterbnb-host-page .wh-main {
+    width: 100% !important;
+    max-width: 1200px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    box-sizing: border-box !important;
+}
+
+@media (max-width: 650px) {
+    body:has(.waterbnb-host-page) .waterbnb-host-page .wh-main {
+        padding-left: 16px !important;
+        padding-right: 16px !important;
+    }
+}

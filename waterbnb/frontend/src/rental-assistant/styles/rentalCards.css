@@ -1,0 +1,200 @@
+/* Rental result cards */
+
+.rental-results-section {
+    margin-top: 28px;
+}
+
+.rental-card {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    overflow: hidden;
+    margin-bottom: 24px;
+    border: 1px solid #e8e8e8;
+    border-radius: 18px;
+    background: #ffffff;
+    color: #222;
+    box-shadow: 0 3px 14px rgba(0, 0, 0, 0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.rental-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.rental-card.alternative {
+    border-color: #f0d99b;
+}
+
+.rental-card-image {
+    position: relative;
+    min-height: 240px;
+    background: #f1f3f5;
+    overflow: hidden;
+}
+
+.rental-card-image img {
+    width: 100%;
+    height: 100%;
+    min-height: 240px;
+    object-fit: cover;
+    display: block;
+}
+
+.rental-image-placeholder {
+    min-height: 240px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #9ca3af;
+    font-size: 14px;
+}
+
+.rental-card-content {
+    padding: 22px;
+    min-width: 0;
+}
+
+.rental-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.rental-card-title {
+    margin: 0 0 8px;
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.rental-card-location {
+    margin-bottom: 14px;
+    color: #737373;
+    font-size: 14px;
+}
+
+.rental-card-price {
+    font-size: 25px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.rental-card-price small {
+    font-size: 13px;
+    font-weight: 400;
+    color: #777;
+}
+
+.rental-match-badge {
+    padding: 7px 11px;
+    border-radius: 999px;
+    background: #e9f7ee;
+    color: #18794e;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.rental-match-badge.alternative {
+    background: #fff4db;
+    color: #986515;
+}
+
+.rental-card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 14px 0;
+}
+
+.rental-chip {
+    padding: 7px 11px;
+    border-radius: 999px;
+    background: #f4f4f5;
+    color: #454545;
+    font-size: 12px;
+}
+
+.rental-amenities {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 12px 0 18px;
+}
+
+.rental-amenity {
+    padding: 6px 9px;
+    border: 1px solid #eeeeee;
+    border-radius: 8px;
+    font-size: 12px;
+    color: #555;
+}
+
+.rental-card-section-title {
+    margin: 16px 0 8px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.rental-reasons,
+.rental-warnings,
+.rental-failures {
+    margin: 6px 0 12px;
+    padding-left: 20px;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.rental-warnings {
+    color: #a16207;
+}
+
+.rental-failures {
+    color: #b42318;
+}
+
+.rental-card details {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid #eeeeee;
+    font-size: 12px;
+}
+
+.rental-card details summary {
+    cursor: pointer;
+    color: #666;
+}
+
+.rental-card details pre {
+    overflow-x: auto;
+    padding: 12px;
+    border-radius: 8px;
+    background: #f6f6f6;
+}
+
+@media (max-width: 720px) {
+    .rental-card {
+        grid-template-columns: 1fr;
+    }
+
+    .rental-card-image,
+    .rental-card-image img,
+    .rental-image-placeholder {
+        min-height: 210px;
+        max-height: 260px;
+    }
+
+    .rental-card-content {
+        padding: 18px;
+    }
+
+    .rental-card-top {
+        flex-direction: column;
+    }
+
+    .rental-card-price {
+        font-size: 22px;
+    }
+}

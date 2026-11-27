@@ -1,0 +1,86 @@
+{
+  "doctype": "DocType",
+  "name": "External Property Mapping",
+  "module": "WaterBNB",
+  "custom": 0,
+  "is_submittable": 0,
+  "autoname": "hash",
+  "title_field": "external_property_name",
+  "search_fields": "external_property_name,external_property_id,host_user",
+  "fields": [
+    {
+      "fieldname": "host_user",
+      "label": "Host User",
+      "fieldtype": "Link",
+      "options": "User",
+      "reqd": 1,
+      "read_only": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "external_app",
+      "label": "External App",
+      "fieldtype": "Link",
+      "options": "External App",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "property_listing",
+      "label": "WaterBNB Property",
+      "fieldtype": "Link",
+      "options": "Property Listing",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "external_property_id",
+      "label": "External Property ID",
+      "fieldtype": "Data",
+      "reqd": 1
+    },
+    {
+      "fieldname": "external_property_name",
+      "label": "External Property Name",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "external_property_url",
+      "label": "External Property URL",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "mapping_status",
+      "label": "Mapping Status",
+      "fieldtype": "Select",
+      "options": "Connected\\nPending\\nError\\nDisconnected",
+      "default": "Connected",
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "sync_enabled",
+      "label": "Sync Enabled",
+      "fieldtype": "Check",
+      "default": 1
+    },
+    {
+      "fieldname": "last_synced",
+      "label": "Last Synced",
+      "fieldtype": "Datetime"
+    },
+    {
+      "fieldname": "sync_error",
+      "label": "Sync Error",
+      "fieldtype": "Small Text"
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1
+    }
+  ]
+}

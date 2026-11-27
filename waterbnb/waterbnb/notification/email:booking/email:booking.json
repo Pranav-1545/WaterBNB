@@ -1,0 +1,33 @@
+{
+ "attach_files": "",
+ "attach_print": 0,
+ "channel": "Email",
+ "condition": "doc.status == \"Pending\"",
+ "condition_type": "Python",
+ "creation": "2026-11-25 14:46:23.974098",
+ "days_in_advance": 0,
+ "docstatus": 0,
+ "doctype": "Notification",
+ "document_type": "Booking",
+ "enabled": 1,
+ "event": "New",
+ "idx": 0,
+ "is_standard": 1,
+ "message": "\n<div style=\"margin:0;padding:32px 12px;background-color:#f3f6f4;font-family:Arial,Helvetica,sans-serif;color:#263b34;\">\n  <div style=\"max-width:620px;margin:0 auto;background:#ffffff;border-radius:12px;overflow:hidden;border:1px solid #e4ebe6;\">\n\n    <!-- Header -->\n    <div style=\"background:#1e4035;padding:30px 36px;\">\n      <div style=\"font-size:28px;font-weight:700;color:#ffffff;letter-spacing:-0.5px;\">\n        WaterBNB\n      </div>\n      <div style=\"font-size:11px;letter-spacing:3px;color:#c1d4ca;margin-top:8px;\">\n        HOST PORTAL\n      </div>\n    </div>\n\n    <!-- Main content -->\n    <div style=\"padding:36px;\">\n\n      <div style=\"font-size:12px;font-weight:700;letter-spacing:1.5px;color:#718579;margin-bottom:14px;\">\n        NEW BOOKING NOTIFICATION\n      </div>\n\n      <h1 style=\"font-size:27px;line-height:1.3;color:#1e4035;margin:0 0 16px;\">\n        You've got a new booking!\n      </h1>\n\n      <p style=\"font-size:15px;line-height:1.8;color:#63736b;margin:0 0 26px;\">\n        Hello Host,\n        <br><br>\n        Great news! A guest has made a new booking for your property.\n        Here are the booking details:\n      </p>\n\n      <!-- Booking card -->\n      <div style=\"background:#f3f7f4;border:1px solid #e3ebe5;border-radius:10px;padding:24px;margin-bottom:24px;\">\n\n        <div style=\"font-size:11px;font-weight:700;letter-spacing:1px;color:#819188;margin-bottom:10px;\">\n          PROPERTY\n        </div>\n\n        <div style=\"font-size:22px;font-weight:700;color:#1e4035;margin-bottom:22px;\">\n          {{ doc.property }}\n        </div>\n\n        <div style=\"border-top:1px solid #dce6df;padding-top:18px;\">\n\n          <table style=\"width:100%;border-collapse:collapse;\">\n            <tr>\n              <td style=\"padding:9px 0;font-size:14px;color:#718078;\">Booking reference</td>\n              <td style=\"padding:9px 0;text-align:right;font-size:14px;font-weight:700;color:#263b34;\">\n                {{ doc.name }}\n              </td>\n            </tr>\n\n            <tr>\n              <td style=\"padding:9px 0;font-size:14px;color:#718078;\">Guest</td>\n              <td style=\"padding:9px 0;text-align:right;font-size:14px;font-weight:600;color:#263b34;\">\n                {{ doc.customer }}\n              </td>\n            </tr>\n          </table>\n\n        </div>\n      </div>\n\n      <!-- Action -->\n      <p style=\"font-size:14px;line-height:1.7;color:#63736b;margin:0 0 22px;\">\n        Please visit your Host Portal to review the booking details and take any necessary action.\n      </p>\n\n      <div style=\"text-align:center;margin:30px 0;\">\n        <a href=\"{{ frappe.utils.get_url() }}/host\"\n           style=\"display:inline-block;background:#245443;color:#ffffff;text-decoration:none;padding:15px 32px;border-radius:7px;font-size:14px;font-weight:700;\">\n          Open Host Portal &rarr;\n        </a>\n      </div>\n\n      <div style=\"background:#fff8e9;border:1px solid #f1e5c8;border-radius:7px;padding:14px 16px;margin-top:26px;\">\n        <p style=\"font-size:13px;line-height:1.6;color:#806b43;margin:0;\">\n          <strong>Reminder:</strong> Please check your booking details and availability before confirming the reservation.\n        </p>\n      </div>\n\n      <p style=\"font-size:14px;line-height:1.7;color:#63736b;margin:28px 0 0;\">\n        Thank you for being a part of WaterBNB. We appreciate you hosting with us!\n      </p>\n\n      <p style=\"font-size:14px;font-weight:700;color:#1e4035;margin:16px 0 0;\">\n        Team WaterBNB\n      </p>\n\n    </div>\n\n    <!-- Footer -->\n    <div style=\"background:#f3f6f4;padding:22px 36px;text-align:center;border-top:1px solid #e4ebe6;\">\n      <div style=\"font-size:12px;color:#819188;line-height:1.7;\">\n        Your Stay. Your Story.\n        <br>\n        This is an automated notification from WaterBNB.\n        <br>\n        Please do not reply directly to this email.\n      </div>\n    </div>\n\n  </div>\n</div>\n",
+ "message_type": "HTML",
+ "minutes_offset": 0,
+ "modified": "2026-11-26 16:41:13.252455",
+ "modified_by": "Administrator",
+ "module": "WaterBNB",
+ "name": "Email:Booking",
+ "notification_type": "Alert",
+ "owner": "Administrator",
+ "recipients": [
+  {
+   "receiver_by_document_field": "host_user"
+  }
+ ],
+ "send_system_notification": 0,
+ "send_to_all_assignees": 0,
+ "subject": "New Booking for {{ doc.property }}"
+}

@@ -1,0 +1,3166 @@
+.wb-user-dashboard {
+    --user-green: #059669;
+    --user-green-dark: #047857;
+    --user-ink: #202923;
+    --user-muted: #7b857e;
+    --user-border: #e8ede9;
+    --user-soft: #f5f8f5;
+    min-height: 100vh;
+    background: #f8faf8;
+    color: var(--user-ink);
+    font-family: "DM Sans", sans-serif;
+}
+
+.wb-user-dashboard *,
+.wb-user-dashboard *::before,
+.wb-user-dashboard *::after {
+    box-sizing: border-box;
+}
+
+.wb-user-dashboard button,
+.wb-user-dashboard input {
+    font: inherit;
+}
+
+.wb-user-dashboard button {
+    cursor: pointer;
+}
+
+.wb-user-topbar {
+    height: 76px;
+    padding: 0 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #fff;
+    border-bottom: 1px solid var(--user-border);
+}
+
+.wb-user-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--user-green);
+    text-decoration: none;
+    font-family: Manrope, sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.wb-user-brand-icon {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    background: var(--user-green);
+    color: #fff;
+    font-size: 23px;
+}
+
+.wb-user-topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.wb-user-explore-link {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #526158;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.wb-user-explore-link:hover {
+    color: var(--user-green);
+}
+
+.wb-user-topbar-avatar,
+.wb-user-sidebar-avatar,
+.wb-user-account-avatar,
+.wb-user-large-avatar {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #e5f3eb;
+    color: var(--user-green-dark);
+    font-weight: 800;
+}
+
+.wb-user-topbar-avatar {
+    width: 38px;
+    height: 38px;
+}
+
+.wb-user-mobile-toggle {
+    display: none;
+    border: 0;
+    background: transparent;
+    color: var(--user-ink);
+}
+
+.wb-user-layout {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    max-width: 1500px;
+    min-height: calc(100vh - 76px);
+    margin: 0 auto;
+}
+
+.wb-user-sidebar {
+    position: sticky;
+    top: 0;
+    height: calc(100vh - 76px);
+    display: flex;
+    flex-direction: column;
+    padding: 34px 20px 22px;
+    background: #fff;
+    border-right: 1px solid var(--user-border);
+}
+
+.wb-user-sidebar-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 0 12px 26px;
+}
+
+.wb-user-sidebar-heading span,
+.wb-user-mobile-page-title span {
+    color: #8a968e;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.7px;
+}
+
+.wb-user-sidebar-heading strong {
+    font-family: Manrope, sans-serif;
+    font-size: 20px;
+}
+
+.wb-user-navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.wb-user-nav-item {
+    min-height: 48px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 0 13px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: #66736a;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background .18s ease, color .18s ease;
+}
+
+.wb-user-nav-item span {
+    flex: 1;
+}
+
+.wb-user-nav-item:hover {
+    background: #f4f8f5;
+    color: var(--user-green-dark);
+}
+
+.wb-user-nav-item.active {
+    background: #eaf5ee;
+    color: var(--user-green-dark);
+}
+
+.wb-user-sidebar-bottom {
+    margin-top: auto;
+}
+
+.wb-user-sidebar-profile {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 18px 8px;
+    border-top: 1px solid var(--user-border);
+}
+
+.wb-user-sidebar-avatar {
+    width: 38px;
+    height: 38px;
+}
+
+.wb-user-sidebar-profile > div:last-child,
+.wb-user-account-copy {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.wb-user-sidebar-profile strong,
+.wb-user-account-copy strong {
+    overflow: hidden;
+    color: #303b33;
+    font-size: 12px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.wb-user-sidebar-profile span,
+.wb-user-account-copy span {
+    overflow: hidden;
+    color: #89938c;
+    font-size: 11px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.wb-user-back-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 10px 5px;
+    border-top: 1px solid var(--user-border);
+    color: #66736a;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.wb-user-back-link:hover {
+    color: var(--user-green);
+}
+
+.wb-user-main {
+    min-width: 0;
+    max-width: 1120px;
+    width: 100%;
+    padding: 48px clamp(24px, 5vw, 72px) 28px;
+    margin: 0 auto;
+}
+
+.wb-user-welcome {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 30px;
+}
+
+.wb-user-eyebrow {
+    color: var(--user-green);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+}
+
+.wb-user-welcome h1,
+.wb-user-page-heading h1 {
+    margin: 10px 0 8px;
+    color: #202923;
+    font-family: Manrope, sans-serif;
+    font-size: clamp(27px, 3vw, 36px);
+    font-weight: 800;
+    letter-spacing: -1.3px;
+}
+
+.wb-user-welcome p,
+.wb-user-page-heading p {
+    margin: 0;
+    color: var(--user-muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.wb-user-welcome-icon {
+    display: grid;
+    place-items: center;
+    width: 76px;
+    height: 76px;
+    flex-shrink: 0;
+    border-radius: 22px;
+    background: #eaf5ee;
+    color: var(--user-green);
+}
+
+.wb-user-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.wb-user-stat-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 150px;
+    padding: 19px;
+    border: 1px solid var(--user-border);
+    border-radius: 15px;
+    background: #fff;
+}
+
+.wb-user-stat-icon {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: #edf6f0;
+    color: var(--user-green);
+}
+
+.wb-user-stat-icon svg {
+    width: 18px;
+    height: 18px;
+}
+
+.wb-user-stat-label {
+    color: #77837a;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.wb-user-stat-card > strong {
+    color: #27342b;
+    font-family: Manrope, sans-serif;
+    font-size: 25px;
+}
+
+.wb-user-stat-card > small {
+    color: #9aa39c;
+    font-size: 10px;
+}
+
+.wb-user-panel {
+    margin-bottom: 20px;
+    padding: 24px;
+    border: 1px solid var(--user-border);
+    border-radius: 16px;
+    background: #fff;
+}
+
+.wb-user-panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.wb-user-panel-heading h2 {
+    margin: 0;
+    font-family: Manrope, sans-serif;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.wb-user-panel-heading p {
+    margin: 6px 0 0;
+    color: var(--user-muted);
+    font-size: 11px;
+}
+
+.wb-user-text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 0;
+    background: transparent;
+    color: var(--user-green-dark);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.wb-user-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 34px 20px 22px;
+    text-align: center;
+}
+
+.wb-user-empty-icon {
+    display: grid;
+    place-items: center;
+    width: 58px;
+    height: 58px;
+    margin-bottom: 15px;
+    border-radius: 18px;
+    background: #edf6f0;
+    color: var(--user-green);
+}
+
+.wb-user-empty-icon svg {
+    width: 25px;
+    height: 25px;
+}
+
+.wb-user-empty h3 {
+    margin: 0 0 8px;
+    color: #303b33;
+    font-family: Manrope, sans-serif;
+    font-size: 16px;
+}
+
+.wb-user-empty p {
+    max-width: 420px;
+    margin: 0 0 19px;
+    color: var(--user-muted);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.wb-user-primary-button,
+.wb-user-secondary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 38px;
+    padding: 0 15px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.wb-user-primary-button {
+    background: var(--user-green);
+    color: #fff;
+}
+
+.wb-user-primary-button:hover {
+    background: var(--user-green-dark);
+}
+
+.wb-user-secondary-button {
+    border-color: var(--user-border);
+    background: #fff;
+    color: #435148;
+}
+
+.wb-user-secondary-button:hover {
+    border-color: #b8d7c3;
+    color: var(--user-green-dark);
+}
+
+.wb-user-account-panel {
+    padding-bottom: 18px;
+}
+
+.wb-user-account-row {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-top: 20px;
+    padding-top: 17px;
+    border-top: 1px solid #f0f2f0;
+}
+
+.wb-user-account-avatar {
+    width: 42px;
+    height: 42px;
+}
+
+.wb-user-account-copy {
+    flex: 1;
+}
+
+.wb-user-icon-button {
+    display: grid;
+    place-items: center;
+    width: 35px;
+    height: 35px;
+    border: 1px solid var(--user-border);
+    border-radius: 50%;
+    background: #fff;
+    color: #65736a;
+}
+
+.wb-user-icon-button svg {
+    width: 17px;
+    height: 17px;
+}
+
+.wb-user-page-heading {
+    margin-bottom: 27px;
+}
+
+.wb-user-profile-heading {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--user-border);
+}
+
+.wb-user-large-avatar {
+    width: 62px;
+    height: 62px;
+    font-size: 22px;
+}
+
+.wb-user-profile-heading h2 {
+    margin: 0 0 5px;
+    font-family: Manrope, sans-serif;
+    font-size: 18px;
+}
+
+.wb-user-profile-heading p {
+    margin: 0;
+    color: var(--user-muted);
+    font-size: 11px;
+}
+
+.wb-user-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    padding-top: 24px;
+}
+
+.wb-user-form-grid label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: #536158;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.wb-user-form-grid input {
+    width: 100%;
+    height: 43px;
+    padding: 0 12px;
+    border: 1px solid var(--user-border);
+    border-radius: 9px;
+    outline: none;
+    background: #fafcfb;
+    color: #536158;
+    font-size: 12px;
+}
+
+.wb-user-note {
+    margin: 22px 0 0;
+    color: #929c94;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.wb-user-security-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 19px 0;
+    border-bottom: 1px solid #eef1ee;
+}
+
+.wb-user-security-item:first-child {
+    padding-top: 5px;
+}
+
+.wb-user-security-item:last-child {
+    padding-bottom: 5px;
+    border-bottom: 0;
+}
+
+.wb-user-security-icon {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: #edf6f0;
+    color: var(--user-green);
+}
+
+.wb-user-security-icon svg {
+    width: 19px;
+    height: 19px;
+}
+
+.wb-user-security-item > div {
+    flex: 1;
+}
+
+.wb-user-security-item strong {
+    color: #344138;
+    font-size: 12px;
+}
+
+.wb-user-security-item p {
+    margin: 5px 0 0;
+    color: #879188;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.wb-user-security-status {
+    color: var(--user-green-dark);
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.wb-user-booking-tabs {
+    display: flex;
+    gap: 23px;
+    margin-bottom: 16px;
+    overflow-x: auto;
+    border-bottom: 1px solid var(--user-border);
+}
+
+.wb-user-booking-tabs span {
+    flex-shrink: 0;
+    padding: 0 0 12px;
+    color: #89938c;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.wb-user-booking-tabs span.active {
+    border-bottom: 2px solid var(--user-green);
+    color: var(--user-green-dark);
+}
+
+.wb-user-bookings-empty {
+    min-height: 290px;
+    justify-content: center;
+}
+
+.wb-user-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 34px;
+    padding-top: 18px;
+    border-top: 1px solid var(--user-border);
+    color: #9aa39c;
+    font-size: 10px;
+}
+
+.wb-user-footer span:first-child {
+    color: var(--user-green-dark);
+    font-weight: 800;
+}
+
+.wb-user-mobile-page-title {
+    display: none;
+}
+
+@media (max-width: 900px) {
+    .wb-user-layout {
+        grid-template-columns: 220px minmax(0, 1fr);
+    }
+
+    .wb-user-main {
+        padding: 36px 25px 25px;
+    }
+
+    .wb-user-stats {
+        gap: 10px;
+    }
+
+    .wb-user-stat-card {
+        padding: 15px;
+    }
+}
+
+@media (max-width: 650px) {
+    .wb-user-topbar {
+        height: 66px;
+        padding: 0 18px;
+    }
+
+    .wb-user-brand {
+        font-size: 19px;
+    }
+
+    .wb-user-topbar-right {
+        gap: 13px;
+    }
+
+    .wb-user-explore-link {
+        font-size: 11px;
+    }
+
+    .wb-user-topbar-avatar {
+        width: 34px;
+        height: 34px;
+    }
+
+    .wb-user-mobile-toggle {
+        display: grid;
+        place-items: center;
+        width: 34px;
+        height: 34px;
+    }
+
+    .wb-user-layout {
+        display: block;
+        min-height: calc(100vh - 66px);
+    }
+
+    .wb-user-sidebar {
+        position: fixed;
+        top: 66px;
+        left: 0;
+        bottom: 0;
+        z-index: 900;
+        width: min(290px, 85vw);
+        height: auto;
+        transform: translateX(-105%);
+        transition: transform .22s ease;
+        box-shadow: 12px 0 30px rgba(0, 0, 0, .08);
+    }
+
+    .wb-user-sidebar.open {
+        transform: translateX(0);
+    }
+
+    .wb-user-main {
+        padding: 25px 17px;
+    }
+
+    .wb-user-mobile-page-title {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        margin-bottom: 25px;
+    }
+
+    .wb-user-mobile-page-title strong {
+        font-family: Manrope, sans-serif;
+        font-size: 17px;
+    }
+
+    .wb-user-welcome {
+        align-items: flex-start;
+    }
+
+    .wb-user-welcome h1,
+    .wb-user-page-heading h1 {
+        font-size: 27px;
+    }
+
+    .wb-user-welcome-icon {
+        width: 52px;
+        height: 52px;
+        border-radius: 15px;
+    }
+
+    .wb-user-welcome-icon svg {
+        width: 23px;
+    }
+
+    .wb-user-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .wb-user-stat-card {
+        min-height: 115px;
+    }
+
+    .wb-user-panel {
+        padding: 18px;
+    }
+
+    .wb-user-form-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .wb-user-security-item {
+        flex-wrap: wrap;
+    }
+
+    .wb-user-security-item > div {
+        min-width: calc(100% - 65px);
+    }
+
+    .wb-user-footer {
+        flex-direction: column;
+        gap: 6px;
+    }
+}
+
+@media (max-width: 380px) {
+    .wb-user-explore-link {
+        display: none;
+    }
+
+    .wb-user-panel-heading {
+        align-items: flex-start;
+    }
+
+    .wb-user-text-link {
+        white-space: nowrap;
+    }
+}
+
+.wb-user-booking-tabs button {
+    border: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    padding: 10px 14px;
+    font: inherit;
+}
+
+.wb-user-booking-tabs button.active {
+    color: #059669;
+    border-bottom: 2px solid #059669;
+    font-weight: 700;
+}
+
+.wb-user-booking-list {
+    display: grid;
+    gap: 16px;
+}
+
+.wb-user-booking-card {
+    padding: 20px;
+}
+
+.wb-user-booking-card-main {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.wb-user-booking-image,
+.wb-user-booking-image-placeholder {
+    width: 112px;
+    height: 92px;
+    flex: 0 0 112px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.wb-user-booking-image-placeholder {
+    display: grid;
+    place-items: center;
+    background: #eaf5ef;
+    color: #059669;
+}
+
+.wb-user-booking-details {
+    display: grid;
+    gap: 6px;
+    flex: 1;
+}
+
+.wb-user-booking-details h3,
+.wb-user-booking-details p {
+    margin: 0;
+}
+
+.wb-user-booking-meta {
+    display: grid;
+    justify-items: end;
+    gap: 10px;
+}
+
+.wb-user-booking-status {
+    border-radius: 20px;
+    padding: 5px 10px;
+    background: #eef2f0;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.wb-user-booking-status.status-approved {
+    background: #e5f5eb;
+    color: #087443;
+}
+
+.wb-user-booking-status.status-cancelled,
+.wb-user-booking-status.status-rejected {
+    background: #fcebea;
+    color: #b42318;
+}
+
+.wb-user-booking-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid #e8eeea;
+}
+
+.wb-user-booking-error {
+    margin-bottom: 16px;
+    color: #b42318;
+}
+
+.wb-user-loading {
+    min-height: 70vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+    .wb-user-booking-card-main {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .wb-user-booking-meta {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .wb-user-booking-image,
+    .wb-user-booking-image-placeholder {
+        width: 84px;
+        height: 84px;
+        flex-basis: 84px;
+    }
+}
+
+/* Profile photo rendering */
+.wb-user-topbar-avatar,
+.wb-user-sidebar-avatar,
+.wb-user-account-avatar,
+.wb-user-large-avatar {
+    overflow: hidden;
+}
+
+.wb-user-topbar-avatar img,
+.wb-user-sidebar-avatar img,
+.wb-user-account-avatar img,
+.wb-user-large-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: inherit;
+}
+
+.wb-user-large-avatar {
+    width: 76px;
+    height: 76px;
+    font-size: 25px;
+}
+
+.wb-user-profile-heading {
+    align-items: flex-start;
+}
+
+.wb-user-photo-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+}
+
+.wb-user-photo-copy h2,
+.wb-user-photo-copy p {
+    margin: 0;
+}
+
+.wb-user-photo-copy small,
+.wb-user-form-grid label small {
+    color: #89938c;
+    font-size: 10px;
+    font-weight: 400;
+}
+
+.wb-user-upload-button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 34px;
+    padding: 0 13px;
+    border: 1px solid #cfe5d6;
+    border-radius: 8px;
+    background: #f3faf5;
+    color: #047857;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.wb-user-upload-button input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.wb-user-profile-form {
+    margin-top: 22px;
+}
+
+.wb-user-form-grid input:not([readonly]) {
+    background: #fff;
+    color: #27342b;
+}
+
+.wb-user-form-grid input:focus {
+    border-color: #059669;
+    box-shadow: 0 0 0 3px rgba(5, 150, 105, .09);
+}
+
+.wb-user-form-grid input[readonly] {
+    background: #f6f8f6;
+    color: #879188;
+    cursor: not-allowed;
+}
+
+.wb-user-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 24px;
+}
+
+.wb-user-form-actions button:disabled,
+.wb-user-upload-button:has(input:disabled) {
+    opacity: .6;
+    cursor: wait;
+}
+
+.wb-user-form-success,
+.wb-user-form-error {
+    margin-top: 18px;
+    padding: 11px 13px;
+    border-radius: 9px;
+    font-size: 12px;
+}
+
+.wb-user-form-success {
+    background: #edf8f0;
+    color: #087443;
+}
+
+.wb-user-form-error {
+    background: #fff0ef;
+    color: #b42318;
+}
+
+/* Recent booking cards on overview */
+.wb-user-recent-list {
+    display: grid;
+    margin-top: 18px;
+}
+
+.wb-user-recent-booking {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 0;
+    border: 0;
+    border-top: 1px solid #eef1ee;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+}
+
+.wb-user-recent-booking:hover .wb-user-recent-info strong {
+    color: #059669;
+}
+
+.wb-user-recent-booking > img,
+.wb-user-recent-placeholder {
+    width: 76px;
+    height: 66px;
+    flex: 0 0 76px;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+.wb-user-recent-placeholder {
+    display: grid;
+    place-items: center;
+    background: #edf6f0;
+    color: #059669;
+}
+
+.wb-user-recent-info {
+    min-width: 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.wb-user-recent-info strong {
+    overflow: hidden;
+    color: #303b33;
+    font-size: 12px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.wb-user-recent-info small {
+    color: #879188;
+    font-size: 10px;
+}
+
+.wb-user-recent-end {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+}
+
+.wb-user-recent-end > strong {
+    color: #303b33;
+    font-size: 12px;
+}
+
+.wb-user-recent-loading {
+    padding: 35px 10px;
+    color: #879188;
+    text-align: center;
+    font-size: 12px;
+}
+
+.wb-user-booking-status.status-pending {
+    background: #fff7e6;
+    color: #9a6700;
+}
+
+.wb-user-booking-status.status-completed {
+    background: #e5f5eb;
+    color: #087443;
+}
+
+@media (max-width: 600px) {
+    .wb-user-recent-booking {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .wb-user-recent-end {
+        margin-left: 90px;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        width: calc(100% - 90px);
+    }
+
+    .wb-user-form-actions {
+        justify-content: stretch;
+    }
+
+    .wb-user-form-actions button {
+        width: 100%;
+    }
+}
+
+/* =========================================================
+   WATERBNB CUSTOMER DASHBOARD — VISUAL REFINEMENT
+   ========================================================= */
+
+.wb-user-dashboard {
+    --user-green: #16845f;
+    --user-green-dark: #106b4d;
+    --user-ink: #202b25;
+    --user-muted: #7c8980;
+    --user-border: #e9eee9;
+    --user-soft: #f2f6f1;
+
+    background: #f6f8f5;
+    color: var(--user-ink);
+    font-family: "DM Sans", sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Top navigation */
+
+.wb-user-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    height: 72px;
+    padding: 0 clamp(22px, 5vw, 76px);
+    background: rgba(255, 255, 255, .94);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid #e9eee9;
+}
+
+.wb-user-brand {
+    gap: 11px;
+    color: #176e50;
+    font-size: 21px;
+    letter-spacing: -.7px;
+}
+
+.wb-user-brand-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: #176e50;
+    box-shadow: 0 4px 10px rgba(23, 110, 80, .17);
+}
+
+.wb-user-explore-link {
+    color: #526157;
+    font-size: 13px;
+    transition: color .2s ease;
+}
+
+.wb-user-explore-link:hover {
+    color: #16845f;
+}
+
+/* Main page structure */
+
+.wb-user-layout {
+    grid-template-columns: 255px minmax(0, 1fr);
+    max-width: 1600px;
+}
+
+.wb-user-sidebar {
+    top: 72px;
+    height: calc(100vh - 72px);
+    padding: 39px 19px 24px;
+    background: #fff;
+    border-right: 1px solid #e9eee9;
+}
+
+.wb-user-sidebar-heading {
+    padding-left: 13px;
+}
+
+.wb-user-sidebar-heading span {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #9aa69d;
+}
+
+.wb-user-sidebar-heading strong {
+    font-size: 21px;
+    letter-spacing: -.6px;
+}
+
+.wb-user-navigation {
+    gap: 5px;
+}
+
+.wb-user-nav-item {
+    min-height: 47px;
+    border-radius: 10px;
+    padding: 0 13px;
+    color: #77837a;
+    font-size: 12px;
+    transition: all .2s ease;
+}
+
+.wb-user-nav-item svg {
+    width: 18px;
+    height: 18px;
+    stroke-width: 1.8;
+}
+
+.wb-user-nav-item:hover {
+    background: #f5f8f4;
+    color: #176e50;
+    transform: translateX(2px);
+}
+
+.wb-user-nav-item.active {
+    background: #eaf4ed;
+    color: #176e50;
+    font-weight: 700;
+}
+
+.wb-user-sidebar-profile {
+    padding: 19px 8px;
+}
+
+.wb-user-sidebar-avatar {
+    width: 40px;
+    height: 40px;
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 1px #e4eee6;
+}
+
+.wb-user-sidebar-profile strong {
+    color: #2c3930;
+    font-size: 12px;
+}
+
+.wb-user-back-link {
+    color: #718077;
+    transition: color .2s ease;
+}
+
+.wb-user-back-link:hover {
+    color: #16845f;
+}
+
+/* Main content */
+
+.wb-user-main {
+    max-width: 1180px;
+    padding: 53px clamp(25px, 5vw, 76px) 35px;
+}
+
+.wb-user-eyebrow {
+    display: inline-block;
+    color: #16845f;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.wb-user-welcome {
+    position: relative;
+    min-height: 190px;
+    padding: 34px 38px;
+    margin-bottom: 25px;
+    overflow: hidden;
+    border: 1px solid #dcebe0;
+    border-radius: 20px;
+    background:
+        radial-gradient(circle at 88% 15%, rgba(255,255,255,.65), transparent 26%),
+        linear-gradient(115deg, #e9f4eb 0%, #f3f7ef 55%, #e8f2e9 100%);
+}
+
+.wb-user-welcome h1,
+.wb-user-page-heading h1 {
+    margin-top: 12px;
+    color: #20362a;
+    font-size: clamp(29px, 3vw, 38px);
+    line-height: 1.2;
+    letter-spacing: -1.5px;
+}
+
+.wb-user-welcome p,
+.wb-user-page-heading p {
+    margin-top: 10px;
+    color: #758379;
+    font-size: 13px;
+}
+
+.wb-user-welcome-icon {
+    width: 82px;
+    height: 82px;
+    border: 1px solid rgba(22, 132, 95, .12);
+    border-radius: 25px;
+    background: rgba(255,255,255,.7);
+    color: #16845f;
+    box-shadow: 0 8px 24px rgba(40, 90, 60, .06);
+}
+
+.wb-user-welcome-icon svg {
+    width: 32px;
+    height: 32px;
+    stroke-width: 1.4;
+}
+
+/* Statistics */
+
+.wb-user-stats {
+    gap: 15px;
+    margin-bottom: 24px;
+}
+
+.wb-user-stat-card {
+    min-height: 155px;
+    padding: 20px 21px;
+    border: 1px solid #e8eee8;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 3px 12px rgba(29, 55, 38, .025);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.wb-user-stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(29, 55, 38, .07);
+}
+
+.wb-user-stat-icon {
+    width: 37px;
+    height: 37px;
+    border-radius: 11px;
+    background: #edf5ee;
+    color: #16845f;
+}
+
+.wb-user-stat-card > strong {
+    margin-top: 1px;
+    color: #26382d;
+    font-size: 28px;
+    letter-spacing: -.8px;
+}
+
+.wb-user-stat-label {
+    color: #758278;
+    font-size: 11px;
+}
+
+.wb-user-stat-card > small {
+    color: #a0aaa2;
+    font-size: 10px;
+}
+
+/* Content panels */
+
+.wb-user-panel {
+    padding: 26px;
+    margin-bottom: 20px;
+    border: 1px solid #e8eee8;
+    border-radius: 17px;
+    background: #fff;
+    box-shadow: 0 3px 12px rgba(29, 55, 38, .025);
+}
+
+.wb-user-panel-heading h2 {
+    color: #29382e;
+    font-size: 17px;
+    letter-spacing: -.35px;
+}
+
+.wb-user-panel-heading p {
+    color: #8a968d;
+    font-size: 11px;
+}
+
+.wb-user-text-link {
+    color: #16845f;
+    font-size: 11px;
+    transition: gap .2s ease;
+}
+
+.wb-user-text-link:hover {
+    gap: 10px;
+}
+
+/* Empty states */
+
+.wb-user-empty {
+    padding: 42px 20px 29px;
+}
+
+.wb-user-empty-icon {
+    width: 64px;
+    height: 64px;
+    border: 1px solid #e0eee3;
+    border-radius: 20px;
+    background: #f0f7f0;
+    color: #16845f;
+}
+
+.wb-user-empty h3 {
+    color: #2c3b31;
+    font-size: 16px;
+}
+
+.wb-user-empty p {
+    color: #87938a;
+    font-size: 11px;
+}
+
+.wb-user-primary-button {
+    min-height: 42px;
+    padding: 0 19px;
+    border-radius: 10px;
+    background: #176e50;
+    box-shadow: 0 4px 10px rgba(23, 110, 80, .12);
+    font-size: 11px;
+    transition: all .2s ease;
+}
+
+.wb-user-primary-button:hover {
+    background: #105a40;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 15px rgba(23, 110, 80, .18);
+}
+
+/* Account summary */
+
+.wb-user-account-row {
+    padding-top: 20px;
+}
+
+.wb-user-account-avatar {
+    width: 46px;
+    height: 46px;
+    box-shadow: 0 0 0 4px #f1f7f1;
+}
+
+.wb-user-account-copy strong {
+    color: #29382e;
+    font-size: 13px;
+}
+
+.wb-user-account-copy span {
+    color: #89958c;
+    font-size: 11px;
+}
+
+.wb-user-icon-button {
+    transition: all .2s ease;
+}
+
+.wb-user-icon-button:hover {
+    border-color: #c8e2cf;
+    background: #f1f7f1;
+    color: #16845f;
+}
+
+/* Personal information */
+
+.wb-user-page-heading {
+    margin-bottom: 30px;
+}
+
+.wb-user-page-heading h1 {
+    font-size: 32px;
+}
+
+.wb-user-profile-heading {
+    padding-bottom: 26px;
+}
+
+.wb-user-large-avatar {
+    width: 82px;
+    height: 82px;
+    border: 3px solid #fff;
+    box-shadow: 0 0 0 1px #e2ebe3, 0 5px 15px rgba(30, 60, 40, .06);
+    font-size: 27px;
+}
+
+.wb-user-photo-copy h2 {
+    color: #29382e;
+    font-size: 17px;
+}
+
+.wb-user-photo-copy p {
+    color: #89958c;
+    font-size: 11px;
+}
+
+.wb-user-upload-button {
+    min-height: 36px;
+    padding: 0 15px;
+    border-color: #d9e9dc;
+    background: #f2f8f2;
+    color: #176e50;
+    transition: all .2s ease;
+}
+
+.wb-user-upload-button:hover {
+    border-color: #a9d2b4;
+    background: #eaf5eb;
+}
+
+.wb-user-form-grid {
+    gap: 22px;
+}
+
+.wb-user-form-grid label {
+    gap: 9px;
+    color: #56655a;
+    font-size: 11px;
+}
+
+.wb-user-form-grid input {
+    height: 46px;
+    padding: 0 14px;
+    border-color: #e5ebe5;
+    border-radius: 10px;
+    background: #fbfcfa;
+    font-size: 12px;
+    transition: border .2s ease, box-shadow .2s ease;
+}
+
+.wb-user-form-grid input:focus {
+    border-color: #7dbb96;
+    box-shadow: 0 0 0 3px rgba(22, 132, 95, .08);
+}
+
+.wb-user-form-actions {
+    margin-top: 28px;
+}
+
+.wb-user-form-actions .wb-user-primary-button {
+    min-width: 145px;
+}
+
+/* Recent bookings */
+
+.wb-user-recent-booking {
+    padding: 17px 5px;
+    border-top-color: #eef2ed;
+    transition: background .2s ease;
+}
+
+.wb-user-recent-booking:hover {
+    background: #fbfdfb;
+}
+
+.wb-user-recent-booking > img,
+.wb-user-recent-placeholder {
+    width: 86px;
+    height: 72px;
+    flex-basis: 86px;
+    border-radius: 12px;
+}
+
+.wb-user-recent-info strong {
+    color: #2b3a30;
+    font-size: 12px;
+}
+
+.wb-user-recent-info small {
+    color: #8b978e;
+    font-size: 10px;
+}
+
+.wb-user-recent-end > strong {
+    color: #2d3b31;
+    font-size: 12px;
+}
+
+/* Booking history */
+
+.wb-user-booking-tabs {
+    gap: 7px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #e7eee7;
+}
+
+.wb-user-booking-tabs button {
+    position: relative;
+    padding: 12px 15px;
+    color: #87938a;
+    font-size: 11px;
+    transition: color .2s ease;
+}
+
+.wb-user-booking-tabs button:hover {
+    color: #176e50;
+}
+
+.wb-user-booking-tabs button.active {
+    color: #176e50;
+    border-bottom: 2px solid #176e50;
+}
+
+.wb-user-booking-card {
+    border-radius: 16px;
+    transition: box-shadow .2s ease, transform .2s ease;
+}
+
+.wb-user-booking-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 9px 24px rgba(29, 55, 38, .06);
+}
+
+.wb-user-booking-image,
+.wb-user-booking-image-placeholder {
+    width: 126px;
+    height: 100px;
+    flex-basis: 126px;
+    border-radius: 12px;
+}
+
+.wb-user-booking-details h3 {
+    color: #29382e;
+    font-family: Manrope, sans-serif;
+    font-size: 14px;
+    letter-spacing: -.2px;
+}
+
+.wb-user-booking-details p,
+.wb-user-booking-details span {
+    color: #89958c;
+    font-size: 10px;
+}
+
+.wb-user-booking-meta > strong {
+    color: #29382e;
+    font-size: 14px;
+}
+
+.wb-user-booking-status {
+    padding: 6px 11px;
+    font-size: 10px;
+}
+
+.wb-user-booking-actions {
+    border-top-color: #edf1ed;
+}
+
+.wb-user-booking-actions .wb-user-secondary-button {
+    min-height: 36px;
+    border-color: #f0d9d7;
+    color: #b34d48;
+    transition: all .2s ease;
+}
+
+.wb-user-booking-actions .wb-user-secondary-button:hover {
+    border-color: #e8b9b5;
+    background: #fff7f6;
+}
+
+/* Security section */
+
+.wb-user-security-item {
+    padding: 22px 0;
+}
+
+.wb-user-security-icon {
+    width: 44px;
+    height: 44px;
+    border: 1px solid #e4eee5;
+    border-radius: 13px;
+    background: #f0f7f0;
+}
+
+.wb-user-security-item strong {
+    color: #344238;
+    font-size: 12px;
+}
+
+.wb-user-security-item p {
+    color: #89958c;
+    font-size: 10px;
+}
+
+.wb-user-security-status {
+    padding: 6px 10px;
+    border-radius: 20px;
+    background: #edf7ef;
+    font-size: 10px;
+}
+
+/* Footer */
+
+.wb-user-footer {
+    margin-top: 38px;
+    padding-top: 20px;
+    color: #a0aaa2;
+    font-size: 10px;
+}
+
+/* Responsive refinements */
+
+@media (max-width: 900px) {
+    .wb-user-main {
+        padding: 35px 24px;
+    }
+
+    .wb-user-welcome {
+        padding: 28px;
+    }
+}
+
+@media (max-width: 650px) {
+    .wb-user-topbar {
+        height: 66px;
+        padding: 0 18px;
+    }
+
+    .wb-user-sidebar {
+        top: 66px;
+        height: auto;
+    }
+
+    .wb-user-main {
+        padding: 25px 17px;
+    }
+
+    .wb-user-welcome {
+        min-height: 155px;
+        padding: 24px 21px;
+        border-radius: 16px;
+    }
+
+    .wb-user-welcome h1 {
+        font-size: 26px;
+    }
+
+    .wb-user-welcome p {
+        max-width: 230px;
+        font-size: 11px;
+    }
+
+    .wb-user-welcome-icon {
+        width: 49px;
+        height: 49px;
+        border-radius: 15px;
+    }
+
+    .wb-user-stats {
+        gap: 10px;
+    }
+
+    .wb-user-stat-card {
+        min-height: 125px;
+        padding: 16px;
+        border-radius: 14px;
+    }
+
+    .wb-user-panel {
+        padding: 19px;
+        border-radius: 15px;
+    }
+
+    .wb-user-page-heading h1 {
+        font-size: 27px;
+    }
+
+    .wb-user-booking-card-main {
+        gap: 12px;
+    }
+
+    .wb-user-booking-image,
+    .wb-user-booking-image-placeholder {
+        width: 84px;
+        height: 84px;
+        flex-basis: 84px;
+    }
+
+    .wb-user-booking-details h3 {
+        font-size: 12px;
+    }
+
+    .wb-user-booking-tabs {
+        gap: 1px;
+    }
+
+    .wb-user-booking-tabs button {
+        padding: 11px 10px;
+        font-size: 10px;
+    }
+
+    .wb-user-large-avatar {
+        width: 68px;
+        height: 68px;
+    }
+}
+
+/* WaterBNB account page — simplified layout */
+
+.wb-user-dashboard {
+    width: 100%;
+    min-height: 100vh;
+    background: #f7f9f6;
+    color: #26372d;
+}
+
+.wb-user-topbar {
+    width: 100%;
+    height: 72px;
+    padding: 0 clamp(24px, 5vw, 76px);
+    background: #fff;
+    border-bottom: 1px solid #e8eee8;
+    box-shadow: none;
+}
+
+.wb-user-brand {
+    gap: 0;
+    color: #176e50;
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.wb-user-brand-icon {
+    display: none;
+}
+
+.wb-user-layout {
+    width: 100%;
+    max-width: none;
+    min-height: calc(100vh - 72px);
+    grid-template-columns: 245px minmax(0, 1fr);
+    margin: 0;
+}
+
+.wb-user-sidebar {
+    position: sticky;
+    top: 72px;
+    height: calc(100vh - 72px);
+    padding: 36px 20px 24px;
+    border-right: 1px solid #e8eee8;
+    background: #fff;
+    box-shadow: none;
+}
+
+.wb-user-sidebar-heading {
+    padding-bottom: 24px;
+}
+
+.wb-user-sidebar-heading strong {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.wb-user-navigation {
+    gap: 3px;
+}
+
+.wb-user-nav-item {
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.wb-user-nav-item:hover {
+    transform: none;
+    background: #f4f8f4;
+}
+
+.wb-user-nav-item.active {
+    background: #eaf3ed;
+    color: #176e50;
+    font-weight: 700;
+}
+
+.wb-user-sidebar-profile {
+    display: none;
+}
+
+.wb-user-back-link {
+    padding: 15px 10px 5px;
+    border-top: 1px solid #e8eee8;
+    font-size: 12px;
+}
+
+.wb-user-main {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    margin: 0;
+    padding: 42px clamp(28px, 4.5vw, 76px) 28px;
+}
+
+.wb-user-welcome {
+    min-height: 0;
+    padding: 0;
+    margin: 0 0 28px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.wb-user-welcome-icon {
+    display: none;
+}
+
+.wb-user-welcome h1,
+.wb-user-page-heading h1 {
+    margin: 8px 0;
+    color: #26372d;
+    font-size: clamp(26px, 2.2vw, 34px);
+    font-weight: 750;
+    letter-spacing: -1px;
+}
+
+.wb-user-welcome p,
+.wb-user-page-heading p {
+    color: #7d8980;
+    font-size: 13px;
+}
+
+.wb-user-stats {
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.wb-user-stat-card {
+    min-height: 118px;
+    padding: 18px 20px;
+    gap: 6px;
+    border: 1px solid #e8eee8;
+    border-radius: 12px;
+    box-shadow: none;
+}
+
+.wb-user-stat-card:hover {
+    transform: none;
+    box-shadow: 0 4px 14px rgba(30, 60, 40, .04);
+}
+
+.wb-user-stat-icon {
+    display: none;
+}
+
+.wb-user-stat-label {
+    font-size: 12px;
+}
+
+.wb-user-stat-card > strong {
+    font-size: 27px;
+    color: #176e50;
+}
+
+.wb-user-stat-card > small {
+    font-size: 11px;
+}
+
+.wb-user-panel {
+    padding: 24px;
+    margin-bottom: 18px;
+    border: 1px solid #e8eee8;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: none;
+}
+
+.wb-user-panel-heading h2 {
+    color: #29382e;
+    font-size: 17px;
+}
+
+.wb-user-panel-heading p {
+    font-size: 12px;
+}
+
+.wb-user-empty {
+    padding: 32px 20px;
+}
+
+.wb-user-empty-icon {
+    display: none;
+}
+
+.wb-user-recent-placeholder,
+.wb-user-booking-image-placeholder {
+    background: #f0f4ef;
+    border: 1px solid #e8eee8;
+}
+
+.wb-user-account-avatar {
+    box-shadow: none;
+}
+
+.wb-user-booking-card:hover {
+    transform: none;
+    box-shadow: 0 4px 14px rgba(30, 60, 40, .04);
+}
+
+.wb-user-footer {
+    margin-top: 28px;
+    padding-top: 16px;
+    border-top: 1px solid #e8eee8;
+}
+
+@media (min-width: 1500px) {
+    .wb-user-main {
+        padding-right: 5vw;
+        padding-left: 5vw;
+    }
+}
+
+@media (max-width: 900px) {
+    .wb-user-layout {
+        grid-template-columns: 215px minmax(0, 1fr);
+    }
+
+    .wb-user-main {
+        padding: 32px 24px;
+    }
+}
+
+@media (max-width: 650px) {
+    .wb-user-layout {
+        display: block;
+    }
+
+    .wb-user-main {
+        padding: 24px 17px;
+    }
+
+    .wb-user-welcome {
+        min-height: 0;
+        padding: 0;
+        margin-bottom: 22px;
+    }
+
+    .wb-user-stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .wb-user-stat-card {
+        min-height: 100px;
+        padding: 13px 10px;
+    }
+
+    .wb-user-stat-card > strong {
+        font-size: 22px;
+    }
+
+    .wb-user-stat-card > small {
+        font-size: 9px;
+    }
+}
+
+/* =====================================================
+   WATERBNB — FULL-BLEED DARK THEME
+   ===================================================== */
+
+body:has(.wb-user-dashboard),
+html:has(.wb-user-dashboard) {
+    background: #101713 !important;
+    overflow-x: hidden;
+}
+
+/* Break out of Frappe's centered page container */
+.wb-user-dashboard {
+    --user-green: #43a77d;
+    --user-green-dark: #55bd91;
+    --user-ink: #edf4ef;
+    --user-muted: #9aa99f;
+    --user-border: #29372f;
+    --user-soft: #1b2720;
+
+    position: relative;
+    width: 100vw !important;
+    max-width: none !important;
+    min-height: 100vh;
+    margin-left: calc(50% - 50vw) !important;
+    padding: 0;
+    background: #141d18 !important;
+    color: #edf4ef !important;
+    font-family: "DM Sans", sans-serif;
+}
+
+/* Remove the white gutters from common Frappe wrappers */
+body:has(.wb-user-dashboard) .page-container,
+body:has(.wb-user-dashboard) .page_content,
+body:has(.wb-user-dashboard) .page-content,
+body:has(.wb-user-dashboard) .web-page-content,
+body:has(.wb-user-dashboard) main.container {
+    width: 100% !important;
+    max-width: none !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    background: #141d18 !important;
+}
+
+/* Full-width header */
+.wb-user-topbar {
+    width: 100%;
+    height: 74px;
+    padding: 0 clamp(24px, 4vw, 64px);
+    background: #18231d !important;
+    border-bottom: 1px solid #29372f !important;
+    box-shadow: none !important;
+}
+
+.wb-user-brand {
+    color: #65c596 !important;
+}
+
+.wb-user-explore-link {
+    color: #c0cec4 !important;
+}
+
+.wb-user-explore-link:hover {
+    color: #65c596 !important;
+}
+
+.wb-user-topbar-avatar,
+.wb-user-sidebar-avatar,
+.wb-user-account-avatar,
+.wb-user-large-avatar {
+    background: #263b30 !important;
+    color: #75d1a2 !important;
+    box-shadow: none !important;
+    border-color: #344b3d !important;
+}
+
+/* Full-width content layout */
+.wb-user-layout {
+    display: grid;
+    width: 100%;
+    max-width: none !important;
+    min-height: calc(100vh - 74px);
+    grid-template-columns: 245px minmax(0, 1fr);
+    margin: 0;
+    background: #141d18 !important;
+}
+
+.wb-user-sidebar {
+    position: sticky;
+    top: 74px;
+    height: calc(100vh - 74px);
+    padding: 36px 20px 24px;
+    background: #18231d !important;
+    border-right: 1px solid #29372f !important;
+}
+
+.wb-user-sidebar-heading span,
+.wb-user-mobile-page-title span {
+    color: #84968a !important;
+}
+
+.wb-user-sidebar-heading strong {
+    color: #edf4ef !important;
+}
+
+.wb-user-nav-item {
+    color: #a8b7ad !important;
+}
+
+.wb-user-nav-item svg {
+    display: none !important;
+}
+
+.wb-user-nav-item:hover {
+    background: #22332a !important;
+    color: #70c99a !important;
+    transform: none !important;
+}
+
+.wb-user-nav-item.active {
+    background: #244333 !important;
+    color: #7bd5a5 !important;
+}
+
+.wb-user-nav-item.active svg {
+    display: none !important;
+}
+
+.wb-user-nav-item > svg:last-child {
+    display: none !important;
+}
+
+.wb-user-back-link {
+    color: #9eafa4 !important;
+    border-color: #29372f !important;
+}
+
+.wb-user-back-link:hover {
+    color: #75d1a2 !important;
+}
+
+/* Main content fills all remaining horizontal space */
+.wb-user-main {
+    width: 100%;
+    max-width: none !important;
+    min-width: 0;
+    margin: 0;
+    padding: 42px clamp(28px, 4vw, 72px) 30px;
+    background: #141d18 !important;
+}
+
+.wb-user-welcome {
+    min-height: 0;
+    padding: 0;
+    margin-bottom: 30px;
+    border: 0;
+    border-radius: 0;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+.wb-user-eyebrow {
+    color: #69c795 !important;
+}
+
+.wb-user-welcome h1,
+.wb-user-page-heading h1 {
+    color: #f0f5f1 !important;
+}
+
+.wb-user-welcome p,
+.wb-user-page-heading p {
+    color: #9aa99f !important;
+}
+
+/* Statistics */
+.wb-user-stat-card {
+    min-height: 120px;
+    padding: 20px 22px;
+    border: 1px solid #29372f !important;
+    border-radius: 12px;
+    background: #1b2720 !important;
+    box-shadow: none !important;
+}
+
+.wb-user-stat-card:hover {
+    transform: none !important;
+    border-color: #3c5947 !important;
+    box-shadow: none !important;
+}
+
+.wb-user-stat-icon {
+    display: none !important;
+}
+
+.wb-user-stat-label {
+    color: #a5b3a9 !important;
+}
+
+.wb-user-stat-card > strong {
+    color: #70d09d !important;
+}
+
+.wb-user-stat-card > small {
+    color: #83948a !important;
+}
+
+/* Panels and cards */
+.wb-user-panel {
+    padding: 25px;
+    border: 1px solid #29372f !important;
+    border-radius: 12px;
+    background: #1b2720 !important;
+    box-shadow: none !important;
+}
+
+.wb-user-panel-heading h2 {
+    color: #edf4ef !important;
+}
+
+.wb-user-panel-heading p {
+    color: #95a59a !important;
+}
+
+.wb-user-text-link {
+    color: #70d09d !important;
+}
+
+/* Booking rows */
+.wb-user-recent-booking {
+    border-top-color: #2a382f !important;
+    background: transparent !important;
+}
+
+.wb-user-recent-booking:hover {
+    background: #202e25 !important;
+}
+
+.wb-user-recent-info strong,
+.wb-user-recent-end > strong {
+    color: #e7f0e9 !important;
+}
+
+.wb-user-recent-info small,
+.wb-user-recent-loading {
+    color: #9aa99f !important;
+}
+
+.wb-user-recent-placeholder,
+.wb-user-booking-image-placeholder {
+    background: #26372d !important;
+    border-color: #34483a !important;
+    color: #78c99d !important;
+}
+
+/* Profile */
+.wb-user-account-row {
+    border-top-color: #2a382f !important;
+}
+
+.wb-user-account-copy strong,
+.wb-user-photo-copy h2 {
+    color: #edf4ef !important;
+}
+
+.wb-user-account-copy span,
+.wb-user-photo-copy p,
+.wb-user-photo-copy small {
+    color: #9aa99f !important;
+}
+
+.wb-user-icon-button {
+    background: #223128 !important;
+    border-color: #35473b !important;
+    color: #b9c9bd !important;
+}
+
+/* Forms */
+.wb-user-profile-heading {
+    border-bottom-color: #2a382f !important;
+}
+
+.wb-user-form-grid label {
+    color: #b7c5bb !important;
+}
+
+.wb-user-form-grid input {
+    background: #152019 !important;
+    border-color: #34443a !important;
+    color: #edf4ef !important;
+}
+
+.wb-user-form-grid input::placeholder {
+    color: #78887d !important;
+}
+
+.wb-user-form-grid input:focus {
+    border-color: #55bd91 !important;
+    box-shadow: 0 0 0 3px rgba(85, 189, 145, .12) !important;
+}
+
+.wb-user-form-grid input[readonly] {
+    background: #202c24 !important;
+    color: #98a89d !important;
+}
+
+.wb-user-form-grid label small {
+    color: #84948a !important;
+}
+
+.wb-user-upload-button {
+    background: #22382b !important;
+    border-color: #3b624a !important;
+    color: #83d4a7 !important;
+}
+
+.wb-user-primary-button {
+    background: #267b55 !important;
+    color: #fff !important;
+    box-shadow: none !important;
+}
+
+.wb-user-primary-button:hover {
+    background: #319367 !important;
+}
+
+/* Booking filters and history */
+.wb-user-booking-tabs {
+    border-bottom-color: #29372f !important;
+}
+
+.wb-user-booking-tabs button {
+    color: #9aa99f !important;
+}
+
+.wb-user-booking-tabs button.active {
+    color: #75d1a2 !important;
+    border-bottom-color: #55bd91 !important;
+}
+
+.wb-user-booking-card {
+    background: #1b2720 !important;
+}
+
+.wb-user-booking-details h3,
+.wb-user-booking-meta > strong {
+    color: #edf4ef !important;
+}
+
+.wb-user-booking-details p,
+.wb-user-booking-details span {
+    color: #9aa99f !important;
+}
+
+.wb-user-booking-actions {
+    border-top-color: #2a382f !important;
+}
+
+.wb-user-secondary-button {
+    background: #202d25 !important;
+    border-color: #394a3e !important;
+    color: #c1cec4 !important;
+}
+
+/* Status labels retain their semantic colors */
+.wb-user-booking-status.status-approved,
+.wb-user-booking-status.status-completed {
+    background: #214a34 !important;
+    color: #8de0ad !important;
+}
+
+.wb-user-booking-status.status-pending {
+    background: #493b20 !important;
+    color: #f0c875 !important;
+}
+
+.wb-user-booking-status.status-cancelled,
+.wb-user-booking-status.status-rejected {
+    background: #482b2b !important;
+    color: #f0a09a !important;
+}
+
+/* Security and empty states */
+.wb-user-security-item {
+    border-bottom-color: #2a382f !important;
+}
+
+.wb-user-security-item strong {
+    color: #e8f0ea !important;
+}
+
+.wb-user-security-item p {
+    color: #9aa99f !important;
+}
+
+.wb-user-security-icon {
+    background: #26392d !important;
+    border-color: #354b3b !important;
+    color: #79cda0 !important;
+}
+
+.wb-user-security-status {
+    background: #214331 !important;
+    color: #8cdbab !important;
+}
+
+.wb-user-empty h3 {
+    color: #e8f0ea !important;
+}
+
+.wb-user-empty p {
+    color: #9aa99f !important;
+}
+
+.wb-user-empty-icon {
+    display: none !important;
+}
+
+.wb-user-form-success {
+    background: #214331 !important;
+    color: #8cdbab !important;
+}
+
+.wb-user-form-error,
+.wb-user-booking-error {
+    background: #482b2b !important;
+    color: #f0a09a !important;
+}
+
+/* Footer */
+.wb-user-footer {
+    border-top-color: #29372f !important;
+    color: #829187 !important;
+}
+
+.wb-user-footer span:first-child {
+    color: #70c995 !important;
+}
+
+/* Remove any remaining decorative placeholder icons */
+.wb-user-recent-placeholder svg,
+.wb-user-booking-image-placeholder svg {
+    display: none !important;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .wb-user-layout {
+        grid-template-columns: 215px minmax(0, 1fr);
+    }
+
+    .wb-user-main {
+        padding: 32px 24px;
+    }
+}
+
+@media (max-width: 650px) {
+    .wb-user-dashboard {
+        width: 100vw !important;
+        margin-left: calc(50% - 50vw) !important;
+    }
+
+    .wb-user-layout {
+        display: block;
+    }
+
+    .wb-user-sidebar {
+        background: #18231d !important;
+    }
+
+    .wb-user-main {
+        padding: 25px 17px;
+    }
+
+    .wb-user-mobile-page-title strong {
+        color: #edf4ef !important;
+    }
+
+    .wb-user-stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .wb-user-stat-card {
+        min-height: 105px;
+        padding: 13px 10px;
+    }
+}
+
+.wb-user-remove-photo-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 10px;
+    padding: 9px 15px;
+    border: 1px solid #e4b5b5;
+    border-radius: 8px;
+    background: transparent;
+    color: #b42318;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.wb-user-remove-photo-button:hover {
+    background: #fff1f0;
+}
+
+.wb-user-remove-photo-button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.wb-navbar-profile-image {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+}
+
+
+/* Profile photo action group */
+.wb-user-photo-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 14px 0 8px;
+}
+
+.wb-user-photo-actions .wb-user-upload-button {
+    margin: 0;
+}
+
+.wb-user-remove-photo-button {
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid rgba(220, 120, 120, 0.35);
+    border-radius: 10px;
+    background: rgba(180, 65, 65, 0.08);
+    color: #e49a9a;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .2s ease, border-color .2s ease;
+}
+
+.wb-user-remove-photo-button:hover:not(:disabled) {
+    background: rgba(180, 65, 65, 0.17);
+    border-color: rgba(220, 120, 120, 0.65);
+}
+
+.wb-user-remove-photo-button:disabled {
+    opacity: .55;
+    cursor: wait;
+}
+
+/* Refined profile photo controls */
+.wb-user-photo-copy .wb-user-upload-button,
+.wb-user-photo-copy .wb-user-remove-photo-button {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+    min-height: 42px;
+    padding: 0 16px;
+    margin: 14px 8px 8px 0;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1;
+    box-sizing: border-box;
+    transition: all 180ms ease;
+}
+
+.wb-user-photo-copy .wb-user-upload-button {
+    background: #203b30;
+    border: 1px solid #38644e;
+    color: #8ce0b7;
+    cursor: pointer;
+}
+
+.wb-user-photo-copy .wb-user-upload-button:hover {
+    background: #294b3b;
+    border-color: #55a77d;
+}
+
+.wb-user-photo-copy .wb-user-remove-photo-button {
+    background: rgba(190, 75, 75, 0.07);
+    border: 1px solid rgba(220, 125, 125, 0.3);
+    color: #d99595;
+    cursor: pointer;
+}
+
+.wb-user-photo-copy .wb-user-remove-photo-button:hover:not(:disabled) {
+    background: rgba(190, 75, 75, 0.16);
+    border-color: #bd7777;
+    color: #f0aaaa;
+    transform: translateY(-1px);
+}
+
+.wb-user-photo-copy .wb-user-remove-photo-button:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+.wb-user-photo-copy > small {
+    display: block;
+    margin-top: 5px;
+    color: #91aaa0;
+    font-size: 12px;
+}
+
+
+/* Make Change photo and Remove photo identical in size */
+.wb-user-photo-copy .wb-user-upload-button,
+.wb-user-photo-copy .wb-user-remove-photo-button {
+    width: 137px !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    max-height: 44px !important;
+    padding: 0 !important;
+    margin: 14px 8px 8px 0 !important;
+    box-sizing: border-box !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 10px !important;
+    font-family: inherit !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+    vertical-align: middle !important;
+    white-space: nowrap !important;
+}
+
+.wb-user-photo-copy .wb-user-upload-button {
+    cursor: pointer;
+}
+
+.wb-user-photo-copy .wb-user-remove-photo-button {
+    cursor: pointer;
+}
+
+
+
+/* WATERBNB REVIEW UI REFINEMENT */
+
+/* Reminder: compact, readable, dismissible */
+.wb-user-main .wb-review-reminder {
+    display: flex !important;
+    align-items: center !important;
+    gap: 14px !important;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px 18px !important;
+    margin: 0 0 24px !important;
+    border: 1px solid rgba(111, 190, 145, .22) !important;
+    border-radius: 13px !important;
+    background: #1b2b22 !important;
+}
+.wb-user-main .wb-review-reminder > div {
+    flex: 1;
+    min-width: 0;
+    display: flex !important;
+    flex-direction: column;
+    gap: 4px !important;
+}
+.wb-user-main .wb-review-reminder strong {
+    color: #edf7ef !important;
+    font-size: 13px !important;
+    line-height: 1.4;
+}
+.wb-user-main .wb-review-reminder span {
+    color: #a5b9aa !important;
+    font-size: 12px !important;
+    line-height: 1.5;
+}
+.wb-user-main .wb-review-reminder button {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    min-height: 38px;
+    padding: 0 15px !important;
+    border: 1px solid #3b946b !important;
+    border-radius: 8px !important;
+    background: #247b56 !important;
+    color: #fff !important;
+    font-size: 12px !important;
+    font-weight: 650 !important;
+    cursor: pointer;
+}
+.wb-user-main .wb-review-reminder button:hover {
+    background: #2c9165 !important;
+}
+.wb-user-main .wb-review-reminder .wb-review-reminder-dismiss {
+    min-width: 30px;
+    min-height: 30px;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    color: #a9b9ad !important;
+    font-size: 20px !important;
+}
+
+/* Page headings and review panels */
+.wb-user-main .wb-user-page-heading {
+    margin-bottom: 25px;
+}
+.wb-user-main .wb-user-page-heading h1 {
+    margin: 7px 0 8px;
+}
+.wb-user-main .wb-review-form-panel,
+.wb-user-main .wb-user-panel:has(.wb-review-list) {
+    box-sizing: border-box;
+    width: 100%;
+    margin: 0 0 20px !important;
+    padding: 23px 25px !important;
+    border: 1px solid rgba(147, 176, 153, .14) !important;
+    border-radius: 15px !important;
+    background: #1a2a21 !important;
+}
+.wb-user-main .wb-review-form-panel .wb-user-panel-heading,
+.wb-user-main .wb-user-panel:has(.wb-review-list) .wb-user-panel-heading {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 17px;
+}
+.wb-user-main .wb-review-form-panel h2,
+.wb-user-main .wb-user-panel:has(.wb-review-list) h2 {
+    margin: 0 0 5px;
+    color: #f0f5f0 !important;
+    font-size: 17px !important;
+}
+.wb-user-main .wb-review-form-panel .wb-user-panel-heading p,
+.wb-user-main .wb-user-panel:has(.wb-review-list) .wb-user-panel-heading p {
+    margin: 0;
+    color: #9bad9f !important;
+    font-size: 12px !important;
+}
+
+/* Pending stay cards */
+.wb-user-main .wb-review-list {
+    display: flex !important;
+    flex-direction: column;
+    gap: 0 !important;
+}
+.wb-user-main .wb-review-booking {
+    display: grid !important;
+    grid-template-columns: 112px minmax(0, 1fr) auto;
+    align-items: center !important;
+    gap: 17px !important;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 15px 0 !important;
+    border-top: 1px solid rgba(147, 176, 153, .12) !important;
+}
+.wb-user-main .wb-review-booking:first-child {
+    border-top: 0 !important;
+}
+.wb-user-main .wb-review-booking > img,
+.wb-user-main .wb-review-booking > .wb-review-image-placeholder {
+    display: block;
+    width: 112px !important;
+    height: 86px !important;
+    min-width: 112px;
+    border-radius: 9px !important;
+    object-fit: cover !important;
+    background: #263b2e;
+}
+.wb-user-main .wb-review-booking-info {
+    display: flex !important;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px !important;
+    min-width: 0;
+}
+.wb-user-main .wb-review-booking-info strong {
+    color: #edf5ee !important;
+    font-size: 14px !important;
+    font-weight: 650 !important;
+    line-height: 1.4;
+}
+.wb-user-main .wb-review-booking-info span {
+    color: #9db1a1 !important;
+    font-size: 12px !important;
+}
+.wb-user-main .wb-review-booking-info small {
+    color: #819587 !important;
+    font-size: 11px !important;
+}
+.wb-user-main .wb-review-booking > button {
+    min-width: 118px;
+    min-height: 39px;
+    padding: 0 14px !important;
+    border: 1px solid #378b63 !important;
+    border-radius: 8px !important;
+    background: #247b56 !important;
+    color: #fff !important;
+    font-size: 12px !important;
+    font-weight: 650 !important;
+    cursor: pointer;
+}
+
+/* Review form */
+.wb-user-main .wb-review-form-panel {
+    border-color: rgba(90, 166, 117, .3) !important;
+}
+.wb-user-main .wb-review-close {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px;
+    padding: 0 !important;
+    border: 1px solid rgba(147, 176, 153, .2) !important;
+    border-radius: 8px !important;
+    background: #24382b !important;
+    color: #d8e5da !important;
+    font-size: 20px !important;
+    cursor: pointer;
+}
+.wb-user-main .wb-review-form-panel form {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+.wb-user-main .wb-review-rating-row {
+    display: grid !important;
+    grid-template-columns: minmax(150px, 220px) 1fr;
+    align-items: center !important;
+    gap: 15px !important;
+    padding: 14px 0 !important;
+    border-bottom: 1px solid rgba(147, 176, 153, .13) !important;
+}
+.wb-user-main .wb-review-rating-row strong {
+    color: #dce9de !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+}
+.wb-user-main .wb-review-stars {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 7px !important;
+}
+.wb-user-main .wb-review-stars button {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px;
+    padding: 0 !important;
+    border: 1px solid rgba(147, 176, 153, .24) !important;
+    border-radius: 8px !important;
+    background: #22352a !important;
+    color: #778c7d !important;
+    font-family: inherit !important;
+    font-size: 21px !important;
+    line-height: 1 !important;
+    cursor: pointer;
+    transition: color .15s ease, background .15s ease, border-color .15s ease;
+}
+.wb-user-main .wb-review-stars button.selected {
+    border-color: rgba(230, 178, 76, .5) !important;
+    background: rgba(230, 178, 76, .12) !important;
+    color: #efbd57 !important;
+}
+.wb-user-main .wb-review-stars button:hover {
+    border-color: #d9a844 !important;
+    color: #efbd57 !important;
+}
+.wb-user-main .wb-review-text-label {
+    display: flex !important;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px !important;
+    margin-top: 18px !important;
+    color: #dce9de !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+}
+.wb-user-main .wb-review-text-label span {
+    color: #8fa395 !important;
+    font-weight: 400 !important;
+}
+.wb-user-main .wb-review-text-label textarea {
+    display: block !important;
+    width: 100% !important;
+    min-height: 108px;
+    box-sizing: border-box !important;
+    padding: 12px 14px !important;
+    border: 1px solid rgba(147, 176, 153, .25) !important;
+    border-radius: 9px !important;
+    outline: none;
+    background: #14231a !important;
+    color: #edf5ee !important;
+    font-family: inherit !important;
+    font-size: 13px !important;
+    line-height: 1.6;
+    resize: vertical;
+}
+.wb-user-main .wb-review-text-label textarea:focus {
+    border-color: #479b70 !important;
+    box-shadow: 0 0 0 3px rgba(71, 155, 112, .12);
+}
+.wb-user-main .wb-review-text-label textarea::placeholder {
+    color: #718679 !important;
+}
+.wb-user-main .wb-review-form-actions {
+    display: flex !important;
+    align-items: center;
+    justify-content: flex-end !important;
+    gap: 10px !important;
+    margin-top: 18px !important;
+}
+.wb-user-main .wb-review-form-actions button {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 0 17px !important;
+    border-radius: 8px !important;
+    font-family: inherit !important;
+    font-size: 12px !important;
+    font-weight: 650 !important;
+    cursor: pointer;
+}
+.wb-user-main .wb-review-form-actions .wb-user-secondary-button {
+    border: 1px solid rgba(147, 176, 153, .25) !important;
+    background: transparent !important;
+    color: #c5d4c8 !important;
+}
+.wb-user-main .wb-review-form-actions .wb-user-primary-button {
+    border: 1px solid #378b63 !important;
+    background: #247b56 !important;
+    color: white !important;
+}
+.wb-user-main .wb-review-form-actions button:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+/* Submitted review history */
+.wb-user-main .wb-review-submitted {
+    padding: 17px 0 !important;
+    border-top: 1px solid rgba(147, 176, 153, .13) !important;
+}
+.wb-user-main .wb-review-submitted-top {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+.wb-user-main .wb-review-submitted-top strong {
+    color: #edf5ee !important;
+    font-size: 13px !important;
+}
+.wb-user-main .wb-review-submitted-top span {
+    color: #efbd57 !important;
+    font-size: 12px !important;
+    font-weight: 700;
+}
+.wb-user-main .wb-review-category-summary {
+    display: flex !important;
+    flex-wrap: wrap;
+    gap: 8px !important;
+    margin: 11px 0 !important;
+}
+.wb-user-main .wb-review-category-summary span {
+    padding: 6px 9px;
+    border: 1px solid rgba(147, 176, 153, .15);
+    border-radius: 7px;
+    background: #203329;
+    color: #b8cabb !important;
+    font-size: 10px !important;
+}
+.wb-user-main .wb-review-submitted p {
+    color: #c4d2c6 !important;
+    font-size: 12px !important;
+    line-height: 1.7;
+}
+.wb-user-main .wb-review-submitted small {
+    color: #829789 !important;
+    font-size: 10px !important;
+}
+.wb-user-main .wb-review-empty {
+    padding: 24px 10px !important;
+    color: #91a597 !important;
+    font-size: 12px !important;
+    text-align: center;
+}
+.wb-user-main .wb-review-success,
+.wb-user-main .wb-review-error {
+    padding: 12px 15px !important;
+    margin: 0 0 16px !important;
+    border-radius: 9px !important;
+    font-size: 12px !important;
+}
+.wb-user-main .wb-review-success {
+    border: 1px solid rgba(72, 173, 117, .25);
+    background: rgba(35, 123, 82, .13) !important;
+    color: #9fe0b6 !important;
+}
+.wb-user-main .wb-review-error {
+    border: 1px solid rgba(215, 105, 94, .25);
+    background: rgba(164, 61, 54, .13) !important;
+    color: #f0aaa4 !important;
+}
+
+@media (max-width: 700px) {
+    .wb-user-main .wb-review-reminder {
+        flex-wrap: wrap;
+        align-items: flex-start !important;
+    }
+    .wb-user-main .wb-review-reminder > div {
+        flex-basis: calc(100% - 45px);
+    }
+    .wb-user-main .wb-review-reminder > button:nth-of-type(1) {
+        margin-left: auto;
+    }
+    .wb-user-main .wb-review-booking {
+        grid-template-columns: 82px minmax(0, 1fr);
+        gap: 12px !important;
+    }
+    .wb-user-main .wb-review-booking > img,
+    .wb-user-main .wb-review-booking > .wb-review-image-placeholder {
+        width: 82px !important;
+        height: 72px !important;
+        min-width: 82px;
+    }
+    .wb-user-main .wb-review-booking > button {
+        grid-column: 2;
+        justify-self: start;
+    }
+    .wb-user-main .wb-review-form-panel,
+    .wb-user-main .wb-user-panel:has(.wb-review-list) {
+        padding: 17px !important;
+    }
+    .wb-user-main .wb-review-rating-row {
+        grid-template-columns: 1fr;
+        gap: 9px !important;
+    }
+}

@@ -53,3 +53,63 @@ jspm_packages/
 
 # Aider AI Chat
 .aider*
+
+# WaterBNB local backups
+*.bak
+*.backup
+*.backup_*
+*.old
+*.pre_*
+
+# Environment files
+.env.*
+!.env.example
+
+# Build output and local caches
+build/
+.cache/
+.pytest_cache/
+.coverage
+
+# Logs
+*.log
+
+# Local backups
+*.bak
+*.backup
+*.backup_*
+*.old
+*.pre_*
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies and caches
+node_modules/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.cache/
+
+# Logs and local tooling
+*.log
+.coverage
+.vscode/
+.idea/
+
+# Backup files and directories
+*.bak*
+*.backup*
+*.old
+*.before-*
+*.pre-*
+backups/
+**/backups/
+
+# Downloaded archives and Windows metadata
+*.zip
+*:Zone.Identifier

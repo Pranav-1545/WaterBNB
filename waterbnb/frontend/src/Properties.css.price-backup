@@ -1,0 +1,2132 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+.wb-discovery {
+    --wb-primary: #059669;
+    --wb-primary-dark: #104a39;
+    --wb-text: #222722;
+    --wb-muted: #777e78;
+    --wb-border: #e8ebe7;
+    --wb-bg: #ffffff;
+    background: #fff;
+    color: var(--wb-text);
+    font-family: "DM Sans", sans-serif;
+    min-height: 100vh;
+}
+
+
+.wb-discovery * { box-sizing: border-box; }
+.wb-discovery button,
+.wb-discovery input { font-family: inherit; }
+
+
+/* HEADER */
+.wb-discovery-header {
+    height: 82px;
+    padding: 0 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #f0f0f0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(16px);
+}
+.wb-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    font-family: Manrope, sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--wb-primary);
+}
+.wb-brand-icon {
+    width: 36px;
+    height: 36px;
+    background: var(--wb-primary);
+    color: white;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-size: 23px;
+}
+.wb-header-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 36px;
+}
+
+.wb-header-link {
+    color: #68756e;
+    text-decoration: none;
+    font-size: 17px;
+    font-family: "Playfair Display", "Georgia", serif;
+    font-style: italic;
+    font-weight: 500;
+    letter-spacing: 0.2px;
+    background: none;
+    border: none;
+    cursor: default;
+    transition: color 0.25s ease;
+}
+
+.wb-header-link:hover {
+    color: var(--wb-primary);
+}
+
+.wb-host-link {
+    color: var(--wb-primary);
+    text-decoration: none;
+    font-weight: 600;
+    border: 1px solid #dce6df;
+    border-radius: 30px;
+    padding: 11px 18px;
+    font-size: 13px;
+}
+
+
+/* SEARCH */
+.wb-search-section {
+    padding: 24px 5% 20px;
+    background: white;
+    border-bottom: 1px solid #f1f2f0;
+}
+.wb-search-bar {
+    max-width: 850px;
+    margin: 0 auto;
+    height: 72px;
+    border: 1px solid #e1e6e2;
+    border-radius: 40px;
+    padding: 8px 10px 8px 28px;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 5px 24px rgba(25, 60, 42, 0.06);
+    transition: box-shadow 0.2s;
+}
+.wb-search-bar:focus-within { box-shadow: 0 5px 30px rgba(25, 60, 42, 0.12); }
+.wb-search-destination { flex: 1; }
+.wb-search-destination label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; }
+.wb-search-destination input { width: 100%; border: none; outline: none; background: transparent; color: #333; font-size: 14px; }
+.wb-search-divider { width: 1px; height: 35px; background: #e8eae8; margin: 0 20px; }
+.wb-search-button {
+    background: var(--wb-primary);
+    color: white;
+    border: none;
+    border-radius: 40px;
+    height: 52px;
+    padding: 0 26px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+.wb-search-button:hover { background: var(--wb-primary-dark); transform: translateY(-1px); }
+.wb-search-button span { font-size: 22px; }
+
+
+/* FILTERS */
+.wb-filters { max-width: 1100px; margin: 18px auto 0; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.wb-filter-wrap { position: relative; }
+.wb-filter-button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 15px;
+    background: white;
+    border: 1px solid #e2e7e3;
+    border-radius: 30px;
+    font-size: 13px;
+    color: #333;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: 0.2s;
+}
+.wb-filter-button:hover,
+.wb-filter-button.opened { border-color: var(--wb-primary); }
+.wb-filter-button.active { background: #f1f7f3; border-color: #b7d1c1; color: var(--wb-primary); font-weight: 600; }
+.wb-chevron { font-size: 12px; }
+.wb-filter-popover {
+    position: absolute;
+    top: calc(100% + 12px);
+    left: 0;
+    width: 300px;
+    background: white;
+    border: 1px solid #e7e9e7;
+    border-radius: 18px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+    z-index: 200;
+    overflow: hidden;
+}
+.wb-popover-content { padding: 20px; max-height: 350px; overflow-y: auto; }
+.wb-popover-content h3 { font-size: 16px; margin: 0 0 18px; font-family: Manrope, sans-serif; }
+.wb-option { width: 100%; display: flex; align-items: center; justify-content: space-between; border: none; background: white; padding: 12px 10px; text-align: left; cursor: pointer; border-radius: 10px; color: #454945; font-size: 14px; }
+.wb-option:hover { background: #f5f7f5; }
+.wb-option.selected { background: #eff6f1; color: var(--wb-primary); font-weight: 600; }
+.wb-popover-footer { display: flex; justify-content: space-between; align-items: center; padding: 12px 18px; border-top: 1px solid #eee; }
+.wb-text-button { background: none; border: none; text-decoration: underline; cursor: pointer; color: #444; font-size: 13px; }
+.wb-dark-button { background: #222; color: white; border: none; border-radius: 9px; padding: 10px 20px; cursor: pointer; font-weight: 600; }
+.wb-dark-button:hover { background: #444; }
+.wb-clear-all { border: none; background: none; text-decoration: underline; font-size: 12px; cursor: pointer; color: #777; margin-left: auto; }
+.wb-apply-filters { background: var(--wb-primary); color: white; border: none; border-radius: 30px; padding: 11px 20px; font-weight: 600; cursor: pointer; }
+.wb-apply-filters:hover { background: var(--wb-primary-dark); }
+
+
+/* GUESTS */
+.wb-counter-row { display: flex; align-items: center; justify-content: space-between; gap: 30px; padding: 16px 0; border-bottom: 1px solid #eee; }
+.wb-counter-row:last-child { border-bottom: none; }
+.wb-counter-row strong { display: block; font-size: 14px; }
+.wb-counter-row small { display: block; color: #888; font-size: 12px; margin-top: 4px; }
+.wb-counter { display: flex; align-items: center; gap: 15px; }
+.wb-counter button { width: 30px; height: 30px; border-radius: 50%; border: 1px solid #ddd; background: white; font-size: 18px; cursor: pointer; }
+.wb-counter button:disabled { opacity: 0.35; cursor: not-allowed; }
+
+
+/* AMENITIES */
+.wb-amenities-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.wb-amenity-option { background: white; border: 1px solid #e2e6e2; border-radius: 10px; padding: 12px; text-align: left; cursor: pointer; font-size: 12px; }
+.wb-amenity-option:hover { border-color: #a9c6b3; }
+.wb-amenity-option.selected { background: #eff6f1; border-color: var(--wb-primary); color: var(--wb-primary); }
+
+
+/* DESTINATIONS */
+.wb-destinations-section { padding: 46px 5% 20px; }
+.wb-section-heading,
+.wb-listings-heading { margin-bottom: 26px; }
+.wb-eyebrow { color: #74867a; font-size: 11px; font-weight: 700; letter-spacing: 2px; }
+.wb-section-heading h1,
+.wb-listings-heading h2 { font-family: Manrope, sans-serif; font-size: 32px; font-weight: 800; margin: 9px 0; letter-spacing: -1px; }
+.wb-section-heading p,
+.wb-listings-heading p { margin: 0; color: #818781; font-size: 14px; }
+.wb-destination-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.wb-destination-card { position: relative; height: 190px; overflow: hidden; border-radius: 16px; border: none; background: #eee; cursor: pointer; padding: 0; text-align: left; }
+.wb-destination-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+.wb-destination-card:hover img { transform: scale(1.06); }
+.wb-destination-overlay { position: absolute; inset: 0; padding: 18px; display: flex; flex-direction: column; justify-content: flex-end; color: white; background: linear-gradient(transparent 15%, rgba(0, 0, 0, 0.65) 100%); }
+.wb-destination-overlay strong { font-family: Manrope, sans-serif; font-size: 21px; }
+.wb-destination-overlay span { font-size: 12px; margin-top: 5px; opacity: 0.9; }
+
+
+/* LISTINGS */
+.wb-listings-section { padding: 55px 5% 80px; }
+.wb-listings-heading { display: flex; justify-content: space-between; align-items: center; }
+.wb-property-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 26px 18px; }
+.wb-property-card { text-decoration: none; color: inherit; display: block; min-width: 0; transition: transform 0.2s; }
+.wb-property-card:hover { transform: translateY(-3px); }
+.wb-property-image-wrap { height: 235px; border-radius: 15px; overflow: hidden; background: #f1f3f1; position: relative; }
+.wb-property-image-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+.wb-property-card:hover .wb-property-image-wrap img { transform: scale(1.04); }
+.wb-image-placeholder { height: 100%; display: grid; place-items: center; color: #aaa; font-size: 60px; }
+.wb-heart { position: absolute; right: 12px; top: 12px; width: 38px; height: 38px; border-radius: 50%; background: rgba(255, 255, 255, 0.92); border: none; font-size: 24px; cursor: pointer; display: grid; place-items: center; color: #555; }
+.wb-heart:hover { color: #c94f62; }
+.wb-property-info { padding: 13px 2px; }
+.wb-property-heading h3 { font-size: 14px; font-weight: 700; margin: 0; line-height: 1.5; }
+.wb-property-location,
+.wb-property-meta { color: #7c827c; font-size: 12px; margin: 5px 0; }
+.wb-property-price { margin-top: 10px; font-size: 14px; }
+.wb-property-price strong { font-weight: 800; }
+.wb-property-price span { color: #777; font-size: 12px; }
+
+
+/* LOAD MORE */
+.wb-load-more-wrap { text-align: center; margin-top: 45px; }
+.wb-load-more-wrap p { font-size: 13px; color: #777; margin-bottom: 16px; }
+.wb-load-more { background: var(--wb-primary); color: white; border: none; padding: 14px 30px; border-radius: 30px; cursor: pointer; font-weight: 700; }
+.wb-load-more:hover { background: var(--wb-primary-dark); }
+.wb-load-more:disabled { opacity: 0.6; cursor: wait; }
+
+
+/* LOADING */
+.wb-loading-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.wb-skeleton-card { overflow: hidden; }
+.wb-skeleton-image,
+.wb-skeleton-line { background: linear-gradient(90deg, #f1f2f1, #e8eae8, #f1f2f1); background-size: 200% 100%; animation: wb-shimmer 1.4s infinite linear; }
+.wb-skeleton-image { height: 235px; border-radius: 15px; }
+.wb-skeleton-line { height: 13px; border-radius: 8px; margin-top: 14px; }
+.wb-skeleton-line.short { width: 55%; margin-top: 9px; }
+@keyframes wb-shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+
+
+/* EMPTY / ERROR */
+.wb-empty-state { text-align: center; padding: 90px 20px; }
+.wb-empty-icon { font-size: 55px; color: #aaa; }
+.wb-empty-state h3 { font-size: 22px; }
+.wb-empty-state p { color: #777; font-size: 14px; }
+.wb-error { background: #fff3f1; border: 1px solid #f3d0cb; padding: 15px 20px; border-radius: 12px; color: #8e433c; margin-bottom: 25px; }
+.wb-error button { margin-left: 15px; border: none; background: none; text-decoration: underline; cursor: pointer; }
+
+
+/* FOOTER */
+.wb-discovery-footer { padding: 35px 5%; background: #f7f9f7; border-top: 1px solid #ecefec; }
+.wb-discovery-footer p { color: #777; font-size: 13px; margin-top: 12px; }
+.wb-footer-links { display: flex; gap: 20px; margin-top: 20px; }
+.wb-footer-links a { color: #555; font-size: 12px; text-decoration: none; }
+.wb-footer-links a:hover { color: var(--wb-primary); }
+
+
+/* PRICE RANGE / HISTOGRAM */
+.wb-price-range-ui {
+    width: 100%;
+    padding: 0.25em 0 0.75em;
+    --wb-price-accent: #059669;
+    --wb-price-accent-dark: #047857;
+    --wb-price-thumb-size: clamp(1.65rem, 2.4vw, 2.15rem);
+}
+.wb-price-range-title h3 {
+    margin: 0;
+    font-size: clamp(1.05rem, 1.4vw, 1.25rem);
+    font-weight: 600;
+}
+
+.wb-price-range-title p {
+    margin: 0.5em 0 1.35em;
+    color: #777;
+    font-size: clamp(0.78rem, 1vw, 0.875rem);
+}
+
+.wb-price-chart {
+    height: clamp(5rem, 12vw, 7.25rem);
+    position: relative;
+    margin: 0 0.15em;
+}
+
+.wb-price-bars {
+    height: 100%;
+    display: flex;
+    align-items: flex-end;
+    gap: clamp(1px, 0.35vw, 0.25rem);
+    overflow: hidden;
+}
+
+.wb-price-bar {
+    flex: 1 1 0;
+    min-width: 0;
+    background: #e5e7eb;
+    border-radius: 0.18em 0.18em 0 0;
+    transition: background 0.15s ease;
+}
+
+.wb-price-bar.in-range {
+    background: var(--wb-price-accent);
+}
+
+.wb-range-slider {
+    position: relative;
+    height: clamp(1.8rem, 2.8vw, 2.35rem);
+    margin-top: -1px;
+}
+
+.wb-range-track {
+    position: absolute;
+    height: 0.18em;
+    width: 100%;
+    top: 0;
+    left: 0;
+    background: #e5e5e5;
+    border-radius: 99px;
+}
+
+.wb-range-selected {
+    position: absolute;
+    height: 0.18em;
+    background: var(--wb-price-accent);
+    top: 0;
+    border-radius: 99px;
+}
+
+.wb-range-input {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: -0.8em;
+    left: 0;
+    margin: 0;
+    background: transparent;
+    pointer-events: none;
+    appearance: none;
+    -webkit-appearance: none;
+    outline: none;
+}
+
+.wb-range-input::-webkit-slider-runnable-track {
+    height: 0.18em;
+    background: transparent;
+}
+
+.wb-range-input::-moz-range-track {
+    height: 0.18em;
+    background: transparent;
+}
+
+.wb-range-input::-webkit-slider-thumb {
+    pointer-events: auto;
+    -webkit-appearance: none;
+    appearance: none;
+    height: 22px;
+    width: 22px;
+    border-radius: 50%;
+    background: white;
+    border: 1px solid #dedede;
+    box-shadow: 0 0.12em 0.5em rgba(0, 0, 0, 0.08);
+    cursor: grab;
+    margin-top: calc(22px / -2 + 0.09em);
+}
+
+.wb-range-input::-webkit-slider-thumb:active {
+    cursor: grabbing;
+    transform: scale(1.04);
+}
+
+.wb-range-input::-moz-range-thumb {
+    pointer-events: auto;
+    height: 22px;
+    width: 22px;
+    border-radius: 50%;
+    background: white;
+    border: 1px solid #dedede;
+    box-shadow: 0 0.12em 0.5em rgba(0, 0, 0, 0.08);
+    cursor: grab;
+}
+
+.wb-range-min {
+    z-index: 3;
+}
+
+.wb-range-max {
+    z-index: 4;
+}
+
+.wb-range-labels {
+    display: flex;
+    justify-content: space-between;
+    gap: 1.25em;
+    margin-top: 0.8em;
+}
+
+.wb-range-labels > div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3em;
+    min-width: 0;
+}
+
+.wb-range-labels > div:last-child {
+    text-align: right;
+}
+
+.wb-range-labels span {
+    color: #888;
+    font-size: clamp(0.7rem, 0.9vw, 0.75rem);
+}
+
+.wb-range-labels strong {
+    font-size: clamp(0.8rem, 1vw, 0.9rem);
+    font-weight: 700;
+    color: #222;
+}
+
+.wb-price-range-summary {
+    margin-top: 1em;
+    font-size: 0.75rem;
+    color: #777;
+}
+
+
+/* RESPONSIVE */
+@media (max-width: 1200px) {
+    .wb-property-grid,
+    .wb-loading-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .wb-destination-grid { grid-template-columns: repeat(4, 1fr); }
+}
+@media (max-width: 900px) {
+    .wb-destination-grid { grid-template-columns: repeat(2, 1fr); }
+    .wb-property-grid,
+    .wb-loading-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .wb-property-image-wrap { height: 220px; }
+    .wb-header-center { gap: 18px; }
+}
+@media (max-width: 600px) {
+    .wb-discovery-header { height: 68px; padding: 0 18px; }
+    .wb-brand { font-size: 19px; }
+    .wb-header-center { display: none; }
+    .wb-host-link { font-size: 12px; padding: 9px 12px; }
+    .wb-search-section { padding: 18px 16px; }
+    .wb-search-bar { height: 64px; padding-left: 18px; }
+    .wb-search-divider { margin: 0 10px; }
+    .wb-search-button { padding: 0 18px; height: 46px; }
+    .wb-search-button span { display: none; }
+    .wb-filters { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 8px; align-items: center; }
+    .wb-filter-button { padding: 9px 12px; font-size: 12px; }
+    .wb-clear-all,
+    .wb-apply-filters { flex-shrink: 0; }
+    .wb-filter-popover { position: fixed; top: auto; bottom: 15px; left: 12px; right: 12px; width: auto; max-height: 65vh; }
+    .wb-destinations-section,
+    .wb-listings-section { padding-left: 18px; padding-right: 18px; }
+    .wb-section-heading h1,
+    .wb-listings-heading h2 { font-size: 27px; }
+    .wb-destination-grid { gap: 10px; }
+    .wb-destination-card { height: 150px; border-radius: 13px; }
+    .wb-destination-overlay { padding: 13px; }
+    .wb-destination-overlay strong { font-size: 17px; }
+    .wb-property-grid,
+    .wb-loading-grid { gap: 22px 12px; }
+    .wb-property-image-wrap,
+    .wb-skeleton-image { height: 180px; border-radius: 12px; }
+    .wb-property-heading h3 { font-size: 13px; }
+    .wb-property-location,
+    .wb-property-meta { font-size: 11px; }
+    .wb-property-price { font-size: 13px; }
+    .wb-heart { width: 33px; height: 33px; right: 8px; top: 8px; }
+    .wb-price-chart { height: clamp(5rem, 22vw, 6rem); }
+    .wb-price-bars { gap: clamp(1px, 0.5vw, 2px); }
+}
+@media (max-width: 380px) {
+    .wb-property-grid,
+    .wb-loading-grid { grid-template-columns: 1fr; }
+    .wb-property-image-wrap,
+    .wb-skeleton-image { height: 240px; }
+}
+
+
+/* FLOATING MAP BUTTON AND SIDE MAP VIEW */
+.wb-map-toggle {
+    position: fixed;
+    right: clamp(1rem, 3vw, 2rem);
+    bottom: clamp(1rem, 3vw, 2rem);
+    z-index: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    min-height: 3.15rem;
+    padding: 0.85rem 1.2rem;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 999px;
+    background: #047857;
+    color: #fff;
+    font: 700 0.95rem/1 "DM Sans", sans-serif;
+    box-shadow: 0 0.35rem 1.1rem rgba(4, 120, 87, 0.28);
+    cursor: pointer;
+    transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+}
+.wb-map-toggle:hover { background: #065f46; box-shadow: 0 0.45rem 1.3rem rgba(4, 120, 87, 0.34); transform: translateY(-2px); }
+.wb-map-toggle.active { background: #064e3b; }
+.wb-map-toggle-icon { font-size: 1.25rem; line-height: 1; }
+
+/* Keep discovery content visible while map is open. */
+.wb-discovery.wb-map-open .wb-search-section,
+.wb-discovery.wb-map-open .wb-listings-section {
+    width: 52%;
+    max-width: 52%;
+}
+.wb-discovery.wb-map-open .wb-search-bar {
+    max-width: 100%;
+}
+.wb-discovery.wb-map-open .wb-filters {
+    justify-content: flex-start;
+}
+.wb-discovery.wb-map-open .wb-property-grid,
+.wb-discovery.wb-map-open .wb-loading-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.wb-map-panel {
+    position: fixed;
+    top: 10.5rem;
+    right: clamp(1rem, 2.5vw, 2rem);
+    bottom: 5.5rem;
+    z-index: 780;
+    display: flex;
+    flex-direction: column;
+    width: min(44vw, 42rem);
+    min-width: 24rem;
+    overflow: hidden;
+    border: 1px solid #e5e9e5;
+    border-radius: 1.1rem;
+    background: #fff;
+    box-shadow: 0 1rem 2.5rem rgba(0, 0, 0, 0.15);
+}
+.wb-map-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.9rem 1.1rem; border-bottom: 1px solid #e8ebe7; }
+.wb-map-header h2 { margin: 0; color: #F2F0E8; font: 800 clamp(1rem, 1.3vw, 1.25rem)/1.3 Manrope, sans-serif; }
+.wb-map-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.wb-map-location-button {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    cursor: pointer;
+    background: #242d2a;
+    color: #e5ece9;
+    border: 1px solid #394641;
+    transition: all 0.2s ease;
+}
+
+.wb-map-location-button:hover {
+    background: #21a889;
+    color: #121615;
+    border-color: #21a889;
+    transform: scale(1.05);
+}
+.wb-map-header p { margin: 0.25rem 0 0; color: #777e78; font-size: 0.78rem; }
+.wb-map-close { flex: 0 0 auto; width: 2.1rem; height: 2.1rem; display: grid; place-items: center; border: 1px solid #e2e7e3; border-radius: 50%; background: #fff; color: #344039; font-size: 1.35rem; line-height: 1; cursor: pointer; }
+.wb-map-close:hover { background: #f3f7f4; border-color: #059669; }
+.wb-map-location-status { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; padding: 0.55rem 1rem; color: #536057; background: #f8faf8; font-size: 0.78rem; }
+.wb-map-location-status .error { color: #8b4238; }
+.wb-map-location-status .success { color: #047857; }
+.wb-map-location-status button { border: 0; padding: 0; background: transparent; color: #047857; text-decoration: underline; font-family: inherit; font-size: inherit; font-weight: 600; cursor: pointer; }
+.wb-map-canvas { flex: 1 1 auto; min-height: 0; width: 100%; background: #e9efeb; }
+.wb-map-footer { display: flex; align-items: center; flex-wrap: wrap; gap: 0.9rem; padding: 0.6rem 1rem; border-top: 1px solid #e8ebe7; color: #667168; font-size: 0.72rem; }
+.wb-map-footer span { display: inline-flex; align-items: center; gap: 0.4rem; }
+.wb-map-footer small { margin-left: auto; }
+.wb-map-legend-property, .wb-map-legend-user { display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 50%; }
+.wb-map-legend-property { background: #047857; }
+.wb-map-legend-user { background: #2563eb; }
+.wb-user-location-icon { background: transparent; border: 0; }
+.wb-user-location-icon span { display: block; width: 1.1rem; height: 1.1rem; border: 0.2rem solid white; border-radius: 50%; background: #2563eb; box-shadow: 0 0 0 0.15rem #2563eb, 0 0.2rem 0.5rem rgba(0,0,0,0.2); }
+/* =========================================================
+   WATERBNB — MAP PRICE MARKERS
+   ========================================================= */
+
+.wb-map-price-icon-wrap {
+    background: transparent !important;
+    border: none !important;
+    overflow: visible !important;
+}
+
+.wb-map-price-icon {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+
+    padding: 0 12px;
+
+    background: #ffffff;
+    color: #222222;
+
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 999px;
+
+    font-family: "DM Sans", sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1;
+
+    white-space: nowrap;
+
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+
+    transition:
+        background 0.18s ease,
+        color 0.18s ease,
+        transform 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+/* Hovered price */
+.wb-map-price-icon:hover {
+    background: #21a889 !important;
+    color: #ffffff !important;
+    border-color: #21a889 !important;
+
+    transform: scale(1.08);
+
+    box-shadow:
+        0 4px 14px rgba(33, 168, 137, 0.35);
+}
+
+/* Fixed map hover preview card */
+.wb-map-hover-preview {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    z-index: 1000;
+    width: min(18rem, calc(100% - 2rem));
+    overflow: hidden;
+    border-radius: 1rem;
+    background: #1b2220;
+    color: #e5ece9;
+    border: 1px solid rgba(255,255,255,0.08);
+    box-shadow: 0 1rem 2.5rem rgba(0,0,0,0.4);
+    animation: wb-map-preview-enter 0.18s ease-out;
+}
+
+.wb-map-hover-preview-image {
+    display: block;
+    width: 100%;
+    height: 9rem;
+    object-fit: cover;
+    background: #242d2a;
+}
+
+.wb-map-hover-preview-content {
+    padding: 0.85rem;
+}
+
+.wb-map-hover-preview-content > strong {
+    display: block;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    font-weight: 750;
+}
+
+.wb-map-hover-preview-location {
+    display: block;
+    margin-top: 0.25rem;
+    color: #96a39e;
+    font-size: 0.78rem;
+}
+
+.wb-map-hover-preview-details {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    margin-top: 0.8rem;
+}
+
+.wb-map-hover-preview-details b {
+    color: #21a889;
+    font-size: 0.9rem;
+}
+
+.wb-map-hover-preview-details span {
+    color: #96a39e;
+    font-size: 0.75rem;
+    white-space: nowrap;
+}
+
+.wb-map-hover-preview-link {
+    display: inline-block;
+    margin-top: 0.75rem;
+    color: #21a889;
+    font-size: 0.8rem;
+    font-weight: 750;
+    text-decoration: none;
+}
+
+.wb-map-hover-preview-link:hover {
+    color: #5ed6b5;
+    text-decoration: underline;
+}
+
+@keyframes wb-map-preview-enter {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 600px) {
+    .wb-map-hover-preview {
+        top: 0.6rem;
+        right: 0.6rem;
+        width: min(15rem, calc(100% - 1.2rem));
+    }
+
+    .wb-map-hover-preview-image {
+        height: 7rem;
+    }
+}
+@media (max-width: 900px) {
+    .wb-map-panel { width: 45vw; min-width: 20rem; top: 9.5rem; right: 0.75rem; bottom: 5rem; }
+    .wb-discovery.wb-map-open .wb-search-section,
+    .wb-discovery.wb-map-open .wb-listings-section { width: 52%; max-width: 52%; }
+    .wb-discovery.wb-map-open .wb-property-grid,
+    .wb-discovery.wb-map-open .wb-loading-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+    .wb-map-panel { width: calc(100vw - 1.5rem); min-width: 0; top: auto; right: 0.75rem; bottom: 5rem; height: 52vh; max-height: 28rem; }
+    .wb-map-header { padding: 0.8rem; }
+    .wb-map-location-status { padding: 0.55rem 0.8rem; }
+    .wb-map-footer { padding: 0.55rem 0.8rem; }
+    .wb-map-footer small { margin-left: 0; }
+    .wb-discovery.wb-map-open .wb-search-section,
+    .wb-discovery.wb-map-open .wb-listings-section { width: 100%; max-width: 100%; }
+    .wb-discovery.wb-map-open .wb-property-grid,
+    .wb-discovery.wb-map-open .wb-loading-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .wb-map-toggle { right: 1rem; bottom: 1rem; min-height: 2.9rem; }
+}
+
+
+/* =========================================================
+   WATERBNB GLOBAL DARK THEME — DISCOVERY / PROPERTIES
+   A.Q.U.A. remains intentionally white (see assistant stylesheet).
+   ========================================================= */
+.wb-discovery {
+    --wb-primary: #20a783;
+    --wb-primary-dark: #13745d;
+    --wb-text: #e8eeeb;
+    --wb-muted: #9ba9a3;
+    --wb-border: #303b37;
+    --wb-bg: #121716;
+    background: #121716 !important;
+    color: #e8eeeb !important;
+}
+.wb-discovery,
+.wb-discovery * { box-sizing: border-box; }
+.wb-discovery-header { background: rgba(18, 23, 22, .96) !important; border-color: #28312e !important; }
+.wb-header-link { color: #d4ddd8 !important; }
+.wb-header-link:hover { color: #20a783 !important; }
+.wb-host-link { border-color: #34433e !important; color: #20a783 !important; background: #171e1c !important; }
+.wb-search-section { background: #121716 !important; border-color: #28312e !important; }
+.wb-search-bar { background: #1b2220 !important; border-color: #303b37 !important; box-shadow: 0 5px 24px rgba(0,0,0,.18) !important; }
+.wb-search-bar:focus-within { box-shadow: 0 5px 30px rgba(0,0,0,.28) !important; border-color: #267d66 !important; }
+.wb-search-destination label { color: #e5ece9 !important; }
+.wb-search-destination input { color: #e5ece9 !important; }
+.wb-search-destination input::placeholder { color: #899791 !important; }
+.wb-search-divider { background: #303b37 !important; }
+.wb-search-button { background: #159875 !important; color: #fff !important; }
+.wb-search-button:hover { background: #11785e !important; }
+.wb-filters { color: #e5ece9 !important; }
+.wb-filter-button { background: #1b2220 !important; color: #d9e2de !important; border-color: #34413c !important; }
+.wb-filter-button:hover, .wb-filter-button.active { border-color: #219b79 !important; background: #202b27 !important; color: #e9f5f1 !important; }
+.wb-filter-popover, .wb-popover-content { background: #1b2220 !important; color: #e5ece9 !important; border-color: #34413c !important; box-shadow: 0 14px 36px rgba(0,0,0,.35) !important; }
+.wb-filter-popover *, .wb-popover-content * { color: inherit; }
+.wb-option, .wb-amenity-option { background: #202825 !important; color: #d9e2de !important; border-color: #34413c !important; }
+.wb-option:hover, .wb-amenity-option:hover, .wb-option.selected, .wb-amenity-option.selected { background: #263631 !important; border-color: #219b79 !important; }
+.wb-range-track, .wb-price-range-ui, .wb-range-slider { background-color: #303b37 !important; }
+.wb-range-selected { background: #20a783 !important; }
+.wb-range-labels, .wb-range-min, .wb-range-max, .wb-price-range-title, .wb-price-range-summary { color: #a6b3ad !important; }
+.wb-apply-filters { background: #159875 !important; color: #fff !important; border-color: #159875 !important; }
+.wb-clear-all, .wb-text-button { color: #57c5a1 !important; }
+.wb-listings-section, .wb-destinations-section { background: #121716 !important; }
+.wb-listings-heading, .wb-section-heading, .wb-property-heading { color: #e8eeeb !important; }
+.wb-eyebrow, .wb-counter, .wb-counter-row { color: #99a8a2 !important; }
+.wb-property-card { background: transparent !important; border-color: #28312e !important; box-shadow: none !important; }
+.wb-property-info { color: #e5ece9 !important; }
+.wb-property-location, .wb-property-meta { color: #9ba9a3 !important; }
+.wb-property-price { color: #e8eeeb !important; }
+.wb-heart { background: rgba(25,31,29,.92) !important; color: #e6eeea !important; border-color: #34413c !important; }
+.wb-heart:hover { background: #26332e !important; color: #20a783 !important; }
+.wb-image-placeholder, .wb-loading-grid, .wb-skeleton-card { background: #1b2220 !important; }
+.wb-skeleton-image, .wb-skeleton-line { background: #29332f !important; }
+.wb-empty-state { background: #1b2220 !important; border-color: #303b37 !important; color: #dce5e1 !important; }
+.wb-empty-icon { color: #20a783 !important; }
+.wb-error { background: #2a1e1e !important; color: #efb7b7 !important; border-color: #5c3535 !important; }
+.wb-load-more { background: #1b2220 !important; color: #e5ece9 !important; border-color: #34413c !important; }
+.wb-load-more:hover { background: #26332e !important; border-color: #219b79 !important; }
+.wb-destination-card { background: #1b2220 !important; border-color: #303b37 !important; }
+.wb-destination-overlay { color: #fff !important; }
+.wb-discovery-footer { background: #151b19 !important; border-color: #28312e !important; color: #9ba9a3 !important; }
+.wb-footer-links a { color: #aab7b1 !important; }
+.wb-map-panel { background: #20a783 !important; color: #e5ece9 !important; border-color: #303b37 !important; }
+.wb-map-header, .wb-map-footer { background: #1b2220 !important; color: #e5ece9 !important; border-color: #303b37 !important; }
+.wb-map-close, .wb-map-toggle { background: #242d2a !important; color: #e5ece9 !important; border-color: #394641 !important; }
+.wb-map-preview, .wb-map-preview-tooltip { background: #1b2220 !important; color: #e5ece9 !important; border-color: #303b37 !important; box-shadow: 0 10px 30px rgba(0,0,0,.35) !important; }
+.wb-map-preview-content, .wb-map-preview-details, .wb-map-preview-title, .wb-map-preview-location { color: #e5ece9 !important; }
+.wb-map-preview-link { color: #52c6a1 !important; }
+.wb-map-location-status, .wb-map-legend-property, .wb-map-legend-user { color: #a8b5af !important; }
+/* MAP PRICE MARKERS */
+.wb-map-price-icon-wrap {
+    background: transparent !important;
+    border: none !important;
+    overflow: visible !important;
+}
+
+.wb-map-price-icon {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    background: #ffffff !important;
+    color: #202825 !important;
+
+    border: 1px solid rgba(32, 40, 37, 0.10) !important;
+    border-radius: 12px !important;
+
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16) !important;
+
+    font-family: "DM Sans", sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    white-space: nowrap;
+
+    transition:
+        background 0.18s ease,
+        color 0.18s ease,
+        transform 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+/* Hovered marker */
+.wb-map-price-icon:hover {
+    background: #20a783 !important;
+    color: #ffffff !important;
+    border-color: #20a783 !important;
+
+    transform: scale(1.08);
+
+    box-shadow: 0 4px 14px rgba(32, 167, 131, 0.35) !important;
+}
+.wb-dark-button { background: #202825 !important; color: #e5ece9 !important; border-color: #34413c !important; }
+.wb-dark-button:hover { background: #2a3631 !important; }
+/* Keep dark theme scoped to the discovery page and prevent page-wide white flash. */
+body:has(.wb-discovery) { background: #121716 !important; }
+
+
+/* =========================================================
+   DARK THEME — FIX PROPERTY / SECTION TITLE CONTRAST
+   ========================================================= */
+.wb-discovery .wb-section-heading h1,
+.wb-discovery .wb-listings-heading h2,
+.wb-discovery .wb-property-heading,
+.wb-discovery .wb-property-heading h3,
+.wb-discovery .wb-property-heading a,
+.wb-discovery .wb-property-title,
+.wb-discovery .wb-property-title h3,
+.wb-discovery .wb-property-card h1,
+.wb-discovery .wb-property-card h2,
+.wb-discovery .wb-property-card h3,
+.wb-discovery .wb-property-card h4 {
+    color: #e8eeeb !important;
+}
+
+.wb-discovery .wb-section-heading p,
+.wb-discovery .wb-listings-heading p,
+.wb-discovery .wb-property-location,
+.wb-discovery .wb-property-meta {
+    color: #9ba9a3 !important;
+}
+
+.wb-discovery .wb-property-price,
+.wb-discovery .wb-property-price strong {
+    color: #e8eeeb !important;
+}
+.wb-discovery .wb-property-price span {
+    color: #9ba9a3 !important;
+}
+
+/* =========================================================
+   WATERBNB — PROPERTY CARD HOVER
+   ========================================================= */
+
+/* Property card rounded corners */
+a.wb-property-card {
+    border-radius: 20px !important;
+    overflow: hidden;
+    transition:
+        box-shadow 0.3s ease,
+        transform 0.3s ease !important;
+}
+
+/* Property image */
+.wb-property-image-wrap {
+    border-radius: 20px !important;
+    overflow: hidden;
+}
+
+/* Hover effect */
+a.wb-property-card:hover {
+    box-shadow: 0 0 25px rgba(33, 168, 137, 0.35) !important;
+    transform: translateY(-4px) !important;
+}
+
+/* Slightly softer image corners */
+a.wb-property-card img {
+    border-radius: 20px !important;
+}
+/* =========================================================
+   PHASE 3 — DESTINATION AUTOCOMPLETE
+   ========================================================= */
+
+.wb-search-destination {
+    position: relative;
+    min-width: 0;
+}
+
+.wb-destination-suggestions {
+    position: absolute;
+    z-index: 1500;
+    top: calc(100% + 18px);
+    left: -12px;
+    width: min(390px, calc(100vw - 40px));
+    max-height: 340px;
+    overflow-y: auto;
+    padding: 8px;
+    background: #ffffff;
+    border: 1px solid #e5eae7;
+    border-radius: 16px;
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.16);
+}
+
+.wb-destination-suggestion {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: #202824;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.wb-destination-suggestion:hover,
+.wb-destination-suggestion.active {
+    background: #f0f6f3;
+}
+
+.wb-destination-suggestion-icon {
+    width: 38px;
+    height: 38px;
+    flex: 0 0 38px;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    background: #edf5f0;
+    color: #168365;
+    font-size: 21px;
+}
+
+.wb-destination-suggestion-copy {
+    min-width: 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.wb-destination-suggestion-copy strong {
+    color: #202824;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.wb-destination-suggestion-copy small {
+    color: #77827c;
+    font-size: 12px;
+}
+
+.wb-destination-suggestion-type {
+    color: #168365;
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.wb-destination-loading {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    z-index: 1501;
+    color: #899791;
+    font-size: 11px;
+}
+
+/* Dark theme */
+.wb-discovery .wb-destination-suggestions {
+    background: #1b2220;
+    border-color: #34413c;
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.4);
+}
+
+.wb-discovery .wb-destination-suggestion {
+    color: #e5ece9;
+}
+
+.wb-discovery .wb-destination-suggestion:hover,
+.wb-discovery .wb-destination-suggestion.active {
+    background: #263631;
+}
+
+.wb-discovery .wb-destination-suggestion-icon {
+    background: #263b33;
+    color: #57c5a1;
+}
+
+.wb-discovery .wb-destination-suggestion-copy strong {
+    color: #e5ece9;
+}
+
+.wb-discovery .wb-destination-suggestion-copy small {
+    color: #9ba9a3;
+}
+
+.wb-discovery .wb-destination-suggestion-type {
+    color: #57c5a1;
+}
+
+@media (max-width: 600px) {
+    .wb-destination-suggestions {
+        left: -12px;
+        width: min(340px, calc(100vw - 32px));
+    }
+
+    .wb-destination-suggestion-type {
+        display: none;
+    }
+}
+
+/* Destination dropdown: align with the full search bar */
+.wb-search-bar {
+    position: relative;
+}
+
+.wb-search-destination {
+    position: static;
+}
+
+.wb-destination-suggestions {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+    z-index: 2000;
+    padding: 14px;
+    border-radius: 20px;
+}
+
+@media (max-width: 600px) {
+    .wb-destination-suggestions {
+        left: 0;
+        width: 100%;
+        max-width: none;
+    }
+}
+
+
+/* =========================================================
+   NEARBY DESTINATION PICKER
+   ========================================================= */
+
+.wb-suggestions-heading {
+    padding: 8px 14px 10px;
+    color: #899791;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .02em;
+}
+
+.wb-nearby-suggestion {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 13px 14px;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: #e5ece9;
+    text-align: left;
+    cursor: pointer;
+}
+
+.wb-nearby-suggestion:hover,
+.wb-nearby-suggestion:focus-visible {
+    background: #263631;
+    outline: none;
+}
+
+.wb-nearby-icon {
+    width: 48px;
+    height: 48px;
+    flex: 0 0 48px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    background: #263b33;
+    color: #57c5a1;
+}
+
+.wb-nearby-copy {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.wb-nearby-copy strong {
+    color: #e5ece9;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.wb-nearby-copy small {
+    color: #9ba9a3;
+    font-size: 13px;
+}
+
+.wb-nearby-action {
+    color: #57c5a1;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+    .wb-nearby-action {
+        display: none;
+    }
+}
+
+/* WATERBNB — POPULARITY MAP CLUSTERS */
+.wb-map-cluster-wrap {
+    background: transparent !important;
+    border: 0 !important;
+}
+
+.wb-map-cluster {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    border: 3px solid rgba(255, 255, 255, 0.9);
+    border-radius: 50%;
+    background: #087f60;
+    color: #fff;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.28);
+    font-family: "DM Sans", sans-serif;
+    line-height: 1.05;
+}
+
+.wb-map-cluster strong {
+    font-size: 1.05rem;
+    font-weight: 800;
+}
+
+.wb-map-cluster span {
+    margin-top: 2px;
+    font-size: 0.58rem;
+    font-weight: 700;
+}
+
+.wb-map-error {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.65rem 1rem;
+    background: #3a2424;
+    color: #ffd2d2;
+    font-size: 0.8rem;
+}
+
+.wb-map-error button {
+    border: 1px solid #a76a6a;
+    border-radius: 0.4rem;
+    padding: 0.3rem 0.65rem;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+}
+
+
+/* HEADER ACTIONS: HOST LINK + CUSTOMER PROFILE */
+.wb-header-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 14px;
+}
+
+.wb-profile-link {
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px solid #dce6df;
+    background: #e8f5ee;
+    color: #047857;
+    text-decoration: none;
+    transition: background .2s ease, transform .2s ease;
+}
+
+.wb-profile-link:hover {
+    background: #d5eee1;
+    transform: translateY(-1px);
+}
+
+.wb-profile-link:focus-visible,
+.wb-host-link:focus-visible {
+    outline: 2px solid var(--wb-primary);
+    outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+    .wb-header-actions {
+        gap: 8px;
+    }
+
+    .wb-profile-link {
+        width: 36px;
+        height: 36px;
+        flex-basis: 36px;
+    }
+}
+
+/* Destination autocomplete city thumbnails */
+.wb-destination-suggestion-image {
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    display: block;
+    object-fit: cover;
+    border-radius: 10px;
+    background: #edf2ef;
+}
+
+.wb-destination-city-suggestion {
+    min-height: 58px;
+    padding: 8px 12px;
+    gap: 12px;
+}
+
+.wb-destination-city-suggestion .wb-destination-suggestion-copy {
+    justify-content: center;
+    gap: 0;
+}
+
+.wb-destination-city-suggestion .wb-destination-suggestion-copy strong {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+
+/* Text-only destination autocomplete */
+.wb-destination-city-suggestion {
+    min-height: 44px;
+    padding: 10px 14px;
+    gap: 0;
+}
+
+.wb-destination-city-suggestion .wb-destination-suggestion-copy {
+    justify-content: center;
+    gap: 0;
+}
+
+.wb-destination-city-suggestion .wb-destination-suggestion-copy strong {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.wb-destination-suggestion-image {
+    display: none !important;
+}
+
+
+/* User photo inside the Explore navbar avatar */
+.wb-profile-link {
+    overflow: hidden;
+}
+
+.wb-navbar-profile-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+
+
+/* =========================================================
+   WATERBNB EXPLORE — LAYOUT AND INTERACTION OVERRIDES
+   ========================================================= */
+
+/* Give the page more usable width without removing its margins. */
+.wb-search-section {
+    padding-left: clamp(20px, 3.5vw, 56px) !important;
+    padding-right: clamp(20px, 3.5vw, 56px) !important;
+}
+
+.wb-listings-section,
+.wb-destinations-section {
+    width: 100%;
+    max-width: 1680px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: clamp(20px, 3.5vw, 56px) !important;
+    padding-right: clamp(20px, 3.5vw, 56px) !important;
+}
+
+/* Header hides on downward scroll and returns on upward scroll. */
+.wb-discovery-header {
+    transition:
+        transform 0.28s ease,
+        background 0.2s ease,
+        box-shadow 0.2s ease;
+    will-change: transform;
+}
+
+.wb-discovery-header.wb-header-hidden {
+    transform: translateY(-110%);
+    pointer-events: none;
+}
+
+/* Remove unwanted underlines from navigation and content links. */
+.wb-discovery a,
+.wb-discovery a:hover,
+.wb-discovery a:focus,
+.wb-discovery a:active {
+    text-decoration: none !important;
+}
+
+.wb-discovery .wb-text-button,
+.wb-discovery .wb-clear-all {
+    text-decoration: none !important;
+}
+
+/* Consistent internal spacing for text-heavy sections. */
+.wb-property-info {
+    padding: 14px 5px 16px !important;
+}
+
+.wb-listings-heading,
+.wb-section-heading {
+    padding: 0 2px;
+}
+
+.wb-empty-state {
+    padding: clamp(45px, 7vw, 90px) 24px !important;
+}
+
+/* Align dropdown chevrons with their labels. */
+.wb-chevron {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    vertical-align: middle;
+    position: relative;
+    top: -1px;
+}
+
+/* No hearts on property cards. */
+.wb-heart {
+    display: none !important;
+}
+
+/* List / Map controls above the results. */
+.wb-view-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: fit-content;
+    margin: 0 0 22px;
+    padding: 5px;
+    border: 1px solid #303b37;
+    border-radius: 999px;
+    background: #1b2220;
+}
+
+.wb-view-button {
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 18px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: #aebbb5;
+    font: 600 13px/1 "DM Sans", sans-serif;
+    cursor: pointer;
+    transition: background 0.18s ease, color 0.18s ease;
+}
+
+.wb-view-button:hover {
+    background: #26332e;
+    color: #e8eeeb;
+}
+
+.wb-view-button.active {
+    background: #159875;
+    color: #ffffff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+}
+
+.wb-view-button span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    line-height: 1;
+}
+
+/* Map replaces the property list inside the listings section.
+   It is no longer a fixed or floating side panel. */
+.wb-map-panel {
+    position: relative !important;
+    inset: auto !important;
+    z-index: 1 !important;
+    display: flex;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    height: clamp(440px, 68vh, 760px);
+    min-height: 440px;
+    margin: 0 0 24px;
+    overflow: hidden;
+    border: 1px solid #303b37;
+    border-radius: 18px;
+    background: #1b2220 !important;
+    box-shadow: 0 12px 34px rgba(0, 0, 0, 0.2);
+}
+
+.wb-map-canvas {
+    flex: 1 1 auto;
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+}
+
+.wb-map-header {
+    flex: 0 0 auto;
+    padding: 14px 18px;
+}
+
+.wb-map-footer {
+    flex: 0 0 auto;
+    padding: 10px 18px;
+}
+
+/* Map view must not squeeze the search or listings into columns. */
+.wb-discovery.wb-map-open .wb-search-section,
+.wb-discovery.wb-map-open .wb-listings-section {
+    width: 100% !important;
+    max-width: 1680px !important;
+}
+
+.wb-discovery.wb-map-open .wb-search-bar {
+    max-width: 850px;
+}
+
+.wb-discovery.wb-map-open .wb-property-grid,
+.wb-discovery.wb-map-open .wb-loading-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+/* The old floating map button is no longer used. */
+.wb-map-toggle {
+    display: none !important;
+}
+
+/* Footer navigation is removed; retain the brand and tagline. */
+.wb-footer-links {
+    display: none !important;
+}
+
+/* Responsive layout. */
+@media (max-width: 1200px) {
+    .wb-discovery.wb-map-open .wb-property-grid,
+    .wb-discovery.wb-map-open .wb-loading-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 900px) {
+    .wb-map-panel {
+        height: 62vh;
+        min-height: 400px;
+    }
+
+    .wb-discovery.wb-map-open .wb-property-grid,
+    .wb-discovery.wb-map-open .wb-loading-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .wb-search-section {
+        padding-left: 16px !important;
+        padding-right: 16px !important;
+    }
+
+    .wb-listings-section,
+    .wb-destinations-section {
+        padding-left: 16px !important;
+        padding-right: 16px !important;
+    }
+
+    .wb-view-controls {
+        margin-bottom: 16px;
+    }
+
+    .wb-view-button {
+        min-height: 38px;
+        padding: 0 15px;
+    }
+
+    .wb-map-panel {
+        height: 58vh;
+        min-height: 360px;
+        border-radius: 14px;
+    }
+
+    .wb-map-header {
+        padding: 11px 12px;
+    }
+
+    .wb-map-footer {
+        padding: 9px 12px;
+    }
+
+    .wb-discovery.wb-map-open .wb-property-grid,
+    .wb-discovery.wb-map-open .wb-loading-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 380px) {
+    .wb-map-panel {
+        min-height: 320px;
+    }
+}
+
+/* =========================================================
+   DESTINATION CARDS — CINEMATIC TEXT CONTRAST OVERLAY
+   ========================================================= */
+
+.wb-destination-card {
+    isolation: isolate;
+    background: #151b19 !important;
+}
+
+.wb-destination-card img {
+    position: relative;
+    z-index: 0;
+    filter: brightness(0.88);
+    transition:
+        transform 0.55s ease,
+        filter 0.35s ease;
+}
+
+/* Darken the image progressively towards the text. */
+.wb-destination-overlay {
+    z-index: 1;
+    inset: 0;
+    padding: 20px !important;
+    background: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.04) 0%,
+        rgba(0, 0, 0, 0.08) 30%,
+        rgba(0, 0, 0, 0.32) 55%,
+        rgba(0, 0, 0, 0.72) 100%
+    ) !important;
+    color: #ffffff !important;
+    text-shadow: 0 1px 5px rgba(0, 0, 0, 0.55);
+}
+
+.wb-destination-overlay strong {
+    color: #ffffff !important;
+    font-size: 21px;
+    font-weight: 800;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+}
+
+.wb-destination-overlay span {
+    color: rgba(255, 255, 255, 0.96) !important;
+    font-size: 13px;
+    font-weight: 600;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.75);
+}
+
+.wb-destination-card:hover img {
+    filter: brightness(0.98);
+}
+
+.wb-destination-card:hover .wb-destination-overlay {
+    background: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.04) 0%,
+        rgba(0, 0, 0, 0.12) 30%,
+        rgba(0, 0, 0, 0.38) 55%,
+        rgba(0, 0, 0, 0.78) 100%
+    ) !important;
+}
+
+@media (max-width: 600px) {
+    .wb-destination-overlay {
+        padding: 14px !important;
+    }
+}
+
+/* =========================================================
+   DESTINATION CARDS — BOTTOM GLASS TEXT STRIP
+   ========================================================= */
+
+.wb-destination-card img {
+    filter: none !important;
+}
+
+/* Remove the full-image gradient. */
+.wb-destination-overlay {
+    inset: 0 !important;
+    padding: 0 20px 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-end !important;
+    align-items: flex-start !important;
+    gap: 3px !important;
+    background: transparent !important;
+    text-shadow: none !important;
+    overflow: hidden;
+}
+
+/* The distinct horizontal strip. */
+.wb-destination-overlay::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 88px;
+    background: linear-gradient(
+        90deg,
+        rgba(10, 16, 15, 0.94),
+        rgba(10, 16, 15, 0.78)
+    );
+    backdrop-filter: blur(7px);
+    -webkit-backdrop-filter: blur(7px);
+    border-top: 1px solid rgba(255, 255, 255, 0.10);
+    transition: height 0.25s ease, background 0.25s ease;
+}
+
+/* Keep text above the strip. */
+.wb-destination-overlay strong,
+.wb-destination-overlay span {
+    position: relative;
+    z-index: 1;
+    color: #ffffff !important;
+    text-shadow: none !important;
+}
+
+.wb-destination-overlay strong {
+    font-size: 21px !important;
+    font-weight: 800 !important;
+    line-height: 1.25;
+}
+
+.wb-destination-overlay span {
+    margin-top: 3px !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    opacity: 0.88;
+}
+
+/* Slightly expand the strip on hover. */
+.wb-destination-card:hover .wb-destination-overlay::before {
+    height: 100px;
+    background: rgba(10, 16, 15, 0.88);
+}
+
+@media (max-width: 600px) {
+    .wb-destination-overlay {
+        padding: 0 13px !important;
+    }
+
+    .wb-destination-overlay::before {
+        height: 76px;
+    }
+
+    .wb-destination-overlay strong {
+        font-size: 17px !important;
+    }
+
+    .wb-destination-overlay span {
+        font-size: 12px !important;
+    }
+}
+
+/* =========================================================
+   PROPERTY LISTINGS — DISTINCT ELEVATED TILES
+   ========================================================= */
+
+a.wb-property-card {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.07) !important;
+    border-radius: 19px !important;
+    background: #1a211f !important;
+
+    box-shadow:
+        0 5px 14px rgba(0, 0, 0, 0.18),
+        0 14px 32px rgba(0, 0, 0, 0.12) !important;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease !important;
+}
+
+a.wb-property-card:hover {
+    transform: translateY(-5px) !important;
+    border-color: rgba(87, 197, 161, 0.3) !important;
+
+    box-shadow:
+        0 10px 24px rgba(0, 0, 0, 0.28),
+        0 20px 42px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* Image stays flush with the tile edges. */
+.wb-property-image-wrap {
+    border-radius: 0 !important;
+    height: 235px;
+    overflow: hidden;
+    background: #202925;
+}
+
+.wb-property-image-wrap img {
+    transition: transform 0.45s ease !important;
+}
+
+.wb-property-card:hover .wb-property-image-wrap img {
+    transform: scale(1.045);
+}
+
+/* Give the property details their own comfortable surface. */
+.wb-property-info {
+    padding: 15px 16px 18px !important;
+    background: #1a211f !important;
+}
+
+.wb-property-heading h3 {
+    color: #edf3f0 !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+}
+
+.wb-property-location,
+.wb-property-meta {
+    color: #a5b2ac !important;
+}
+
+.wb-property-price {
+    color: #f0f5f2 !important;
+    padding-top: 3px;
+}
+
+/* Slightly tighter tile proportions on smaller screens. */
+@media (max-width: 600px) {
+    a.wb-property-card {
+        border-radius: 15px !important;
+    }
+
+    .wb-property-image-wrap {
+        height: 180px;
+    }
+
+    .wb-property-info {
+        padding: 12px !important;
+    }
+}
+
+/* =========================================================
+   WATERBNB — PREMIUM PROPERTY CARD REDESIGN
+   ========================================================= */
+
+.wb-property-grid {
+    gap: 32px 22px !important;
+    align-items: start;
+}
+
+a.wb-property-card {
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+
+    border: 1px solid rgba(255,255,255,0.045) !important;
+    border-radius: 19px !important;
+
+    background: #19211e !important;
+
+    box-shadow:
+        0 4px 12px rgba(0,0,0,0.12),
+        0 12px 28px rgba(0,0,0,0.10) !important;
+
+    transform: translateY(0);
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease,
+        border-color .25s ease !important;
+}
+
+a.wb-property-card:hover {
+    transform: translateY(-4px) !important;
+    border-color: rgba(87,197,161,.2) !important;
+
+    box-shadow:
+        0 10px 24px rgba(0,0,0,.22),
+        0 18px 38px rgba(0,0,0,.16) !important;
+}
+
+/* Photography */
+.wb-property-image-wrap {
+    width: 100%;
+    height: 210px !important;
+    flex-shrink: 0;
+
+    border-radius: 17px 17px 0 0 !important;
+    overflow: hidden;
+    background: #202925;
+}
+
+.wb-property-image-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .55s ease !important;
+}
+
+.wb-property-card:hover .wb-property-image-wrap img {
+    transform: scale(1.035) !important;
+}
+
+/* Information area */
+.wb-property-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    padding: 13px 15px 15px !important;
+    background: #19211e !important;
+}
+
+/* Property name */
+.wb-property-heading h3 {
+    color: #f0f4f1 !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    line-height: 1.4 !important;
+    letter-spacing: -.2px;
+    margin: 0 0 2px !important;
+}
+
+/* Location and property details */
+.wb-property-location,
+.wb-property-meta {
+    color: #a2b0a9 !important;
+    font-size: 12px !important;
+    line-height: 1.5 !important;
+    margin: 2px 0 !important;
+}
+
+/* Price */
+.wb-property-price {
+    margin-top: 8px !important;
+    padding-top: 9px;
+    border-top: 1px solid rgba(255,255,255,.055);
+
+    color: #eaf0ec !important;
+    font-size: 14px !important;
+    line-height: 1.4;
+}
+
+.wb-property-price strong {
+    font-size: 15px;
+    font-weight: 800;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .wb-property-grid {
+        gap: 24px 15px !important;
+    }
+
+    .wb-property-image-wrap {
+        height: 190px !important;
+    }
+}
+
+@media (max-width: 600px) {
+    .wb-property-grid {
+        gap: 20px 12px !important;
+    }
+
+    .wb-property-image-wrap {
+        height: 155px !important;
+    }
+
+    .wb-property-info {
+        padding: 11px !important;
+    }
+
+    .wb-property-heading h3 {
+        font-size: 13px !important;
+    }
+}
+
+/* DESTINATION CARDS — SHORTER STRIP, CENTRED TEXT */
+
+.wb-destination-overlay {
+    display: block !important;
+    padding: 0 !important;
+    background: transparent !important;
+}
+
+/* Shorter strip: previously around 88px. */
+.wb-destination-overlay::before {
+    height: 72px !important;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(10, 16, 15, 0.88) !important;
+    backdrop-filter: blur(7px);
+    -webkit-backdrop-filter: blur(7px);
+}
+
+/* Left aligned and vertically centred within the strip. */
+.wb-destination-overlay strong {
+    position: absolute !important;
+    left: 24px;
+    bottom: 42px;
+    margin: 0 !important;
+    font-size: 20px !important;
+    line-height: 1.25;
+    text-align: left;
+}
+
+.wb-destination-overlay span {
+    position: absolute !important;
+    left: 24px;
+    bottom: 18px;
+    margin: 0 !important;
+    font-size: 13px !important;
+    line-height: 1.2;
+    text-align: left;
+}
+
+@media (max-width: 600px) {
+    .wb-destination-overlay::before {
+        height: 64px !important;
+    }
+
+    .wb-destination-overlay strong {
+        left: 14px;
+        bottom: 37px;
+        font-size: 17px !important;
+    }
+
+    .wb-destination-overlay span {
+        left: 14px;
+        bottom: 15px;
+        font-size: 12px !important;
+    }
+}
+
+/* FILTER BUTTONS — CONSISTENT VERTICAL ALIGNMENT */
+
+.wb-filter-button {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 10px !important;
+    line-height: 1 !important;
+}
+
+.wb-filter-button .wb-chevron {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    position: relative !important;
+    top: 0 !important;
+
+    width: 9px !important;
+    height: 9px !important;
+    flex: 0 0 9px !important;
+
+    font-size: 0 !important;
+    line-height: 0 !important;
+}
+
+/* Draw a uniform downward arrow. */
+.wb-filter-button .wb-chevron::before {
+    content: "";
+    display: block;
+
+    width: 5px;
+    height: 5px;
+
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+
+    transform: translateY(-1.5px) rotate(45deg);
+    transition: transform 0.2s ease;
+}
+
+/* Rotate upwards when the dropdown is open. */
+.wb-filter-button.opened .wb-chevron::before {
+    transform: translateY(1.5px) rotate(225deg);
+}
+
+
+/* FILTER BUTTONS — CONSISTENT VERTICAL ALIGNMENT */
+
+.wb-filter-button {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 10px !important;
+    line-height: 1 !important;
+}
+
+.wb-filter-button .wb-chevron {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    position: relative !important;
+    top: 0 !important;
+
+    width: 9px !important;
+    height: 9px !important;
+    flex: 0 0 9px !important;
+
+    font-size: 0 !important;
+    line-height: 0 !important;
+}
+
+/* Draw a uniform downward arrow. */
+.wb-filter-button .wb-chevron::before {
+    content: "";
+    display: block;
+
+    width: 5px;
+    height: 5px;
+
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+
+    transform: translateY(-1.5px) rotate(45deg);
+    transition: transform 0.2s ease;
+}
+
+/* Rotate upwards when the dropdown is open. */
+.wb-filter-button.opened .wb-chevron::before {
+    transform: translateY(1.5px) rotate(225deg);
+}
+

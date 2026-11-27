@@ -1,0 +1,91 @@
+{
+ "doctype": "DocType",
+ "name": "Destination",
+ "module": "WaterBNB",
+ "autoname": "field:destination_name",
+ "title_field": "destination_name",
+ "search_fields": "destination_name,state",
+ "sort_field": "destination_name",
+ "sort_order": "ASC",
+ "field_order": [
+  "destination_name",
+  "state",
+  "country",
+  "section_location",
+  "latitude",
+  "longitude",
+  "section_cities",
+  "cities",
+  "is_active"
+ ],
+ "fields": [
+  {
+   "fieldname": "destination_name",
+   "fieldtype": "Data",
+   "label": "Destination Name",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "state",
+   "fieldtype": "Link",
+   "label": "State",
+   "options": "State",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "country",
+   "fieldtype": "Data",
+   "label": "Country"
+  },
+  {
+   "fieldname": "section_location",
+   "fieldtype": "Section Break",
+   "label": "Geographic Centre"
+  },
+  {
+   "fieldname": "latitude",
+   "fieldtype": "Float",
+   "label": "Latitude"
+  },
+  {
+   "fieldname": "longitude",
+   "fieldtype": "Float",
+   "label": "Longitude"
+  },
+  {
+   "fieldname": "section_cities",
+   "fieldtype": "Section Break",
+   "label": "Administrative Cities"
+  },
+  {
+   "fieldname": "cities",
+   "fieldtype": "Table",
+   "label": "Cities",
+   "options": "Destination City",
+   "reqd": 1
+  },
+  {
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "label": "Is Active",
+   "default": "1",
+   "in_list_view": 1
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "share": 1,
+   "export": 1,
+   "report": 1,
+   "import": 1
+  }
+ ]
+}

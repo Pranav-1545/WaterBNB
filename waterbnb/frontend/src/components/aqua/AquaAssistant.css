@@ -1,0 +1,839 @@
+/* =========================================================
+   A.Q.U.A. — ACCOMMODATION QUERY & UNDERSTANDING ASSISTANT
+   ========================================================= */
+
+/* =========================
+   COMPACT ASSISTANT
+   ========================= */
+
+.aqua-compact {
+    position: fixed;
+    left: 24px;
+    bottom: 24px;
+    z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    width: min(480px, calc(100vw - 48px));
+    padding: 12px 16px;
+
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 20px;
+
+    box-shadow:
+        0 10px 40px rgba(0, 0, 0, 0.12),
+        0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+
+/* =========================
+   BRAND
+   ========================= */
+
+.aqua-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.aqua-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+
+    border-radius: 14px;
+    background: #176b65;
+    color: white;
+}
+
+.aqua-wave-icon {
+    display: block;
+    font-size: 27px;
+    font-weight: 700;
+    line-height: 1;
+    transform: rotate(-90deg);
+}
+
+.aqua-brand-text {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.aqua-brand-text strong {
+    font-size: 14px;
+    color: #173b38;
+    letter-spacing: 0.4px;
+}
+
+.aqua-brand-text span {
+    font-size: 11px;
+    color: #777;
+    white-space: nowrap;
+}
+
+
+/* =========================
+   COMPACT INPUT
+   ========================= */
+
+.aqua-compact-input {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    flex: 1;
+    min-width: 0;
+}
+
+.aqua-compact-input input {
+    width: 100%;
+    min-width: 0;
+
+    padding: 13px 14px;
+
+    border: 1px solid #e5e8e7;
+    border-radius: 14px;
+
+    outline: none;
+    background: #f8faf9;
+
+    font-size: 13px;
+    color: #222;
+
+    transition:
+        border-color 0.2s ease,
+        background 0.2s ease;
+}
+
+.aqua-compact-input input:focus {
+    border-color: #176b65;
+    background: #fff;
+}
+
+
+/* =========================
+   SEND BUTTONS
+   ========================= */
+
+.aqua-compact-input button,
+.aqua-expanded-input button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+
+    border: none;
+    border-radius: 13px;
+
+    background: #176b65;
+    color: white;
+
+    font-size: 23px;
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+.aqua-compact-input button:hover,
+.aqua-expanded-input button:hover {
+    background: #11544f;
+    transform: translateY(-1px);
+}
+
+.aqua-compact-input button:disabled,
+.aqua-expanded-input button:disabled {
+    background: #d5dddb;
+    cursor: not-allowed;
+    transform: none;
+}
+
+
+/* =========================
+   EXPANDED CHAT PANEL
+   ========================= */
+
+.aqua-expanded {
+    position: fixed;
+    top: 24px;
+    left: 24px;
+    bottom: 24px;
+    z-index: 1001;
+
+    display: flex;
+    flex-direction: column;
+
+    width: min(440px, calc(100vw - 48px));
+    height: auto;
+
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 24px;
+
+    box-shadow:
+        0 24px 80px rgba(0, 0, 0, 0.18),
+        0 5px 20px rgba(0, 0, 0, 0.08);
+
+    overflow: hidden;
+}
+
+
+/* =========================
+   HEADER
+   ========================= */
+
+.aqua-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 20px 24px;
+
+    border-bottom: 1px solid #edf0ef;
+    background: #fff;
+}
+
+.aqua-header .aqua-avatar {
+    width: 46px;
+    height: 46px;
+    border-radius: 15px;
+}
+
+.aqua-header .aqua-brand-text strong {
+    font-size: 15px;
+}
+
+.aqua-header .aqua-brand-text span {
+    font-size: 12px;
+}
+
+.aqua-collapse {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+
+    border: 1px solid #e7e9e8;
+    border-radius: 12px;
+
+    background: #f7f9f8;
+    color: #333;
+
+    font-size: 20px;
+    cursor: pointer;
+
+    transition: background 0.2s ease;
+}
+
+.aqua-collapse:hover {
+    background: #edf3f1;
+}
+
+
+/* =========================
+   CONVERSATION
+   ========================= */
+
+.aqua-conversation {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    padding: 28px;
+
+    scrollbar-width: thin;
+    scrollbar-color: #cbd8d5 transparent;
+}
+
+.aqua-welcome {
+    margin: auto;
+    max-width: 440px;
+    text-align: center;
+}
+
+.aqua-welcome h3 {
+    margin-bottom: 10px;
+    color: #173b38;
+    font-size: 25px;
+}
+
+.aqua-welcome p {
+    color: #777;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+
+/* =========================
+   CHAT MESSAGES
+   ========================= */
+
+.aqua-message {
+    max-width: 85%;
+    padding: 14px 17px;
+    border-radius: 18px;
+    overflow-wrap: anywhere;
+}
+
+.aqua-message.user {
+    align-self: flex-end;
+
+    background: #176b65;
+    color: white;
+
+    border-bottom-right-radius: 5px;
+}
+
+.aqua-message.assistant {
+    align-self: flex-start;
+
+    background: #f1f5f4;
+    color: #222;
+
+    border-bottom-left-radius: 5px;
+}
+
+.aqua-message-label {
+    margin-bottom: 6px;
+
+    font-size: 11px;
+    font-weight: 600;
+    opacity: 0.7;
+}
+
+.aqua-message-content {
+    font-size: 14px;
+    line-height: 1.6;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================
+   EXPANDED INPUT
+   ========================= */
+
+.aqua-expanded-input {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin: 18px 22px 22px;
+    padding: 10px;
+
+    border: 1px solid #e3e9e7;
+    border-radius: 18px;
+
+    background: #f8faf9;
+}
+
+.aqua-expanded-input input {
+    flex: 1;
+    min-width: 0;
+
+    padding: 12px;
+
+    border: none;
+    outline: none;
+    background: transparent;
+
+    font-size: 14px;
+    color: #222;
+}
+
+.aqua-expanded-input button {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+}
+
+
+/* =========================================================
+   PROPERTY RESULTS
+   ========================================================= */
+
+.aqua-property-results {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    width: 100%;
+    margin-top: 12px;
+}
+
+
+/* =========================
+   PROPERTY CARD
+   ========================= */
+
+.aqua-property-card {
+    overflow: hidden;
+
+    width: 100%;
+
+    background: #fff;
+    border: 1px solid #e5ebe9;
+    border-radius: 14px;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.aqua-property-card:hover {
+    border-color: #c7dcd8;
+}
+
+.aqua-property-card.expanded {
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+}
+
+
+/* =========================
+   CLICKABLE PROPERTY ROW
+   ========================= */
+
+.aqua-property-toggle {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+    padding: 12px;
+
+    border: none;
+    background: transparent;
+
+    text-align: left;
+    color: inherit;
+
+    cursor: pointer;
+    font: inherit;
+}
+
+.aqua-property-toggle:focus-visible {
+    outline: 2px solid #176b65;
+    outline-offset: -3px;
+}
+
+
+/* =========================
+   PROPERTY THUMBNAIL
+   ========================= */
+
+.aqua-property-thumbnail {
+    width: 76px;
+    height: 76px;
+    flex-shrink: 0;
+
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+
+/* =========================
+   PROPERTY SUMMARY
+   ========================= */
+
+.aqua-property-summary {
+    flex: 1;
+    min-width: 0;
+}
+
+.aqua-property-summary h4 {
+    margin: 0 0 5px;
+
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.4;
+
+    color: #193b38;
+
+    overflow-wrap: anywhere;
+}
+
+.aqua-property-summary .aqua-property-price {
+    margin-bottom: 4px;
+
+    color: #176b65;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.aqua-property-price span {
+    color: #888;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.aqua-property-summary .aqua-property-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    color: #555;
+    font-size: 12px;
+}
+
+.aqua-property-summary .aqua-property-location {
+    margin-top: 4px;
+
+    color: #777;
+    font-size: 12px;
+}
+
+
+/* =========================
+   EXPAND ICON
+   ========================= */
+
+.aqua-expand-icon {
+    flex-shrink: 0;
+
+    color: #71817e;
+    font-size: 12px;
+
+    transition: transform 0.2s ease;
+}
+
+.aqua-expand-icon.open {
+    transform: rotate(180deg);
+}
+
+
+/* =========================
+   EXPANDED PROPERTY DETAILS
+   ========================= */
+
+.aqua-property-expanded {
+    padding: 0 12px 12px;
+    animation: aqua-expand 0.2s ease;
+}
+
+.aqua-property-expanded .aqua-property-image {
+    display: block;
+
+    width: 100%;
+    max-height: 220px;
+
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+.aqua-property-reasons {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    margin: 12px 0 0;
+    padding-left: 20px;
+
+    color: #626b68;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.aqua-property-reasons li::marker {
+    color: #176b65;
+}
+
+
+/* =========================
+   PROPERTY EXPANSION ANIMATION
+   ========================= */
+
+@keyframes aqua-expand {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================
+   CONVERSATION RESULT LAYOUT
+   ========================= */
+
+.aqua-conversation > div {
+    width: 100%;
+}
+
+.aqua-conversation > div > .aqua-message {
+    width: fit-content;
+    max-width: 85%;
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 700px) {
+
+    /* Compact widget */
+
+    .aqua-compact {
+        left: 12px;
+        bottom: 14px;
+
+        width: calc(100vw - 24px);
+
+        gap: 10px;
+        padding: 10px;
+
+        border-radius: 17px;
+    }
+
+    .aqua-compact .aqua-avatar {
+        width: 36px;
+        height: 36px;
+        border-radius: 11px;
+    }
+
+    .aqua-compact .aqua-brand-text span {
+        display: none;
+    }
+
+    .aqua-compact .aqua-brand-text strong {
+        font-size: 12px;
+    }
+
+    .aqua-compact-input input {
+        padding: 12px 10px;
+        font-size: 12px;
+    }
+
+
+    /* Expanded panel */
+
+    .aqua-expanded {
+        left: 8px;
+        top: 8px;
+        bottom: 8px;
+
+        width: calc(100vw - 16px);
+        height: auto;
+
+        border-radius: 20px;
+    }
+
+
+    /* Header */
+
+    .aqua-header {
+        padding: 16px;
+    }
+
+
+    /* Conversation */
+
+    .aqua-conversation {
+        padding: 18px;
+        gap: 16px;
+    }
+
+
+    /* Input */
+
+    .aqua-expanded-input {
+        margin: 12px;
+    }
+
+
+    /* Messages */
+
+    .aqua-message {
+        max-width: 90%;
+    }
+
+
+    /* Property rows */
+
+    .aqua-property-toggle {
+        gap: 10px;
+        padding: 10px;
+    }
+
+    .aqua-property-thumbnail {
+        width: 68px;
+        height: 68px;
+    }
+
+    .aqua-property-summary h4 {
+        font-size: 14px;
+    }
+
+    .aqua-property-summary .aqua-property-price {
+        font-size: 14px;
+    }
+
+    .aqua-property-expanded .aqua-property-image {
+        max-height: 180px;
+    }
+}
+
+/* A.Q.U.A. intentionally remains a bright white assistant over WaterBNB dark mode. */
+.aqua-compact,
+.aqua-expanded,
+.aqua-property-card,
+.aqua-property-toggle,
+.aqua-property-expanded {
+    background-color: #ffffff !important;
+    color: #243c37;
+}
+.aqua-compact,
+.aqua-expanded {
+    border-color: #d5e3df !important;
+}
+.aqua-property-card {
+    border: 1px solid #d6e4df !important;
+}
+.aqua-property-summary,
+.aqua-property-summary h4,
+.aqua-property-meta,
+.aqua-property-location,
+.aqua-property-reasons {
+    color: #243c37;
+}
+.aqua-property-reasons { color: #65716d; }
+.aqua-property-image { background: #edf3f1; }
+.aqua-book-property-btn { background: #087f6b; color: #ffffff; }
+
+/* =========================================================
+   A.Q.U.A. — ICON-ONLY FLOATING LAUNCHER
+   ========================================================= */
+
+.aqua-compact {
+    position: fixed !important;
+    right: 26px !important;
+    left: auto !important;
+    bottom: 26px !important;
+    top: auto !important;
+    z-index: 9999 !important;
+
+    width: 58px !important;
+    height: 58px !important;
+    min-width: 58px !important;
+    max-width: 58px !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    padding: 0 !important;
+    margin: 0 !important;
+
+    border: none !important;
+    border-radius: 50% !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+/* Only the squiggle launcher remains visible when collapsed. */
+.aqua-compact .aqua-brand,
+.aqua-compact .aqua-brand-text,
+.aqua-compact .aqua-compact-input {
+    display: none !important;
+}
+
+.aqua-launcher {
+    width: 58px !important;
+    height: 58px !important;
+    min-width: 58px !important;
+    min-height: 58px !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    padding: 0 !important;
+    margin: 0 !important;
+
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    border-radius: 50% !important;
+
+    background: #167568 !important;
+    color: #ffffff !important;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.28) !important;
+
+    cursor: pointer !important;
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease,
+        box-shadow 0.2s ease !important;
+}
+
+.aqua-launcher:hover {
+    background: #198b78 !important;
+    transform: translateY(-3px) scale(1.04) !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32) !important;
+}
+
+.aqua-launcher:focus-visible {
+    outline: 3px solid #65d6bb !important;
+    outline-offset: 4px !important;
+}
+
+.aqua-launcher .aqua-wave-icon {
+    display: block !important;
+    color: #ffffff !important;
+    font-size: 34px !important;
+    font-weight: 800 !important;
+    line-height: 1 !important;
+    transform: rotate(90deg);
+}
+
+/* Keep the expanded assistant on-screen and above page content. */
+.aqua-expanded {
+    position: fixed !important;
+    right: 26px !important;
+    left: auto !important;
+    bottom: 26px !important;
+    z-index: 9999 !important;
+}
+
+@media (max-width: 600px) {
+    .aqua-compact {
+        right: 16px !important;
+        bottom: 16px !important;
+    }
+
+    .aqua-expanded {
+        right: 12px !important;
+        bottom: 12px !important;
+        max-width: calc(100vw - 24px) !important;
+    }
+}

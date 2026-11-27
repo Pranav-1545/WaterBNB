@@ -1,0 +1,49 @@
+{% set guest_name = frappe.db.get_value("User", doc.customer, "full_name") or "Guest" %}
+{% set property_title = frappe.db.get_value("Property Listing", doc.property, "title") or doc.property %}
+
+<!DOCTYPE html>
+<html>
+<body style="margin:0;padding:0;background:#f3f6f4;font-family:Arial,sans-serif;color:#26352f;">
+<table width="100%" cellpadding="0" cellspacing="0" style="padding:35px 15px;">
+<tr><td align="center">
+<table width="600" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff;border-radius:10px;overflow:hidden;">
+<tr>
+<td style="background:#17271f;padding:25px 30px;color:#65c99b;font-size:26px;font-weight:bold;">WaterBNB</td>
+</tr>
+<tr>
+<td style="padding:35px 30px;">
+<p style="color:#25865f;font-weight:bold;font-size:13px;letter-spacing:1px;">BOOKING CONFIRMED</p>
+<h1 style="font-size:25px;color:#26352f;">Your stay is confirmed!</h1>
+<p>Hello {{ guest_name }},</p>
+<p>Great news! Your booking request has been approved by the host. Your WaterBNB stay is officially confirmed.</p>
+
+<div style="background:#f2f6f3;padding:22px;border-radius:8px;margin:25px 0;">
+<h2 style="margin-top:0;font-size:20px;">{{ property_title }}</h2>
+<p><strong>Booking reference:</strong> {{ doc.name }}</p>
+<p><strong>Check-in:</strong> {{ doc.check_in }} {{ doc.check_in_time or "15:00:00" }}</p>
+<p><strong>Check-out:</strong> {{ doc.check_out }} {{ doc.check_out_time or "11:00:00" }}</p>
+<p><strong>Total amount:</strong> ₹{{ doc.total_amount }}</p>
+<p><strong>Status:</strong> Approved</p>
+</div>
+
+<p style="text-align:center;margin:30px 0;">
+<a href="{{ frappe.utils.get_url('/user?section=bookings') }}"
+style="display:inline-block;background:#285747;color:#ffffff;text-decoration:none;padding:15px 30px;border-radius:7px;font-weight:bold;">
+View My Booking
+</a>
+</p>
+
+<p>We look forward to being part of your next experience.</p>
+<p style="color:#718078;">Team WaterBNB</p>
+</td>
+</tr>
+<tr>
+<td style="background:#f3f6f4;padding:20px 30px;text-align:center;color:#84918a;font-size:12px;">
+YOUR STAY. YOUR STORY.
+</td>
+</tr>
+</table>
+</td></tr>
+</table>
+</body>
+</html>

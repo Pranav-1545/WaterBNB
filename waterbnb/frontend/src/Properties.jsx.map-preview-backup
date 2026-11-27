@@ -1,0 +1,1155 @@
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import AquaAssistant from "./components/aqua/AquaAssistant";
+
+const PROPERTY_TYPES = [
+    "Apartment",
+    "House",
+    "Villa",
+    "Studio Apartment",
+    "Farmhouse",
+    "Guest House",
+    "Cottage",
+    "Other"
+];
+
+const ARRANGEMENTS = [
+    "Entire Place",
+    "Private Room",
+    "Shared Room"
+];
+
+const AMENITIES = [
+    "Wi-Fi",
+    "Air Conditioning",
+    "Kitchen",
+    "Parking",
+    "Swimming Pool",
+    "TV",
+    "Washing Machine",
+    "Pet Friendly",
+    "Balcony",
+    "Power Backup"
+];
+
+const DESTINATIONS = [
+    {
+        name: "Hyderabad",
+        image: "https://commons.wikimedia.org/wiki/Special:FilePath/Charminar_%40_Old_city..jpg"
+    },
+{
+    name: "Goa",
+    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Beaches_Goa.jpg"
+},
+    {
+        name: "Jaipur",
+        image: "https://commons.wikimedia.org/wiki/Special:FilePath/Jaipur-Hawa-Mahal.jpg"
+    },
+{
+    name: "Manali",
+    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Hidimba_Devi_Temple_Manali.jpg"
+},
+{
+    name: "Mumbai",
+    image: "https://commons.wikimedia.org/wiki/Special:FilePath/%28Mumbai%29_Gateway_of_India.jpg"
+},
+{
+    name: "Kochi",
+    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Kochi_waterfront.jpg"
+},
+{
+    name: "Bengaluru",
+    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Lalbagh_Bengaluru.jpg"
+},
+    {
+        name: "Udaipur",
+        image: "https://commons.wikimedia.org/wiki/Special:FilePath/Lakepalace-udaipur.jpg"
+    }
+];
+
+function money(value) {
+    return `₹${Number(value || 0).toLocaleString("en-IN")}`;
+}
+async function handleHostNavigation() {
+    // If the user is not logged in, redirect to login/account.
+    if (!frappe.session.user || frappe.session.user === "Guest") {
+        window.location.href = "/account";
+        return;
+    }
+
+    try {
+        const response = await new Promise((resolve, reject) => {
+            frappe.call({
+                method: "frappe.client.get_value",
+                args: {
+                    doctype: "User",
+                    filters: {
+                        name: frappe.session.user,
+                    },
+                    fieldname: "is_host",
+                },
+                callback: (r) => resolve(r),
+                error: (err) => reject(err),
+            });
+        });
+
+        const isHost = Number(response?.message?.is_host) === 1;
+
+        console.log("WaterBNB host status:", isHost);
+
+        window.location.href = isHost ? "/host" : "/becomehost";
+    } catch (error) {
+        console.error("Failed to check host status:", error);
+    }
+}
+function propertyHref(property) {
+    const route = String(property.route || "").replace(/^\/+/, "");
+    return route ? `/${route}` : "#";
+}
+
+function propertyCoordinates(property) {
+    const lat = Number(property.latitude ?? property.lat ?? property.property_latitude ?? property.location_latitude);
+    const lng = Number(property.longitude ?? property.lng ?? property.lon ?? property.property_longitude ?? property.location_longitude);
+    if (Number.isFinite(lat) && Number.isFinite(lng) && lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180) return [lat, lng];
+    const geo = property.geo_location ?? property.coordinates ?? property.location;
+    if (geo && typeof geo === "object") {
+        const nestedLat = Number(geo.latitude ?? geo.lat ?? geo.coordinates?.[1]);
+        const nestedLng = Number(geo.longitude ?? geo.lng ?? geo.lon ?? geo.coordinates?.[0]);
+        if (Number.isFinite(nestedLat) && Number.isFinite(nestedLng) && nestedLat >= -90 && nestedLat <= 90 && nestedLng >= -180 && nestedLng <= 180) return [nestedLat, nestedLng];
+    }
+    return null;
+}
+
+
+function escapeMapText(value) {
+    return String(value ?? "").replace(/[&<>"']/g, character => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[character]));
+}
+
+
+function loadLeaflet() {
+    if (window.L) return Promise.resolve(window.L);
+    return new Promise((resolve, reject) => {
+        if (!document.getElementById("wb-leaflet-css")) {
+            const link = document.createElement("link");
+            link.id = "wb-leaflet-css";
+            link.rel = "stylesheet";
+            link.href = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";
+            document.head.appendChild(link);
+        }
+        const existing = document.getElementById("wb-leaflet-js");
+        if (existing) {
+            existing.addEventListener("load", () => resolve(window.L), { once: true });
+            existing.addEventListener("error", reject, { once: true });
+            if (window.L) resolve(window.L);
+            return;
+        }
+        const script = document.createElement("script");
+        script.id = "wb-leaflet-js";
+        script.src = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
+        script.onload = () => resolve(window.L);
+        script.onerror = reject;
+        document.head.appendChild(script);
+    });
+}
+
+
+function PropertiesMap({ properties, userLocation, locationStatus, onRetryLocation, onClose }) {
+    const mapElementRef = useRef(null);
+    const mapRef = useRef(null);
+    const markerLayerRef = useRef(null);
+    const [leafletReady, setLeafletReady] = useState(false);
+
+    useEffect(() => {
+        let cancelled = false;
+        loadLeaflet().then(L => {
+            if (cancelled || !mapElementRef.current || mapRef.current) return;
+            const map = L.map(mapElementRef.current, { zoomControl: true });
+            mapRef.current = map;
+            markerLayerRef.current = L.layerGroup().addTo(map);
+            L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+                maxZoom: 19,
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+            }).addTo(map);
+            map.setView([17.385, 78.4867], 5);
+            setLeafletReady(true);
+        }).catch(() => {
+            if (!cancelled) console.warn("WaterBNB map failed to load Leaflet.");
+        });
+        return () => { cancelled = true; };
+    }, []);
+
+    useEffect(() => {
+        const map = mapRef.current;
+        const L = window.L;
+        const layer = markerLayerRef.current;
+        if (!leafletReady || !map || !L || !layer) return;
+
+        layer.clearLayers();
+        const bounds = [];
+        const propertyMarkers = [];
+        let activePreviewMarker = null;
+        let sharedCloseTimer = null;
+        let sharedFadeTimer = null;
+        properties.forEach(property => {
+            const coords = propertyCoordinates(property);
+            if (!coords) return;
+
+            const price = money(property.price_per_night);
+            const title = property.listing_title || "WaterBNB stay";
+            const location = property.city || property.address || "";
+            const capacity = property.maximum_capacity || 1;
+            const cover = property.cover_image;
+            const route = propertyHref(property);
+
+            const priceIcon = L.divIcon({
+                className: "wb-map-price-icon-wrap",
+                html: `<span class="wb-map-price-icon">${escapeMapText(price)}</span>`,
+                iconSize: [90, 32],
+                iconAnchor: [45, 16]
+            });
+
+            const marker = L.marker(coords, { icon: priceIcon, keyboard: true }).addTo(layer);
+            const preview = `
+                <div class="wb-map-preview">
+                    ${cover ? `<img class="wb-map-preview-image" src="${escapeMapText(cover)}" alt="${escapeMapText(title)}" loading="lazy" />` : ""}
+                    <div class="wb-map-preview-content">
+                        <strong class="wb-map-preview-title">${escapeMapText(title)}</strong>
+                        <span class="wb-map-preview-location">${escapeMapText(location)}</span>
+                        <div class="wb-map-preview-details">
+                            <b>${escapeMapText(price)} <small>/ night</small></b>
+                            <span>${escapeMapText(capacity)} guests</span>
+                        </div>
+                        ${route !== "#" ? `<a href="${escapeMapText(route)}" class="wb-map-preview-link">View stay</a>` : ""}
+                    </div>
+                </div>`;
+            // Only one preview is allowed to be active. The marker and card share
+            // hover state so the card behaves like a small floating dialog.
+            const tooltipOptions = {
+                direction: "right",
+                offset: [12, 0],
+                opacity: 1,
+                sticky: false,
+                interactive: true,
+                className: "wb-map-preview-tooltip"
+            };
+            marker.bindTooltip(preview, tooltipOptions);
+
+            const cancelSharedClose = () => {
+                if (sharedCloseTimer) window.clearTimeout(sharedCloseTimer);
+                if (sharedFadeTimer) window.clearTimeout(sharedFadeTimer);
+                sharedCloseTimer = null;
+                sharedFadeTimer = null;
+                const tooltipEl = marker.getTooltip()?.getElement();
+                if (tooltipEl) {
+                    tooltipEl.classList.remove("wb-map-preview-fading");
+                    tooltipEl.classList.add("wb-map-preview-visible");
+                }
+            };
+            const scheduleSharedClose = () => {
+                if (sharedCloseTimer) window.clearTimeout(sharedCloseTimer);
+                sharedCloseTimer = window.setTimeout(() => {
+                    const tooltipEl = marker.getTooltip()?.getElement();
+                    if (tooltipEl && tooltipEl.matches(":hover")) return;
+                    if (tooltipEl) tooltipEl.classList.add("wb-map-preview-fading");
+                    sharedFadeTimer = window.setTimeout(() => {
+                        marker.closeTooltip();
+                        if (activePreviewMarker === marker) activePreviewMarker = null;
+                    }, 260);
+                }, 700);
+            };
+
+            marker.on("mouseover", () => {
+                if (activePreviewMarker && activePreviewMarker !== marker) {
+                    activePreviewMarker.closeTooltip();
+                }
+                activePreviewMarker = marker;
+                cancelSharedClose();
+                marker.openTooltip();
+            });
+            marker.on("mouseout", () => {
+                // Keep the card open while the pointer travels from tag to card.
+                marker.openTooltip();
+                scheduleSharedClose();
+            });
+            marker.on("tooltipopen", () => {
+                const tooltipEl = marker.getTooltip()?.getElement();
+                if (!tooltipEl) return;
+                tooltipEl.addEventListener("mouseenter", cancelSharedClose);
+                tooltipEl.addEventListener("mouseleave", scheduleSharedClose);
+            });
+            marker.on("tooltipclose", () => {
+                const tooltipEl = marker.getTooltip()?.getElement();
+                if (tooltipEl) {
+                    tooltipEl.removeEventListener("mouseenter", cancelSharedClose);
+                    tooltipEl.removeEventListener("mouseleave", scheduleSharedClose);
+                }
+                if (activePreviewMarker === marker) activePreviewMarker = null;
+            });
+            propertyMarkers.push({ marker, coords });
+            bounds.push(coords);
+        });
+
+        if (userLocation) {
+            const userIcon = L.divIcon({ className: "wb-user-location-icon", html: "<span></span>", iconSize: [18, 18], iconAnchor: [9, 9] });
+            L.marker([userLocation.latitude, userLocation.longitude], { icon: userIcon }).addTo(layer).bindPopup("You are here");
+            L.circle([userLocation.latitude, userLocation.longitude], { radius: 350, color: "#2563eb", fillColor: "#2563eb", fillOpacity: 0.08, weight: 1 }).addTo(layer);
+            bounds.push([userLocation.latitude, userLocation.longitude]);
+        }
+
+        if (bounds.length > 1) map.fitBounds(bounds, { padding: [35, 35], maxZoom: 14 });
+        else if (bounds.length === 1) map.setView(bounds[0], 13);
+
+        // After fitting the map, place each preview on the side with more room.
+        const mapSize = map.getSize();
+        propertyMarkers.forEach(({ marker, coords }) => {
+            const point = map.latLngToContainerPoint(coords);
+            const direction = point.x < mapSize.x / 2 ? "right" : "left";
+            // Offset vertically so the preview card stays within map bounds.
+            const cardHalfHeight = 125;
+            let verticalOffset = 0;
+            if (point.y < cardHalfHeight + 12) verticalOffset = cardHalfHeight - point.y + 12;
+            else if (point.y > mapSize.y - cardHalfHeight - 12) verticalOffset = mapSize.y - cardHalfHeight - 12 - point.y;
+            const tooltip = marker.getTooltip();
+            tooltip.options.direction = direction;
+            tooltip.options.offset = direction === "right" ? [12, verticalOffset] : [-12, verticalOffset];
+        });
+
+        const resize = window.setTimeout(() => map.invalidateSize(), 150);
+        return () => {
+            window.clearTimeout(resize);
+            if (sharedCloseTimer) window.clearTimeout(sharedCloseTimer);
+            if (sharedFadeTimer) window.clearTimeout(sharedFadeTimer);
+        };
+    }, [leafletReady, properties, userLocation]);
+
+
+    return (
+        <aside className="wb-map-panel" aria-label="Map of properties">
+            <div className="wb-map-header">
+                <div>
+                    <h2>Explore stays on the map</h2>
+                    <p>{properties.length} properties currently loaded</p>
+                </div>
+                <button type="button" className="wb-map-close" onClick={onClose} aria-label="Close map">×</button>
+            </div>
+            <div className="wb-map-location-status" aria-live="polite">
+                {locationStatus === "loading" && <span>Requesting your location…</span>}
+                {locationStatus === "success" && <span className="success">Your location is shown on the map.</span>}
+                {locationStatus === "denied" && <span className="error">Couldn't access your location. You can still explore using the search bar.</span>}
+                {locationStatus === "unavailable" && <span className="error">Location is unavailable. You can still explore using the search bar.</span>}
+                {locationStatus === "timeout" && <span className="error">Location request timed out. You can still explore using the search bar.</span>}
+                {locationStatus === "unsupported" && <span className="error">Your browser doesn't support location access. You can still explore using the search bar.</span>}
+                {locationStatus === "idle" && <span>Search a destination above or request your current location.</span>}
+                {! ["idle", "loading", "success"].includes(locationStatus) && <button type="button" onClick={onRetryLocation}>Try again</button>}
+            </div>
+            <div className="wb-map-canvas" ref={mapElementRef} />
+            <div className="wb-map-footer">
+                <span><i className="wb-map-legend-property" /> Properties</span>
+                {userLocation && <span><i className="wb-map-legend-user" /> Your location</span>}
+                <small>© OpenStreetMap</small>
+            </div>
+        </aside>
+    );
+}
+
+function PropertyCard({ property }) {
+    return (
+        <a href={propertyHref(property)} className="wb-property-card">
+            <div className="wb-property-image-wrap">
+                {property.cover_image ? (
+                    <img
+                        src={property.cover_image}
+                        alt={property.listing_title || "Property"}
+                        loading="lazy"
+                    />
+                ) : (
+                    <div className="wb-image-placeholder">⌂</div>
+                )}
+
+                <button
+                    className="wb-heart"
+                    type="button"
+                    aria-label="Add to wishlist"
+                    onClick={(e) => e.preventDefault()}
+                >
+                    ♡
+                </button>
+            </div>
+
+            <div className="wb-property-info">
+                <div className="wb-property-heading">
+                    <h3>{property.listing_title || "Beautiful stay"}</h3>
+                </div>
+
+                <p className="wb-property-location">
+                    {property.city || property.address || "India"}
+                </p>
+
+                <p className="wb-property-meta">
+                    {property.property_type || "Property"} ·{" "}
+                    {property.maximum_capacity || 1} guests
+                </p>
+
+                {property.booking_arrangement && (
+                    <p className="wb-property-meta">
+                        {property.booking_arrangement}
+                    </p>
+                )}
+
+                <div className="wb-property-price">
+                    <strong>{money(property.price_per_night)}</strong>
+                    <span> / night</span>
+                </div>
+            </div>
+        </a>
+    );
+}
+
+function FilterPopover({ label, active, children, onClear }) {
+    const [open, setOpen] = useState(false);
+    const wrapperRef = useRef(null);
+
+    useEffect(() => {
+        function handleOutsideClick(e) {
+            if (wrapperRef.current && !wrapperRef.current.contains(e.target)) {
+                setOpen(false);
+            }
+        }
+
+        document.addEventListener("mousedown", handleOutsideClick);
+        return () => document.removeEventListener("mousedown", handleOutsideClick);
+    }, []);
+
+    return (
+        <div className="wb-filter-wrap" ref={wrapperRef}>
+            <button
+                className={`wb-filter-button ${active ? "active" : ""} ${open ? "opened" : ""}`}
+                onClick={() => setOpen(!open)}
+                type="button"
+            >
+                {label}
+                <span className="wb-chevron">{open ? "⌃" : "⌄"}</span>
+            </button>
+
+            {open && (
+                <div className="wb-filter-popover">
+                    <div className="wb-popover-content">{children}</div>
+
+                    <div className="wb-popover-footer">
+                        {onClear && (
+                            <button className="wb-text-button" onClick={onClear}>
+                                Clear
+                            </button>
+                        )}
+                        <button
+                            className="wb-dark-button"
+                            onClick={() => setOpen(false)}
+                        >
+                            Done
+                        </button>
+                    </div>
+        </div>
+            )}
+        </div>
+    );
+}
+
+function Counter({ label, description, value, onChange, min = 0 }) {
+    return (
+        <div className="wb-counter-row">
+            <div>
+                <strong>{label}</strong>
+                {description && <small>{description}</small>}
+            </div>
+
+            <div className="wb-counter">
+                <button
+                    type="button"
+                    disabled={value <= min}
+                    onClick={() => onChange(Math.max(min, value - 1))}
+                >
+                    −
+                </button>
+                <span>{value}</span>
+                <button
+                    type="button"
+                    onClick={() => onChange(value + 1)}
+                >
+                    +
+                </button>
+            </div>
+        </div>
+    );
+}
+function PriceDistribution({ properties, min, max, onMinChange, onMaxChange }) {
+    const prices = properties
+        .map(p => Number(p.price_per_night || 0))
+        .filter(p => p > 0);
+
+    const lowest = prices.length ? Math.min(...prices) : 0;
+    const highest = prices.length ? Math.max(...prices) : 10000;
+
+    const minValue = min === "" ? lowest : Number(min);
+    const maxValue = max === "" ? highest : Number(max);
+
+    const range = Math.max(1, highest - lowest);
+    const binCount = 30;
+    const binSize = range / binCount;
+
+    const bins = Array.from({ length: binCount }, () => 0);
+
+    prices.forEach(price => {
+        const index = Math.min(
+            binCount - 1,
+            Math.floor((price - lowest) / binSize)
+        );
+
+        bins[index]++;
+    });
+
+    const maxBin = Math.max(1, ...bins);
+
+    const leftPercent = ((minValue - lowest) / range) * 100;
+    const rightPercent = ((maxValue - lowest) / range) * 100;
+
+    return (
+        <div className="wb-price-range-ui">
+
+            <div className="wb-price-range-title">
+                <h3>Price range</h3>
+                <p>Trip price, includes all fees</p>
+            </div>
+
+            {/* HISTOGRAM */}
+            <div className="wb-price-chart">
+                <div className="wb-price-bars">
+                    {bins.map((count, index) => {
+                        const binStart = lowest + index * binSize;
+                        const binEnd = binStart + binSize;
+
+                        const selected =
+                            binEnd >= minValue &&
+                            binStart <= maxValue;
+
+                        return (
+                            <div
+                                key={index}
+                                className={`wb-price-bar ${selected ? "in-range" : ""}`}
+                                style={{
+                                    height: `${Math.max(
+                                        3,
+                                        (count / maxBin) * 100
+                                    )}%`
+                                }}
+                                title={`${money(binStart)} – ${money(binEnd)} (${count})`}
+                            />
+                        );
+                    })}
+                </div>
+            </div>
+
+            {/* SINGLE DUAL-HANDLE SLIDER */}
+            <div className="wb-range-slider">
+                <div className="wb-range-track">
+                    <div
+                        className="wb-range-selected"
+                        style={{
+                            left: `${leftPercent}%`,
+                            width: `${Math.max(0, rightPercent - leftPercent)}%`
+                        }}
+                    />
+                </div>
+
+                <input
+                    className="wb-range-input wb-range-min"
+                    type="range"
+                    min={lowest}
+                    max={highest}
+                    step={Math.max(1, Math.round(range / 100))}
+                    value={minValue}
+                    onChange={(e) => {
+                        const value = Number(e.target.value);
+                        onMinChange(String(Math.min(value, maxValue)));
+                    }}
+                />
+
+                <input
+                    className="wb-range-input wb-range-max"
+                    type="range"
+                    min={lowest}
+                    max={highest}
+                    step={Math.max(1, Math.round(range / 100))}
+                    value={maxValue}
+                    onChange={(e) => {
+                        const value = Number(e.target.value);
+                        onMaxChange(String(Math.max(value, minValue)));
+                    }}
+                />
+            </div>
+
+            {/* MIN/MAX VALUES */}
+            <div className="wb-range-labels">
+                <div>
+                    <span>Minimum</span>
+                    <strong>{money(minValue)}</strong>
+                </div>
+
+                <div>
+                    <span>Maximum</span>
+                    <strong>{money(maxValue)}</strong>
+                </div>
+            </div>
+
+            <div className="wb-price-range-summary">
+                {prices.filter(p => p >= minValue && p <= maxValue).length}
+                {" "}properties within this range
+            </div>
+
+        </div>
+    );
+}
+
+export default function Properties() {
+    const [searchText, setSearchText] = useState("");
+    const [propertyType, setPropertyType] = useState("");
+    const [arrangement, setArrangement] = useState("");
+    // Guest filters are intentionally session-only: never prefill from storage.
+    const [guests, setGuests] = useState({
+        adults: 1,
+        children: 0,
+        pets: 0
+    });
+
+    function updateGuestField(field, value) {
+        setGuests(current => ({ ...current, [field]: value }));
+    }
+
+    function clearGuests() {
+        setGuests({ adults: 1, children: 0, pets: 0 });
+    }
+
+    const [amenities, setAmenities] = useState([]);
+    const [priceMin, setPriceMin] = useState("");
+    const [priceMax, setPriceMax] = useState("");
+    const [mapOpen, setMapOpen] = useState(false);
+    const [userLocation, setUserLocation] = useState(null);
+    const [locationStatus, setLocationStatus] = useState("idle");
+    const locationRequestedRef = useRef(false);
+
+    const [properties, setProperties] = useState([]);
+    const [total, setTotal] = useState(0);
+    const [page, setPage] = useState(1);
+    const [loading, setLoading] = useState(false);
+    const [loadingMore, setLoadingMore] = useState(false);
+    const [error, setError] = useState("");
+
+    const requestUserLocation = useCallback(() => {
+        if (!navigator.geolocation) {
+            setLocationStatus("unsupported");
+            return;
+        }
+        setLocationStatus("loading");
+        navigator.geolocation.getCurrentPosition(
+            position => {
+                setUserLocation({ latitude: position.coords.latitude, longitude: position.coords.longitude });
+                setLocationStatus("success");
+            },
+            error => {
+                setUserLocation(null);
+                if (error.code === error.PERMISSION_DENIED) setLocationStatus("denied");
+                else if (error.code === error.POSITION_UNAVAILABLE) setLocationStatus("unavailable");
+                else setLocationStatus("timeout");
+            },
+            { enableHighAccuracy: false, timeout: 12000, maximumAge: 60000 }
+        );
+    }, []);
+
+    function toggleMap() {
+        const opening = !mapOpen;
+        setMapOpen(opening);
+        if (opening && !locationRequestedRef.current) {
+            locationRequestedRef.current = true;
+            requestUserLocation();
+        }
+    }
+
+
+    const pageSize = 12;
+
+    const activeFilterCount =
+        Number(Boolean(propertyType)) +
+        Number(Boolean(arrangement)) +
+        Number(guests.adults > 1 || guests.children > 0 || guests.pets > 0) +
+        Number(amenities.length > 0) +
+        Number(priceMin !== "" || priceMax !== "");
+
+    const searchTimerRef = useRef(null);
+    const requestSequenceRef = useRef(0);
+
+    const searchProperties = useCallback(async (nextPage = 1, append = false) => {
+        const requestId = ++requestSequenceRef.current;
+        if (append) setLoadingMore(true);
+        else setLoading(true);
+
+        setError("");
+
+        const params = new URLSearchParams();
+        params.set("page", String(nextPage));
+        params.set("page_size", String(pageSize));
+
+        if (searchText.trim()) {
+            params.set("search_text", searchText.trim());
+        } else if (userLocation) {
+            params.set("center_lat", String(userLocation.latitude));
+            params.set("center_lon", String(userLocation.longitude));
+            params.set("radius_km", "50");
+        }
+
+        if (propertyType) {
+            params.set("property_type", propertyType);
+        }
+
+        if (arrangement) {
+            params.set("booking_arrangement", arrangement);
+        }
+
+        const minimumGuests = guests.adults + guests.children;
+
+        if (minimumGuests > 1 || guests.pets > 0) {
+            params.set("minimum_guests", String(minimumGuests + guests.pets));
+        }
+
+        if (amenities.length) {
+            params.set("amenities", JSON.stringify(amenities));
+        }
+
+        try {
+            const response = await fetch(
+                `/api/method/waterbnb.api.property_search.search_properties?${params}`,
+                {
+                    method: "GET",
+                    credentials: "same-origin",
+                    headers: { Accept: "application/json" }
+                }
+            );
+
+            const payload = await response.json();
+
+            if (!response.ok || payload.exc || !payload.message) {
+                throw new Error("Property search failed.");
+            }
+
+            const result = payload.message;
+            const data = Array.isArray(result.data) ? result.data : [];
+            const totalCount = Number(result.pagination?.total ?? data.length);
+
+            if (requestId !== requestSequenceRef.current) return;
+
+            // Keep the fetched data unfiltered. Price is applied locally below,
+            // so dragging the price handles never causes another API request.
+            setProperties(prev => append ? [...prev, ...data] : data);
+            setTotal(totalCount);
+            setPage(nextPage);
+        } catch (err) {
+            if (requestId !== requestSequenceRef.current) return;
+            console.error(err);
+            setError("Couldn't load stays. Please try again.");
+            if (!append) setProperties([]);
+        } finally {
+            if (requestId === requestSequenceRef.current) {
+                setLoading(false);
+                setLoadingMore(false);
+            }
+        }
+    }, [
+        searchText,
+        propertyType,
+        arrangement,
+        guests,
+        amenities,
+        userLocation
+    ]);
+
+    // Debounced search for filter and destination changes. A request sequence
+    // prevents stale responses from replacing newer results.
+    useEffect(() => {
+        if (searchTimerRef.current) clearTimeout(searchTimerRef.current);
+        searchTimerRef.current = setTimeout(() => searchProperties(1, false), 350);
+        return () => {
+            if (searchTimerRef.current) clearTimeout(searchTimerRef.current);
+        };
+    }, [searchText, propertyType, arrangement, guests, amenities, userLocation, searchProperties]);
+
+
+    const displayProperties = useMemo(() => properties.filter(property => {
+        const price = Number(property.price_per_night || 0);
+        if (priceMin !== "" && price < Number(priceMin)) return false;
+        if (priceMax !== "" && price > Number(priceMax)) return false;
+        return true;
+    }), [properties, priceMin, priceMax]);
+
+    function toggleAmenity(amenity) {
+        setAmenities(prev =>
+            prev.includes(amenity)
+                ? prev.filter(a => a !== amenity)
+                : [...prev, amenity]
+        );
+    }
+
+    function resetFilters() {
+        setPropertyType("");
+        setArrangement("");
+        clearGuests();
+        setAmenities([]);
+        setPriceMin("");
+        setPriceMax("");
+        setSearchText("");
+    }
+
+    function searchNow() {
+        if (searchTimerRef.current) clearTimeout(searchTimerRef.current);
+        searchProperties(1, false);
+    }
+
+    const hasMore = properties.length < total;
+
+    return (
+        <div className={`wb-discovery ${mapOpen ? "wb-map-open" : ""}`}>
+            {/* HEADER */}
+            <header className="wb-discovery-header">
+                <a className="wb-brand" href="/">
+                    <span className="wb-brand-icon">⌂</span>
+                    <span>WaterBNB</span>
+                </a>
+
+                <div className="wb-header-center">
+                    <button
+                        className="wb-header-link"
+                        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+                    >
+                        Explore stays
+                    </button>
+                    <a
+    className="wb-header-link"
+    href="/becomehost"
+    onClick={(e) => {
+        e.preventDefault();
+        handleHostNavigation();
+    }}
+>
+    Become a host
+</a>
+                </div>
+
+                <a
+    className="wb-host-link"
+    href="/host"
+    onClick={(e) => {
+        e.preventDefault();
+        handleHostNavigation();
+    }}
+>
+    Host Hub ↗
+</a>
+            </header>
+
+            {/* SEARCH */}
+            <section className="wb-search-section">
+                <div className="wb-search-bar">
+                    <div className="wb-search-destination">
+                        <label>Where</label>
+                        <input
+                            value={searchText}
+                            onChange={e => {
+                                setSearchText(e.target.value);
+                                if (userLocation) setUserLocation(null);
+                            }}
+                            onKeyDown={e => e.key === "Enter" && searchNow()}
+                            placeholder="Search destinations"
+                        />
+                    </div>
+
+                    <div className="wb-search-divider" />
+
+                    <button className="wb-search-button" onClick={searchNow}>
+                        <span>⌕</span>
+                        Search
+                    </button>
+                </div>
+
+                {/* FILTERS */}
+                <div className="wb-filters">
+                    <FilterPopover
+                        label={propertyType || "Property type"}
+                        active={!!propertyType}
+                        onClear={() => setPropertyType("")}
+                    >
+                        <h3>Property type</h3>
+                        {PROPERTY_TYPES.map(type => (
+                            <button
+                                key={type}
+                                className={`wb-option ${propertyType === type ? "selected" : ""}`}
+                                onClick={() => setPropertyType(propertyType === type ? "" : type)}
+                            >
+                                {type}
+                                {propertyType === type && <span>✓</span>}
+                            </button>
+                        ))}
+                    </FilterPopover>
+
+                    <FilterPopover
+                        label={arrangement || "Stay"}
+                        active={!!arrangement}
+                        onClear={() => setArrangement("")}
+                    >
+                        <h3>Booking arrangement</h3>
+                        {ARRANGEMENTS.map(item => (
+                            <button
+                                key={item}
+                                className={`wb-option ${arrangement === item ? "selected" : ""}`}
+                                onClick={() => setArrangement(arrangement === item ? "" : item)}
+                            >
+                                {item}
+                                {arrangement === item && <span>✓</span>}
+                            </button>
+                        ))}
+                    </FilterPopover>
+
+                    <FilterPopover
+                        label={
+                            guests.adults + guests.children > 1 || guests.pets
+                                ? `${guests.adults + guests.children} guests`
+                                : "Guests"
+                        }
+                        active={guests.adults > 1 || guests.children > 0 || guests.pets > 0}
+                        onClear={clearGuests}
+                    >
+                        <h3>Who is coming?</h3>
+                        <Counter
+                            label="Adults"
+                            description="Age 13+"
+                            value={guests.adults}
+                            min={1}
+                            onChange={v => updateGuestField("adults", v)}
+                        />
+                        <Counter
+                            label="Children"
+                            description="Ages 2–12"
+                            value={guests.children}
+                            onChange={v => updateGuestField("children", v)}
+                        />
+                        <Counter
+                            label="Pets"
+                            description="Bringing pets"
+                            value={guests.pets}
+                            onChange={v => updateGuestField("pets", v)}
+                        />
+                    </FilterPopover>
+
+                    <FilterPopover
+    label={
+        priceMin !== "" || priceMax !== ""
+            ? `${money(priceMin || 0)} – ${money(priceMax || 0)}`
+            : "Price"
+    }
+    active={priceMin !== "" || priceMax !== ""}
+    onClear={() => {
+        setPriceMin("");
+        setPriceMax("");
+    }}
+>
+    <h3>Price per night</h3>
+    <p className="wb-price-subtitle">
+        Choose your budget for each night
+    </p>
+
+    <PriceDistribution
+        properties={properties}
+        min={priceMin}
+        max={priceMax}
+        onMinChange={setPriceMin}
+        onMaxChange={setPriceMax}
+    />
+</FilterPopover>
+
+                    <FilterPopover
+                        label={amenities.length ? `Amenities · ${amenities.length}` : "Amenities"}
+                        active={amenities.length > 0}
+                        onClear={() => setAmenities([])}
+                    >
+                        <h3>What amenities do you need?</h3>
+                        <div className="wb-amenities-grid">
+                            {AMENITIES.map(amenity => (
+                                <button
+                                    key={amenity}
+                                    className={`wb-amenity-option ${amenities.includes(amenity) ? "selected" : ""}`}
+                                    onClick={() => toggleAmenity(amenity)}
+                                >
+                                    {amenities.includes(amenity) ? "✓ " : ""}
+                                    {amenity}
+                                </button>
+                            ))}
+                        </div>
+                    </FilterPopover>
+
+                    {activeFilterCount > 0 && (
+                        <button className="wb-clear-all" onClick={resetFilters}>
+                            Clear all
+                        </button>
+                    )}
+                </div>
+    </section>
+
+            {/* LISTINGS */}
+            <section className="wb-listings-section">
+                <div className="wb-listings-heading">
+                    <div>
+                        <span className="wb-eyebrow">CURATED FOR YOU</span>
+                        <h2>
+                            {searchText ? `Stays in ${searchText}` : "Places worth staying in"}
+                        </h2>
+                        <p>
+                            {total
+                                ? `${total.toLocaleString("en-IN")} places to discover`
+                                : "Discover your next stay"}
+                        </p>
+                    </div>
+                </div>
+
+                {error && (
+                    <div className="wb-error">
+                        {error}
+                        <button onClick={() => searchProperties(1)}>Retry</button>
+                    </div>
+                )}
+
+                {loading ? (
+                    <div className="wb-loading-grid">
+                        {Array.from({ length: 8 }).map((_, i) => (
+                            <div className="wb-skeleton-card" key={i}>
+                                <div className="wb-skeleton-image" />
+                                <div className="wb-skeleton-line" />
+                                <div className="wb-skeleton-line short" />
+                            </div>
+                        ))}
+                    </div>
+                ) : displayProperties.length ? (
+                    <>
+                        <div className="wb-property-grid">
+                            {displayProperties.map((property, index) => (
+                                <PropertyCard
+                                    key={property.name || index}
+                                    property={property}
+                                />
+                            ))}
+                        </div>
+
+                        {hasMore && (
+                            <div className="wb-load-more-wrap">
+                                <p>
+                                    Showing {properties.length} of {total} stays
+                                </p>
+                                <button
+                                    className="wb-load-more"
+                                    disabled={loadingMore}
+                                    onClick={() => searchProperties(page + 1, true)}
+                                >
+                                    {loadingMore ? "Loading..." : "Load more stays"}
+                                </button>
+                            </div>
+                        )}
+                    </>
+                ) : (
+                    !loading && (
+                        <div className="wb-empty-state">
+                            <div className="wb-empty-icon">⌂</div>
+                            <h3>No stays found</h3>
+                            <p>Try changing your filters or exploring another destination.</p>
+                            <button className="wb-dark-button" onClick={resetFilters}>
+                                Reset filters
+                            </button>
+                        </div>
+                    )
+                )}
+            </section>
+            {/* DESTINATIONS */}
+            <section className="wb-destinations-section">
+                <div className="wb-section-heading">
+                    <div>
+                        <span className="wb-eyebrow">FIND YOUR NEXT ESCAPE</span>
+                        <h1>Explore destinations</h1>
+                        <p>Somewhere new. Somewhere you belong.</p>
+                    </div>
+                </div>
+
+                <div className="wb-destination-grid">
+                    {DESTINATIONS.map(destination => (
+                        <button
+                            key={destination.name}
+                            className="wb-destination-card"
+                            onClick={() => {
+                                setSearchText(destination.name);
+                                window.scrollTo({ top: 0, behavior: "smooth" });
+                            }}
+                        >
+                            <img src={destination.image} alt={destination.name} />
+                            <div className="wb-destination-overlay">
+                                <strong>{destination.name}</strong>
+                                <span>Explore stays →</span>
+                            </div>
+                        </button>
+                    ))}
+                </div>
+    </section>
+
+            {/* FLOATING MAP BUTTON */}
+            <button type="button" className={`wb-map-toggle ${mapOpen ? "active" : ""}`} onClick={toggleMap} aria-expanded={mapOpen}>
+                <span className="wb-map-toggle-icon">⌖</span>
+                {mapOpen ? "Close map" : "Map"}
+            </button>
+
+            {mapOpen && (
+                <PropertiesMap
+                    properties={displayProperties}
+                    userLocation={userLocation}
+                    locationStatus={locationStatus}
+                    onRetryLocation={requestUserLocation}
+                    onClose={() => setMapOpen(false)}
+                />
+            )}
+            {/* A.Q.U.A. ASSISTANT */}
+            <AquaAssistant />
+
+            {/* FOOTER */}
+            <footer className="wb-discovery-footer">
+                <div className="wb-brand">
+                    <span className="wb-brand-icon">⌂</span>
+                    <span>WaterBNB</span>
+                </div>
+                <p>Find places that feel like home.</p>
+                <div className="wb-footer-links">
+    <a href="/">Home</a>
+
+    <a
+        href="/host"
+        onClick={(e) => {
+            e.preventDefault();
+            handleHostNavigation();
+        }}
+    >
+        Host
+    </a>
+
+    <a
+        href="/becomehost"
+        onClick={(e) => {
+            e.preventDefault();
+            handleHostNavigation();
+        }}
+    >
+        Become a host
+    </a>
+</div>
+            </footer>
+        </div>
+    );
+}

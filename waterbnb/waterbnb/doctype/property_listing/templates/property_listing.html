@@ -1,0 +1,195 @@
+{% extends "templates/web.html" %}
+
+{% block title %}{{ doc.listing_title | e }} | WaterBNB{% endblock %}
+
+{% block page_content %}
+<style>
+html, body, .page-content, main, .web-page-content { background:#121716 !important; color:#e7eeeb; }
+</style>
+<style>
+:root {
+    --wb-ink: #e7eeeb;
+    --wb-muted: #9aa9a4;
+    --wb-line: #303b37;
+    --wb-soft: #202825;
+    --wb-accent: #16a783;
+    --wb-bg: #121716;
+    --wb-card: #1b2220;
+    --wb-raised: #242d2a;
+}
+.wb-detail { max-width:1180px; margin:34px auto 90px; padding:0 24px; color:var(--wb-ink); }
+.wb-topbar { display:flex; justify-content:space-between; align-items:center; gap:16px; margin-bottom:22px; }
+.wb-brand { color:#16a783; font-weight:800; font-size:20px; letter-spacing:-.7px; text-decoration:none; }
+.wb-back { color:var(--wb-muted); text-decoration:none; font-size:14px; transition:color .2s ease; }
+.wb-back:hover { color:#35c49d; }
+.wb-heading { display:flex; justify-content:space-between; align-items:flex-end; gap:20px; margin-bottom:20px; }
+.wb-heading h1 { font-size:clamp(28px,4vw,40px); line-height:1.12; letter-spacing:-1.4px; margin:0 0 9px; font-weight:750; color:var(--wb-ink); }
+.wb-subtitle { color:var(--wb-muted); margin:0; font-size:15px; }
+.wb-price-top { white-space:nowrap; font-size:20px; font-weight:750; color:var(--wb-ink); }
+.wb-price-top small { color:var(--wb-muted); font-size:13px; font-weight:400; }
+.wb-gallery { display:grid; grid-template-columns:1.55fr 1fr 1fr; grid-template-rows:210px 210px; gap:10px; overflow:hidden; border-radius:18px; border:1px solid var(--wb-line); background:var(--wb-card); }
+.wb-gallery figure { margin:0; min-width:0; min-height:0; background:var(--wb-raised); overflow:hidden; }
+.wb-gallery figure:first-child { grid-row:1 / span 2; }
+.wb-gallery img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .35s ease; }
+.wb-gallery figure:hover img { transform:scale(1.025); }
+.wb-gallery-empty { grid-column:1/-1; min-height:300px; display:grid; place-items:center; color:var(--wb-muted); background:var(--wb-soft); border-radius:18px; border:1px solid var(--wb-line); }
+.wb-content { display:grid; grid-template-columns:minmax(0,1fr) 350px; gap:56px; align-items:start; margin-top:36px; }
+.wb-main h2 { font-size:22px; letter-spacing:-.5px; margin:0 0 18px; color:var(--wb-ink); }
+.wb-intro { padding-bottom:26px; border-bottom:1px solid var(--wb-line); }
+.wb-facts { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:24px 0 30px; }
+.wb-fact { padding:16px; border:1px solid var(--wb-line); border-radius:13px; background:var(--wb-card); }
+.wb-fact span { display:block; color:var(--wb-muted); font-size:12px; margin-bottom:7px; }
+.wb-fact strong { font-size:15px; color:var(--wb-ink); }
+.wb-description { color:#bdc8c3; line-height:1.8; font-size:15px; white-space:normal; }
+.wb-section { padding:27px 0; border-bottom:1px solid var(--wb-line); }
+.wb-amenities { display:flex; flex-wrap:wrap; gap:9px; }
+.wb-amenity { display:inline-flex; align-items:center; padding:10px 14px; border:1px solid #35443f; border-radius:30px; font-size:13px; color:#d7e2dd; background:var(--wb-card); transition:border-color .2s, background .2s; }
+.wb-amenity:hover { border-color:#168b70; background:var(--wb-raised); }
+.wb-muted { color:var(--wb-muted); font-size:14px; }
+.wb-host { display:flex; align-items:center; gap:14px; color:var(--wb-ink); }
+.wb-host-avatar { width:48px; height:48px; display:grid; place-items:center; border-radius:50%; background:#1d3b34; color:#38c49e; font-weight:800; font-size:18px; border:1px solid #31554a; }
+.wb-book-card { position:sticky; top:28px; border:1px solid #34423d; border-radius:18px; padding:24px; box-shadow:0 12px 35px rgba(0,0,0,.24); background:var(--wb-card); }
+.wb-book-card-price { font-size:25px; font-weight:800; margin-bottom:5px; color:var(--wb-ink); }
+.wb-book-card-price small { font-size:14px; font-weight:400; color:var(--wb-muted); }
+.wb-book-meta { color:var(--wb-muted); font-size:13px; margin-bottom:20px; }
+.wb-book-button { display:flex; justify-content:center; align-items:center; width:100%; padding:14px 18px; background:#07866a; color:#fff!important; border:1px solid #07866a; border-radius:11px; font-weight:700; text-decoration:none!important; transition:background .2s,transform .2s,box-shadow .2s; }
+.wb-book-button:hover { background:#0b9978; border-color:#0b9978; transform:translateY(-1px); box-shadow:0 6px 18px rgba(8,134,106,.2); }
+.wb-book-button:focus-visible { outline:2px solid #4bd2ae; outline-offset:3px; }
+.wb-book-note { text-align:center; color:var(--wb-muted); font-size:12px; margin:13px 0 0; }
+.wb-location-link { color:#43c7a2; text-decoration:underline; text-underline-offset:3px; }
+.wb-location-link:hover { color:#80e3c5; }
+.wb-home { position:fixed; left:24px; bottom:24px; z-index:999; width:46px; height:46px; display:grid; place-items:center; border-radius:50%; background:#07866a; color:#fff!important; text-decoration:none!important; font-weight:800; box-shadow:0 5px 20px rgba(0,0,0,.28); border:1px solid #13987b; transition:transform .2s,background .2s; }
+.wb-home:hover { background:#0b9978; transform:translateY(-2px); }
+@media(max-width:850px) { .wb-content { grid-template-columns:1fr; gap:24px; } .wb-book-card { position:static; grid-row:1; } .wb-gallery { grid-template-rows:180px 180px; } }
+@media(max-width:600px) { .wb-detail { margin:20px auto 60px; padding:0 15px; } .wb-heading { display:block; } .wb-price-top { margin-top:14px; } .wb-gallery { grid-template-columns:1fr 1fr; grid-template-rows:220px 130px; gap:7px; border-radius:13px; } .wb-gallery figure:first-child { grid-column:1/-1; grid-row:auto; } .wb-facts { grid-template-columns:1fr 1fr; } .wb-book-card { padding:19px; } .wb-home { left:auto; right:16px; bottom:16px; } .wb-topbar { align-items:flex-start; } }
+</style>
+
+{% set photos = frappe.get_all(
+    "File",
+    filters={"attached_to_doctype":"Property Listing","attached_to_name":doc.name,"is_private":0},
+    fields=["file_url"],
+    order_by="creation asc",
+    limit_page_length=20
+) %}
+{% set image_urls = [] %}
+{% if doc.cover_image %}
+    {% set _ = image_urls.append(doc.cover_image) %}
+{% endif %}
+{% for photo in photos %}
+    {% if photo.file_url and photo.file_url not in image_urls %}
+        {% set _ = image_urls.append(photo.file_url) %}
+    {% endif %}
+{% endfor %}
+
+<div class="wb-detail">
+    <div class="wb-topbar">
+        <a class="wb-brand" href="/properties">waterbnb</a>
+        <a class="wb-back" href="/properties">← Back to exploring</a>
+    </div>
+
+    <div class="wb-heading">
+        <div>
+            <h1>{{ doc.listing_title | e }}</h1>
+            <p class="wb-subtitle">{{ doc.city | e }}{% if doc.property_type %} · {{ doc.property_type | e }}{% endif %}</p>
+        </div>
+        <div class="wb-price-top">₹{{ "{:,.0f}".format(doc.price_per_night or 0) }} <small>/ night</small></div>
+    </div>
+
+    {% if image_urls %}
+    <div class="wb-gallery">
+        {% for image_url in image_urls[:5] %}
+        <figure><img src="{{ image_url | e }}" alt="{{ doc.listing_title | e }} photo {{ loop.index }}" {% if loop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}></figure>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="wb-gallery-empty">No property photos have been added yet.</div>
+    {% endif %}
+
+    <div class="wb-content">
+        <main class="wb-main">
+            <section class="wb-intro">
+                <h2>{{ doc.booking_arrangement | e }}{% if doc.property_type %} in {{ doc.property_type | e }}{% endif %}</h2>
+                <div class="wb-facts">
+                    <div class="wb-fact"><span>Guests</span><strong>Up to {{ doc.maximum_capacity or 1 }}</strong></div>
+                    <div class="wb-fact"><span>Stay type</span><strong>{{ doc.booking_arrangement | e }}</strong></div>
+                    <div class="wb-fact"><span>Property</span><strong>{{ doc.property_type | e }}</strong></div>
+                </div>
+                <h2>About this place</h2>
+                <div class="wb-description">{{ doc.description or "The host has not added a description yet." }}</div>
+            </section>
+
+            <section class="wb-section">
+                <h2>What this place offers</h2>
+                <div class="wb-amenities">
+                    {% if doc.select_amenities %}
+                        {% for item in doc.select_amenities %}
+                            {% set amenity_name = frappe.db.get_value("Amenties", item.amenity, "amenity_name") %}
+                            {% if amenity_name %}<span class="wb-amenity">{{ amenity_name | e }}</span>{% endif %}
+                        {% endfor %}
+                    {% else %}
+                        <p class="wb-muted">No amenities listed for this property.</p>
+                    {% endif %}
+                </div>
+            </section>
+
+            <section class="wb-section">
+                <h2>Hosted by</h2>
+                <div class="wb-host">
+                    <div class="wb-host-avatar">{{ (doc.host_name or "H")[:1] | upper | e }}</div>
+                    <div><strong>{{ doc.host_name | e if doc.host_name else "WaterBNB host" }}</strong><div class="wb-muted">Your host</div></div>
+                </div>
+            </section>
+
+            <section class="wb-section">
+                <h2>Where you'll be</h2>
+                <p class="wb-muted">{{ doc.address | e if doc.address else doc.city | e }}</p>
+                {% if doc.latitude and doc.longitude %}
+                <a class="wb-location-link" target="_blank" rel="noopener" href="https://www.openstreetmap.org/?mlat={{ doc.latitude }}&mlon={{ doc.longitude }}#map=15/{{ doc.latitude }}/{{ doc.longitude }}">View location on map ↗</a>
+                {% endif %}
+            </section>
+        </main>
+
+        <aside class="wb-book-card">
+            <div class="wb-book-card-price">₹{{ "{:,.0f}".format(doc.price_per_night or 0) }} <small>/ night</small></div>
+            <div class="wb-book-meta">Price before any additional charges</div>
+            <a
+                href="{% if frappe.session.user == 'Guest' %}/account?redirect-to=%2Fbook-a-rental%2Fnew{% else %}/book-a-rental/new{% endif %}"
+                id="book-property-btn"
+                class="wb-book-button"
+                data-property="{{ doc.route | e }}"
+                data-guest="{% if frappe.session.user == 'Guest' %}1{% else %}0{% endif %}">
+                Book this property
+            </a>
+            <p class="wb-book-note">Your request is sent to the host for confirmation.</p>
+        </aside>
+    </div>
+</div>
+
+<a href="/properties" class="wb-home" aria-label="Explore properties">W</a>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const bookingButton = document.getElementById("book-property-btn");
+
+    if (!bookingButton) return;
+
+    const params = new URLSearchParams();
+
+    // Only pass the property.
+    // Guest selection is intentionally NOT passed.
+    params.set("property", bookingButton.dataset.property);
+
+    const bookingDestination = "/book-a-rental/new?" + params.toString();
+
+    const isGuest = bookingButton.dataset.guest === "1";
+
+    if (isGuest) {
+        bookingButton.href =
+            "/account?redirect-to=" + encodeURIComponent(bookingDestination);
+    } else {
+        bookingButton.href = bookingDestination;
+    }
+});
+</script>
+{% endblock %}
+hoo
