@@ -10,6 +10,8 @@ import {
     rankProperties
 } from "../engine/rentalRanker.js";
 
+import { getCachedData, invalidateAquaCache } from "./aquaDataCache.js";
+
 /**
  * Normalize comparison strings.
  */
@@ -134,7 +136,11 @@ async function enrichListings(listings, batchSize = 6) {
         const results = await Promise.all(
             batch.map(async property => {
                 try {
-                    const amenities = await fetchPropertyAmenities(property.name);
+                    const amenities = await getCachedData(
+                        `amenities:${property.name}`,
+                        () => fetchPropertyAmenities(property.name),
+                        5 * 60 * 1000
+                    );
 
                     return {
                         ...property,
@@ -167,7 +173,7 @@ async function enrichListings(listings, batchSize = 6) {
  * Fetch all public listing pages.
  * Stops safely when the API returns an empty page.
  */
-async function fetchAllListings(pageSize = 20) {
+async function fetchAllListingsFromApi(pageSize = 20) {
     const listings = [];
     let start = 0;
     let hasMore = true;
@@ -204,6 +210,18 @@ async function fetchAllListings(pageSize = 20) {
  * Stage 1:
  * Strict match - all requested filters.
  */
+async function fetchAllListings(pageSize = 20) {
+    return getCachedData(
+        "public-listings",
+        () => fetchAllListingsFromApi(pageSize),
+        60 * 1000
+    );
+}
+
+export function invalidateRentalSearchCache() {
+    invalidateAquaCache();
+}
+
 function getStrictCandidates(properties, filters) {
     return properties.filter(property =>
         matchesNonNegotiables(property, filters) &&

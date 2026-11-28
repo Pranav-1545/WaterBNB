@@ -1,0 +1,645 @@
+.nearby-section {
+    min-width: 0;
+}
+
+.nearby-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+    color: #aab7b1;
+    font-size: 13px;
+}
+
+.nearby-controls select {
+    min-height: 40px;
+    border: 1px solid #3a4540;
+    border-radius: 9px;
+    background: #202925;
+    color: #e5ece9;
+    padding: 0 12px;
+}
+
+.nearby-categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.nearby-categories button {
+    border: 1px solid #3a4540;
+    border-radius: 20px;
+    background: #242d2a;
+    color: #dce6e0;
+    padding: 9px 13px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: background .18s ease, border-color .18s ease;
+}
+
+.nearby-categories button:hover {
+    border-color: #78b995;
+}
+
+.nearby-categories button.active {
+    border-color: #8fc6a5;
+    background: #293c32;
+    color: #bfe5cc;
+}
+
+.nearby-categories button:disabled {
+    opacity: .5;
+    cursor: wait;
+}
+
+/* Search form is portalled below the special requests section. */
+.nearby-search-external {
+    display: flex;
+    gap: 9px;
+    width: 100%;
+    margin-top: 14px;
+}
+
+.nearby-search-external input {
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px solid #3a4540;
+    border-radius: 10px;
+    background: #202925;
+    color: #e5ece9;
+    font-size: 13px;
+    outline: none;
+}
+
+.nearby-search-external input:focus {
+    border-color: #78b995;
+}
+
+.nearby-search-external input::placeholder {
+    color: #83918a;
+}
+
+.nearby-search-external button {
+    min-height: 44px;
+    padding: 0 20px;
+    border: 1px solid #8fc6a5;
+    border-radius: 10px;
+    background: #8fc6a5;
+    color: #142019;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.nearby-search-external button:disabled {
+    opacity: .5;
+    cursor: wait;
+}
+
+.nearby-message {
+    margin: 8px 0 12px;
+    color: #aab7b1;
+    font-size: 13px;
+}
+
+.nearby-error {
+    color: #f0a5a5;
+}
+
+.nearby-unavailable {
+    padding: 18px;
+    border: 1px dashed #46534c;
+    border-radius: 12px;
+    color: #aab7b1;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.nearby-map {
+    position: relative;
+    z-index: 0;
+    width: 100%;
+    height: 390px;
+    overflow: hidden;
+    border: 1px solid #35413b;
+    border-radius: 14px;
+    background: #202925;
+}
+
+.nearby-map .leaflet-container {
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    background: #202925;
+}
+
+.nearby-property-marker,
+.nearby-place-marker {
+    border: 0;
+    background: transparent;
+}
+
+.nearby-property-marker span {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: 2px solid white;
+    border-radius: 50%;
+    background: #397b58;
+    color: white;
+    font-size: 22px;
+    box-shadow: 0 2px 8px #0008;
+}
+
+.nearby-place-marker span {
+    display: block;
+    width: 18px;
+    height: 18px;
+    border: 3px solid white;
+    border-radius: 50%;
+    background: #d48b42;
+    box-shadow: 0 1px 7px #0009;
+    transition: transform .15s ease, background .15s ease;
+}
+
+.nearby-place-marker-selected span {
+    width: 23px;
+    height: 23px;
+    border-width: 4px;
+    background: #16865b;
+    box-shadow: 0 0 0 5px #16865b35, 0 2px 8px #0008;
+}
+
+.nearby-popup {
+    display: grid;
+    gap: 5px;
+    min-width: 150px;
+    color: #26332c;
+}
+
+.nearby-popup strong {
+    font-size: 14px;
+}
+
+.nearby-popup span,
+.nearby-popup small {
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.nearby-popup small {
+    color: #68756e;
+}
+
+.nearby-selection {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin: 14px 0;
+    padding: 13px 15px;
+    border: 1px solid #3b5145;
+    border-radius: 12px;
+    background: #202925;
+}
+
+.nearby-selection-details {
+    display: grid;
+    gap: 4px;
+    min-width: 0;
+}
+
+.nearby-selection-eyebrow {
+    color: #8fc6a5;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+.nearby-selection-details strong {
+    overflow-wrap: anywhere;
+    color: #e5ece9;
+    font-size: 14px;
+}
+
+.nearby-selection-details small {
+    color: #9aa9a1;
+    font-size: 11px;
+}
+
+.nearby-route-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: 0 0 auto;
+}
+
+.nearby-route-actions button {
+    min-height: 35px;
+    padding: 0 11px;
+    border: 1px solid #43534a;
+    border-radius: 8px;
+    background: #29352f;
+    color: #dce6e0;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.nearby-route-actions button.active {
+    border-color: #8fc6a5;
+    background: #31513d;
+    color: #c9f0d5;
+}
+
+.nearby-route-actions button:disabled {
+    opacity: .55;
+    cursor: wait;
+}
+
+.nearby-route-actions .nearby-route-exit {
+    width: 34px;
+    padding: 0;
+    color: #c1ccc5;
+}
+
+.nearby-route-summary {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin: 0 0 12px;
+    padding: 13px 15px;
+    border: 1px solid #31513d;
+    border-radius: 11px;
+    background: #1e2d25;
+}
+
+.nearby-route-summary > div {
+    display: grid;
+    gap: 4px;
+}
+
+.nearby-route-summary span {
+    color: #91a69a;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.nearby-route-summary strong {
+    color: #c9f0d5;
+    font-size: 17px;
+}
+
+.nearby-route-summary small {
+    margin-left: auto;
+    color: #91a69a;
+    font-size: 11px;
+}
+
+.nearby-map-hint {
+    margin: 10px 0 0;
+    color: #aab7b1;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.nearby-attribution {
+    margin: 8px 0 0;
+    color: #7f8c85;
+    font-size: 10px;
+}
+
+@media (max-width: 600px) {
+    .nearby-map {
+        height: 310px;
+    }
+
+    .nearby-controls {
+        justify-content: space-between;
+    }
+
+    .nearby-categories button {
+        padding: 8px 10px;
+    }
+
+    .nearby-selection {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .nearby-route-actions {
+        width: 100%;
+    }
+
+    .nearby-route-actions button:not(.nearby-route-exit) {
+        flex: 1;
+    }
+
+    .nearby-route-summary {
+        flex-wrap: wrap;
+        gap: 16px 24px;
+    }
+
+    .nearby-route-summary small {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .nearby-search-external button {
+        padding-inline: 14px;
+    }
+}
+
+.nearby-autocomplete {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+}
+
+.nearby-autocomplete input {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.nearby-suggestions {
+    position: absolute;
+    z-index: 2000;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    max-height: 320px;
+    overflow-y: auto;
+    border: 1px solid #287d70;
+    border-radius: 12px;
+    background: #080e0c;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, .7);
+}
+
+.nearby-suggestion {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 12px 14px;
+    border: 0;
+    border-bottom: 1px solid #1c3932;
+    background: #080e0c;
+    color: #55d6bd;
+    text-align: left;
+    cursor: pointer;
+}
+
+.nearby-suggestion:hover {
+    background: #12352e;
+}
+
+.nearby-suggestion-info {
+    display: grid;
+    gap: 4px;
+    min-width: 0;
+}
+
+.nearby-suggestion-info strong {
+    color: #70ead2;
+    font-size: 13px;
+}
+
+.nearby-suggestion-info small,
+.nearby-suggestion-status {
+    color: #a0cfc4;
+    font-size: 11px;
+}
+
+.nearby-suggestion-icon,
+.nearby-suggestion-arrow {
+    color: #70ead2;
+}
+
+.nearby-suggestion-status {
+    padding: 14px;
+}
+
+.nearby-selected-address {
+    display: block;
+    max-width: 560px;
+    color: #70cbb8 !important;
+    font-size: 12px !important;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.nearby-selection-details {
+    flex: 1;
+}
+
+.nearby-map .leaflet-popup-content-wrapper,
+.nearby-map .leaflet-popup-tip {
+    background: #080e0c !important;
+}
+
+.nearby-map .leaflet-popup-content-wrapper {
+    border: 1px solid #287d70;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, .65);
+}
+
+.nearby-map .leaflet-popup-content,
+.nearby-map .leaflet-popup-content span {
+    color: #70d9c4 !important;
+}
+
+.nearby-map .leaflet-popup-content strong {
+    color: #8af0da !important;
+    background: #123b34;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+.nearby-map .leaflet-popup-content small {
+    color: #a0cfc4 !important;
+}
+
+.nearby-map .leaflet-popup-close-button {
+    color: #70ead2 !important;
+}
+
+/* =====================================================
+   WATERBNB — LOCATION AUTOCOMPLETE REDESIGN
+   ===================================================== */
+
+.nearby-search-external {
+    position: relative;
+    z-index: 30;
+}
+
+.nearby-autocomplete {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+}
+
+.nearby-autocomplete input {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Dropdown surface */
+.nearby-autocomplete .nearby-suggestions {
+    position: absolute;
+    z-index: 3000;
+    top: calc(100% + 9px);
+    left: 0;
+    right: 0;
+    max-height: 340px;
+    overflow-y: auto;
+    padding: 6px;
+    border: 1px solid #29483f;
+    border-radius: 14px;
+    background: #0b1210 !important;
+    box-shadow: 0 18px 45px rgba(0, 0, 0, .65);
+    scrollbar-width: thin;
+    scrollbar-color: #426b5e #101a16;
+}
+
+/* Individual suggestion */
+.nearby-autocomplete .nearby-suggestion {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    width: 100%;
+    min-height: 67px;
+    margin: 0;
+    padding: 11px 13px;
+    border: 0 !important;
+    border-bottom: 1px solid #1c2c26 !important;
+    border-radius: 9px !important;
+    background: transparent !important;
+    color: #e5f0eb !important;
+    text-align: left;
+    cursor: pointer;
+    transition: background .16s ease, transform .16s ease;
+}
+
+.nearby-autocomplete .nearby-suggestion:last-child {
+    border-bottom: 0 !important;
+}
+
+.nearby-autocomplete .nearby-suggestion:hover,
+.nearby-autocomplete .nearby-suggestion:focus-visible {
+    background: #14251f !important;
+    outline: none;
+}
+
+.nearby-autocomplete .nearby-suggestion:active {
+    background: #19332a !important;
+}
+
+/* Location icon */
+.nearby-autocomplete .nearby-suggestion-icon {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+    border: 1px solid #285548;
+    border-radius: 11px;
+    background: #10251e !important;
+    color: #70d9bd !important;
+    font-size: 19px;
+}
+
+/* Text hierarchy */
+.nearby-autocomplete .nearby-suggestion-info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.nearby-autocomplete .nearby-suggestion-info strong {
+    display: block;
+    overflow: hidden;
+    color: #edf5f1 !important;
+    font-size: 13px;
+    font-weight: 650;
+    line-height: 1.4;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.nearby-autocomplete .nearby-suggestion-info small {
+    display: block;
+    overflow: hidden;
+    color: #8fa99e !important;
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.45;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Right-side indicator */
+.nearby-autocomplete .nearby-suggestion-arrow {
+    flex: 0 0 auto;
+    margin-left: auto;
+    color: #5fc9aa !important;
+    font-size: 16px;
+    opacity: .65;
+    transition: opacity .16s ease, transform .16s ease;
+}
+
+.nearby-autocomplete .nearby-suggestion:hover .nearby-suggestion-arrow {
+    transform: translate(2px, -2px);
+    opacity: 1;
+}
+
+/* Loading and empty states */
+.nearby-autocomplete .nearby-suggestion-status {
+    padding: 20px 14px;
+    color: #9bb6aa !important;
+    font-size: 12px;
+    text-align: center;
+}
+
+/* Scrollbar */
+.nearby-autocomplete .nearby-suggestions::-webkit-scrollbar {
+    width: 6px;
+}
+
+.nearby-autocomplete .nearby-suggestions::-webkit-scrollbar-track {
+    background: #101a16;
+    border-radius: 8px;
+}
+
+.nearby-autocomplete .nearby-suggestions::-webkit-scrollbar-thumb {
+    background: #426b5e;
+    border-radius: 8px;
+}
+
+/* Search button should not affect suggestion rows */
+.nearby-search-external > button {
+    flex: 0 0 auto;
+    min-width: 105px;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .nearby-autocomplete .nearby-suggestions {
+        max-height: 280px;
+    }
+
+    .nearby-autocomplete .nearby-suggestion {
+        min-height: 62px;
+        padding: 10px;
+    }
+
+    .nearby-search-external > button {
+        min-width: 78px;
+        padding-inline: 12px;
+    }
+}

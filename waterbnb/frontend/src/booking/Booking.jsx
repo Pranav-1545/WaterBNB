@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import Calendar from "./Calendar";
+import NearbyPlacesMap from "../components/nearby-places/NearbyPlacesMap";
 import "./Booking.css";
 
 const PROPERTY_API =
@@ -633,6 +634,8 @@ export default function Booking() {
         </p>
     </div>
 </section>
+
+
                     {/* CALENDAR */}
 
 <section className="booking-section">
@@ -804,7 +807,11 @@ export default function Booking() {
                                 placeholder="Tell your host anything they should know..."
                                 rows={4}
                             />
+
+                            <div id="nearby-search-slot" />
                         </section>
+
+                        <NearbyPlacesMap property={property} />
                     </main>
 
             {/* PRICE SUMMARY */}
