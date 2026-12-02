@@ -25,6 +25,8 @@ import {
     AlertCircle,
     Plug,
     Star,
+    Pencil,
+    Save,
 } from "lucide-react";
 
 import {
@@ -560,6 +562,7 @@ export default function App() {
     const [error, setError] = useState("");
 
     const [actionLoading, setActionLoading] = useState("");
+    const [loadingMoreBookings, setLoadingMoreBookings] = useState(false);
 
     const [search, setSearch] = useState("");
 
@@ -632,7 +635,30 @@ export default function App() {
                 "get_host_dashboard"
             );
 
-            setData(result);
+            setData((previous) => {
+                if (!previous || !silent) return result;
+
+                const previousBookings = previous.bookings || [];
+                const refreshedBookings = result.bookings || [];
+                const refreshedNames = new Set(
+                    refreshedBookings.map((booking) => booking.name)
+                );
+
+                const olderLoadedBookings = previousBookings.filter(
+                    (booking) => !refreshedNames.has(booking.name)
+                );
+
+                return {
+                    ...result,
+                    bookings: [
+                        ...refreshedBookings,
+                        ...olderLoadedBookings
+                    ],
+                    bookings_has_more:
+                        refreshedBookings.length + olderLoadedBookings.length
+                        < (result.bookings_total ?? previousBookings.length)
+                };
+            });
 
         } catch (err) {
             console.error("Host dashboard refresh failed:", err);
@@ -658,6 +684,47 @@ export default function App() {
 
         return () => window.clearInterval(refreshInterval);
     }, []);
+
+    async function loadMoreBookings() {
+        if (loadingMoreBookings) return;
+
+        const currentCount = data?.bookings?.length || 0;
+        setLoadingMoreBookings(true);
+
+        try {
+            const result = await frappeCall("get_host_bookings_page", {
+                start: currentCount,
+                page_length: 50
+            });
+
+            setData((previous) => {
+                if (!previous) return previous;
+
+                const existing = previous.bookings || [];
+                const existingNames = new Set(
+                    existing.map((booking) => booking.name)
+                );
+
+                const additional = (result?.bookings || []).filter(
+                    (booking) => !existingNames.has(booking.name)
+                );
+
+                const combined = [...existing, ...additional];
+
+                return {
+                    ...previous,
+                    bookings: combined,
+                    bookings_total: result?.total ?? previous.bookings_total,
+                    bookings_has_more: Boolean(result?.has_more)
+                };
+            });
+        } catch (err) {
+            console.error("Could not load more bookings:", err);
+            setNotice(err?.message || "Could not load more bookings.");
+        } finally {
+            setLoadingMoreBookings(false);
+        }
+    }
 
     // ----------------------------------------------
     // BOOKING ACTIONS
@@ -1050,12 +1117,18 @@ export default function App() {
                                     properties={filteredProperties}
                                     search={search}
                                     setSearch={setSearch}
+                                    onRefresh={loadDashboard}
                                 />
                             )}
 
                             {activePage === "bookings" && (
                                 <BookingsPage
                                     bookings={bookings}
+                                    totalBookings={data?.bookings_total ?? bookings.length}
+                                    hasMoreBookings={Boolean(data?.bookings_has_more)}
+                                    loadingMore={loadingMoreBookings}
+                                    onLoadMore={loadMoreBookings}
+                                    pendingCount={stats.pending_bookings || 0}
                                     actionLoading={actionLoading}
                                     onAction={handleBookingAction}
                                 />
@@ -1592,135 +1665,623 @@ function BookingTable({
 function PropertiesPage({
     properties,
     search,
-    setSearch
+    setSearch,
+    onRefresh
 }) {
+    const [editing, setEditing] = useState("");
+    const [form, setForm] = useState(null);
+    const [options, setOptions] = useState({});
+    const [loading, setLoading] = useState(false);
+    const [saving, setSaving] = useState(false);
+    const [uploadingPhotos, setUploadingPhotos] = useState(false);
+    const [error, setError] = useState("");
+    const [notice, setNotice] = useState("");
+
+    function updateField(field, value) {
+        setForm((current) => ({ ...current, [field]: value }));
+    }
+
+    function descriptionToText(value) {
+        const doc = new DOMParser().parseFromString(
+            String(value || ""),
+            "text/html"
+        );
+
+        doc.querySelectorAll("br").forEach((element) => {
+            element.replaceWith("\\n");
+        });
+
+        doc.querySelectorAll("p, div, li").forEach((element) => {
+            element.append("\\n");
+        });
+
+        return (doc.body.textContent || "")
+            .replace(/\\n{3,}/g, "\\n\\n")
+            .trim();
+    }
+
+    function descriptionToHtml(value) {
+        const escapeHtml = (text) =>
+            String(text)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+
+        return String(value || "")
+            .split(/\\n\\s*\\n/)
+            .map((paragraph) => {
+                const lines = paragraph
+                    .split("\\n")
+                    .map(escapeHtml)
+                    .join("<br>");
+                return lines ? `<p>${lines}</p>` : "";
+            })
+            .join("");
+    }
+
+    async function openEditor(propertyName) {
+        if (editing === propertyName) {
+            setEditing("");
+            setForm(null);
+            setError("");
+            return;
+        }
+
+        setEditing(propertyName);
+        setForm(null);
+        setError("");
+        setNotice("");
+        setLoading(true);
+
+        try {
+            const result = await frappeCall("get_my_property_details", {
+                property_name: propertyName
+            });
+
+            setForm({
+                ...result.property,
+                photos: Array.isArray(result.property.photos)
+                    ? result.property.photos
+                    : [],
+                description: descriptionToText(result.property.description)
+            });
+            setOptions(result.options || {});
+        } catch (err) {
+            console.error("Property editor loading failed:", err);
+            setError(err?.message || "Could not load property details.");
+        } finally {
+            setLoading(false);
+        }
+    }
+
+    async function uploadPropertyImage(file, fieldname = "") {
+        const body = new FormData();
+        body.append("file", file);
+        body.append("doctype", "Property Listing");
+        body.append("docname", editing);
+        body.append("is_private", "0");
+
+        if (fieldname) {
+            body.append("fieldname", fieldname);
+        }
+
+        const response = await fetch("/api/method/upload_file", {
+            method: "POST",
+            body,
+            credentials: "same-origin",
+            headers: {
+                "X-Frappe-CSRF-Token": window.frappe?.csrf_token || ""
+            }
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || result.exc || !result.message?.file_url) {
+            throw new Error(
+                result._server_messages
+                    ? JSON.parse(result._server_messages).join(", ")
+                    : "Image upload failed."
+            );
+        }
+
+        return result.message.file_url;
+    }
+
+    async function handleCoverUpload(event) {
+        const file = event.target.files?.[0];
+        event.target.value = "";
+        if (!file || !editing) return;
+
+        if (!file.type.startsWith("image/")) {
+            setError("Please select an image file.");
+            return;
+        }
+
+        setUploadingPhotos(true);
+        setError("");
+
+        try {
+            const url = await uploadPropertyImage(file, "cover_image");
+            updateField("cover_image", url);
+        } catch (err) {
+            console.error(err);
+            setError(err.message || "Could not upload cover image.");
+        } finally {
+            setUploadingPhotos(false);
+        }
+    }
+
+    async function handleAdditionalPhotos(event) {
+        const files = Array.from(event.target.files || []);
+        event.target.value = "";
+        if (!files.length || !editing) return;
+
+        const existing = form.photos || [];
+        const remaining = 5 - existing.length;
+
+        if (remaining <= 0) {
+            setError("You can add a maximum of 5 additional photos.");
+            return;
+        }
+
+        if (files.length > remaining) {
+            setError(`You can add only ${remaining} more photo(s).`);
+            return;
+        }
+
+        if (files.some((file) => !file.type.startsWith("image/"))) {
+            setError("Please select image files only.");
+            return;
+        }
+
+        setUploadingPhotos(true);
+        setError("");
+
+        try {
+            const uploaded = [];
+
+            for (const file of files) {
+                const url = await uploadPropertyImage(file);
+                uploaded.push(url);
+            }
+
+            updateField("photos", [...existing, ...uploaded]);
+        } catch (err) {
+            console.error(err);
+            setError(err.message || "Could not upload additional photos.");
+        } finally {
+            setUploadingPhotos(false);
+        }
+    }
+
+    async function saveProperty() {
+        if (!form || !editing) return;
+
+        setSaving(true);
+        setError("");
+        setNotice("");
+
+        try {
+            const payload = {
+                ...form,
+                description: descriptionToHtml(form.description),
+                price_per_night: Number(form.price_per_night),
+                maximum_capacity: Number(form.maximum_capacity),
+                latitude: form.latitude === "" ? null : form.latitude,
+                longitude: form.longitude === "" ? null : form.longitude,
+            };
+
+            await frappeCall("update_my_property", {
+                property_name: editing,
+                values: JSON.stringify(payload)
+            });
+
+            setNotice("Property updated successfully.");
+            setEditing("");
+            setForm(null);
+            await onRefresh?.(true);
+        } catch (err) {
+            console.error("Property update failed:", err);
+            setError(err?.message || "Could not save property changes.");
+        } finally {
+            setSaving(false);
+        }
+    }
+
+    const input = (label, field, type = "text") => (
+        <label className="property-edit-field" key={field}>
+            <span>{label}</span>
+            <input
+                type={type}
+                value={form?.[field] ?? ""}
+                onChange={(event) => updateField(field, event.target.value)}
+            />
+        </label>
+    );
+
+    const select = (label, field, values) => {
+        const isPropertyType = field === "property_type";
+        const isCity = field === "city";
+        const isBookingArrangement = field === "booking_arrangement";
+
+        const customFlag = isPropertyType
+            ? "use_custom_property_type"
+            : isCity
+                ? "use_custom_city"
+                : "use_custom_booking_arrangement";
+
+        const isCustom = isPropertyType || isCity || isBookingArrangement;
+
+        return (
+            <label className="property-edit-field" key={field}>
+                <span>{label}</span>
+                <select
+                    value={
+                        isCustom && form?.[customFlag]
+                            ? "Other"
+                            : form?.[field] || ""
+                    }
+                    onChange={(event) => {
+                        const value = event.target.value;
+
+                        if (isPropertyType || isCity || isBookingArrangement) {
+                            const customField = isPropertyType
+                                ? "custom_property_type"
+                                : isCity
+                                    ? "custom_city"
+                                    : "custom_booking_arrangement";
+
+                            setForm((current) => ({
+                                ...current,
+                                [field]: value === "Other"
+                                    ? (isBookingArrangement ? "Other" : "")
+                                    : value,
+                                [customFlag]: value === "Other" ? 1 : 0,
+                                [customField]: value === "Other"
+                                    ? current[customField]
+                                    : ""
+                            }));
+                        } else {
+                            updateField(field, value);
+                        }
+                    }}
+                >
+                    <option value="">Select {label.toLowerCase()}</option>
+                    {(values || []).map((item) => {
+                        const value = typeof item === "string" ? item : item.name;
+                        const display = typeof item === "string"
+                            ? item
+                            : item.city_name || item.locality_name || item.name;
+
+                        return (
+                            <option key={value} value={value}>{display}</option>
+                        );
+                    })}
+                    {isCustom && <option value="Other">Other</option>}
+                </select>
+            </label>
+        );
+    };
+
     return (
         <>
-
             <div className="welcome-row">
-
                 <div>
                     <h2>Your properties</h2>
-                    <p>
-                        Manage the stays associated with your account.
-                    </p>
+                    <p>Manage the stays associated with your account.</p>
                 </div>
-
             </div>
 
             <div className="toolbar">
-
                 <div className="search-box">
                     <Search size={18} />
-
                     <input
                         value={search}
-                        onChange={(event) =>
-                            setSearch(event.target.value)
-                        }
+                        onChange={(event) => setSearch(event.target.value)}
                         placeholder="Search properties or cities..."
                     />
                 </div>
 
-<button
-    className="add-property-btn"
-    onClick={() => window.location.assign("/becomehost")}
->
-    Add Property
-</button>
-
+                <button
+                    className="add-property-btn"
+                    onClick={() => window.location.assign("/becomehost")}
+                >
+                    Add Property
+                </button>
             </div>
 
-            {properties.length === 0 ? (
+            {notice && <div className="property-edit-notice">{notice}</div>}
 
+            {properties.length === 0 ? (
                 <EmptyState
                     icon={House}
                     title="No properties found"
                     description="Properties assigned to your account will appear here."
                 />
-
             ) : (
-
                 <div className="property-grid">
+                    {properties.map((property) => {
+                        const isEditing = editing === property.name;
 
-                    {properties.map((property) => (
+                        return (
+                            <article className={`property-card ${isEditing ? "property-card-editing" : ""}`} key={property.name}>
+                                <div className="property-image">
+                                    {property.cover_image ? (
+                                        <img src={property.cover_image} alt={property.listing_title} />
+                                    ) : (
+                                        <div className="image-placeholder">
+                                            <House size={30} />
+                                        </div>
+                                    )}
 
-                        <article
-                            className="property-card"
-                            key={property.name}
-                        >
-
-                            <div className="property-image">
-
-                                {property.cover_image ? (
-
-                                    <img
-                                        src={property.cover_image}
-                                        alt={property.listing_title}
-                                    />
-
-                                ) : (
-
-                                    <div className="image-placeholder">
-                                        <House size={30} />
+                                    <div className="image-status">
+                                        <Status
+                                            value={
+                                                property.approve === "Approved"
+                                                    ? property.status
+                                                    : property.approve
+                                            }
+                                        />
                                     </div>
 
+                                    <button
+                                        type="button"
+                                        className="property-edit-icon"
+                                        onClick={() => openEditor(property.name)}
+                                        title={isEditing ? "Close editor" : "Edit property"}
+                                        aria-label={isEditing ? "Close editor" : "Edit property"}
+                                    >
+                                        {isEditing ? <X size={17} /> : <Pencil size={17} />}
+                                    </button>
+                                </div>
+
+                                <div className="property-card-content">
+                                    <div className="property-type">{property.property_type}</div>
+                                    <h3>{property.listing_title}</h3>
+
+                                    <div className="property-location">
+                                        <MapPin size={15} />
+                                        {property.city || "Location not specified"}
+                                    </div>
+
+                                    <div className="property-meta">
+                                        <span>
+                                            <Users size={15} />
+                                            {property.maximum_capacity || 0} guests
+                                        </span>
+                                        <span>
+                                            <BedDouble size={15} />
+                                            {property.booking_arrangement || "Stay"}
+                                        </span>
+                                    </div>
+
+                                    <div className="property-price">
+                                        {currency(property.price_per_night)}
+                                        <span>/ night</span>
+                                    </div>
+                                </div>
+
+                                {isEditing && (
+                                    <div className="property-editor">
+                                        {loading ? (
+                                            <div className="property-editor-loading">
+                                                <RefreshCw className="spin" size={20} />
+                                                Loading property details...
+                                            </div>
+                                        ) : form ? (
+                                            <>
+                                                <div className="property-editor-heading">
+                                                    <div>
+                                                        <h3>Edit property</h3>
+                                                        <p>Changes are saved to your listing.</p>
+                                                    </div>
+                                                </div>
+
+                                                <div className="property-edit-grid">
+                                                    {input("Listing title", "listing_title")}
+                                                    {select("Property type", "property_type", options.property_types)}
+                                                    {form.use_custom_property_type
+                                                        ? input("Specify property type", "custom_property_type")
+                                                        : null}
+                                                    {select("Booking arrangement", "booking_arrangement", [
+                                                        "Entire Place", "Private Room", "Shared Room", "Other"
+                                                    ])}
+                                                    {form.use_custom_booking_arrangement
+                                                        ? input("Specify booking arrangement", "custom_booking_arrangement")
+                                                        : null}
+                                                    {input("Price per night (₹)", "price_per_night", "number")}
+                                                    {input("Maximum guests", "maximum_capacity", "number")}
+                                                    {select("State", "state", options.states)}
+                                                    {select("City", "city", options.cities)}
+                                                    {form.use_custom_city
+                                                        ? input("Specify city", "custom_city")
+                                                        : null}
+                                                    {select("Locality", "locality", options.localities)}
+                                                    {input("Latitude", "latitude", "number")}
+                                                    {input("Longitude", "longitude", "number")}
+
+                                                </div>
+
+                                                <section className="property-photo-editor">
+                                                    <div className="property-photo-section-heading">
+                                                        <div>
+                                                            <h4>Property photos</h4>
+                                                            <p>Choose a cover image and up to 5 additional photos.</p>
+                                                        </div>
+                                                    </div>
+
+                                                    <div className="property-cover-upload">
+                                                        <strong>Cover image</strong>
+                                                        {form.cover_image ? (
+                                                            <div className="property-cover-preview">
+                                                                <img src={form.cover_image} alt="Property cover" />
+                                                                <button
+                                                                    type="button"
+                                                                    onClick={() => updateField("cover_image", "")}
+                                                                    disabled={uploadingPhotos}
+                                                                >
+                                                                    Remove cover
+                                                                </button>
+                                                            </div>
+                                                        ) : (
+                                                            <div className="property-photo-empty">No cover image selected</div>
+                                                        )}
+                                                        <label className="property-upload-button">
+                                                            {uploadingPhotos ? "Uploading..." : "Upload cover image"}
+                                                            <input
+                                                                type="file"
+                                                                accept="image/*"
+                                                                onChange={handleCoverUpload}
+                                                                disabled={uploadingPhotos}
+                                                            />
+                                                        </label>
+                                                    </div>
+
+                                                    <div className="property-additional-upload">
+                                                        <div className="property-photo-section-heading">
+                                                            <strong>Additional photos</strong>
+                                                            <span>{(form.photos || []).length} / 5</span>
+                                                        </div>
+
+                                                        <div className="property-photo-grid">
+                                                            {(form.photos || []).map((url, index) => (
+                                                                <div className="property-photo-item" key={`${url}-${index}`}>
+                                                                    <img src={url} alt={`Property photo ${index + 1}`} />
+                                                                    <button
+                                                                        type="button"
+                                                                        onClick={() => updateField(
+                                                                            "photos",
+                                                                            (form.photos || []).filter((_, i) => i !== index)
+                                                                        )}
+                                                                        disabled={uploadingPhotos}
+                                                                        aria-label={`Remove photo ${index + 1}`}
+                                                                    >
+                                                                        <X size={15} />
+                                                                    </button>
+                                                                </div>
+                                                            ))}
+
+                                                            {(form.photos || []).length < 5 && (
+                                                                <label className="property-photo-add">
+                                                                    <Plus size={22} />
+                                                                    <span>Add photo</span>
+                                                                    <input
+                                                                        type="file"
+                                                                        accept="image/*"
+                                                                        multiple
+                                                                        onChange={handleAdditionalPhotos}
+                                                                        disabled={uploadingPhotos}
+                                                                    />
+                                                                </label>
+                                                            )}
+                                                        </div>
+                                                        {uploadingPhotos && (
+                                                            <p className="property-photo-uploading">
+                                                                <RefreshCw className="spin" size={14} />
+                                                                Uploading image...
+                                                            </p>
+                                                        )}
+                                                    </div>
+                                                </section>
+
+                                                <label className="property-edit-field property-edit-full">
+                                                    <span>Address</span>
+                                                    <textarea
+                                                        rows={2}
+                                                        value={form.address || ""}
+                                                        onChange={(event) => updateField("address", event.target.value)}
+                                                    />
+                                                </label>
+
+                                                <label className="property-edit-field property-edit-full">
+                                                    <span>Description</span>
+                                                    <textarea
+                                                        rows={4}
+                                                        value={form.description || ""}
+                                                        onChange={(event) => updateField("description", event.target.value)}
+                                                    />
+                                                </label>
+
+                                                <div className="property-amenities-editor">
+                                                    <strong>Amenities</strong>
+                                                    <div className="property-amenities-grid">
+                                                        {(options.amenities || []).map((amenity) => (
+                                                            <label key={amenity}>
+                                                                <input
+                                                                    type="checkbox"
+                                                                    checked={(form.amenities || []).includes(amenity)}
+                                                                    onChange={(event) => {
+                                                                        const current = form.amenities || [];
+                                                                        updateField(
+                                                                            "amenities",
+                                                                            event.target.checked
+                                                                                ? [...current, amenity]
+                                                                                : current.filter((item) => item !== amenity)
+                                                                        );
+                                                                    }}
+                                                                />
+                                                                {amenity}
+                                                            </label>
+                                                        ))}
+                                                    </div>
+                                                </div>
+
+                                                <label className="property-edit-field property-edit-full">
+                                                    <span>Other amenities</span>
+                                                    <textarea
+                                                        rows={2}
+                                                        value={form.custom_amenities || ""}
+                                                        onChange={(event) => updateField("custom_amenities", event.target.value)}
+                                                    />
+                                                </label>
+
+                                                {error && <div className="property-edit-error">{error}</div>}
+
+                                                <div className="property-editor-actions">
+                                                    <button
+                                                        type="button"
+                                                        className="property-cancel-btn"
+                                                        onClick={() => {
+                                                            setEditing("");
+                                                            setForm(null);
+                                                            setError("");
+                                                        }}
+                                                        disabled={saving}
+                                                    >
+                                                        Cancel
+                                                    </button>
+                                                    <button
+                                                        type="button"
+                                                        className="property-save-btn"
+                                                        onClick={saveProperty}
+                                                        disabled={saving}
+                                                    >
+                                                        <Save size={16} />
+                                                        {saving ? "Saving..." : "Save changes"}
+                                                    </button>
+                                                </div>
+                                            </>
+                                        ) : (
+                                            <>
+                                                {error && <div className="property-edit-error">{error}</div>}
+                                                <button
+                                                    type="button"
+                                                    className="property-cancel-btn"
+                                                    onClick={() => setEditing("")}
+                                                >
+                                                    Close
+                                                </button>
+                                            </>
+                                        )}
+                                    </div>
                                 )}
-
-                                <div className="image-status">
-                                    <Status
-                                        value={
-                                            property.approve === "Approved"
-                                                ? property.status
-                                                : property.approve
-                                        }
-                                    />
-                                </div>
-
-                            </div>
-
-                            <div className="property-card-content">
-
-                                <div className="property-type">
-                                    {property.property_type}
-                                </div>
-
-                                <h3>{property.listing_title}</h3>
-
-                                <div className="property-location">
-                                    <MapPin size={15} />
-                                    {property.city || "Location not specified"}
-                                </div>
-
-                                <div className="property-meta">
-
-                                    <span>
-                                        <Users size={15} />
-                                        {property.maximum_capacity || 0} guests
-                                    </span>
-
-                                    <span>
-                                        <BedDouble size={15} />
-                                        {property.booking_arrangement || "Stay"}
-                                    </span>
-
-                                </div>
-
-                                <div className="property-price">
-                                    {currency(property.price_per_night)}
-                                    <span>/ night</span>
-                                </div>
-
-                            </div>
-
-                        </article>
-
-                    ))}
-
+                            </article>
+                        );
+                    })}
                 </div>
-
             )}
-
         </>
     );
 }
@@ -1731,6 +2292,11 @@ function PropertiesPage({
 
 function BookingsPage({
     bookings,
+    totalBookings,
+    hasMoreBookings,
+    loadingMore,
+    onLoadMore,
+    pendingCount,
     actionLoading,
     onAction
 }) {
@@ -1753,74 +2319,66 @@ function BookingsPage({
 
     return (
         <>
-
             <div className="welcome-row">
-
                 <div>
                     <h2>Booking management</h2>
-                    <p>
-                        Review guest reservations and manage their status.
-                    </p>
+                    <p>Review guest reservations and manage their status.</p>
                 </div>
-
             </div>
 
             <div className="filter-tabs">
-
                 {filters.map((status) => (
-
                     <button
                         key={status}
-                        className={
-                            filter === status ? "selected" : ""
-                        }
+                        className={filter === status ? "selected" : ""}
                         onClick={() => setFilter(status)}
                     >
                         {status}
-
                         {status === "Pending" && (
-                            <span>
-                                {
-                                    bookings.filter(
-                                        (b) => b.status === "Pending"
-                                    ).length
-                                }
-                            </span>
+                            <span>{pendingCount}</span>
                         )}
-
                     </button>
-
                 ))}
-
             </div>
 
             <section className="panel bookings-panel">
-
                 {filtered.length === 0 ? (
-
                     <EmptyState
                         icon={CalendarDays}
                         title="No bookings here"
                         description="There are no bookings matching this filter."
                     />
-
                 ) : (
-
                     <BookingTable
                         bookings={filtered}
                         actionLoading={actionLoading}
                         onAction={onAction}
                     />
-
                 )}
 
-            </section>
+                <div className="bookings-pagination">
+                    <span>
+                        Showing {bookings.length} of {totalBookings} bookings
+                    </span>
 
+                    {hasMoreBookings && (
+                        <button
+                            type="button"
+                            className="load-more-bookings"
+                            onClick={onLoadMore}
+                            disabled={loadingMore}
+                        >
+                            {loadingMore ? "Loading..." : "Load 50 more"}
+                        </button>
+                    )}
+                </div>
+            </section>
         </>
     );
 }
 
 // --------------------------------------------------
+
 // REPORTS PAGE
 // --------------------------------------------------
 

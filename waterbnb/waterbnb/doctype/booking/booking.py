@@ -1098,7 +1098,7 @@ def get_host_dashboard():
                 "creation"
             ],
             order_by="creation desc",
-            limit_page_length=100
+            limit_page_length=50
         )
 
     property_titles = {
@@ -1112,29 +1112,58 @@ def get_host_dashboard():
             booking.property
         )
 
-    pending_count = sum(
-        1 for booking in bookings
-        if booking.status == "Pending"
+
+    bookings_total = (
+        frappe.db.count(
+            "Booking",
+            filters={"property": ["in", property_names]}
+        )
+        if property_names else 0
     )
 
-    approved_count = sum(
-        1 for booking in bookings
-        if booking.status == "Approved"
-    )
 
-    revenue = sum(
-        (booking.total_amount or 0)
-        for booking in bookings
-        if booking.status in ("Approved", "Completed")
-    )
+    if property_names:
+        pending_count = frappe.db.count(
+            "Booking",
+            filters={
+                "property": ["in", property_names],
+                "status": "Pending"
+            }
+        )
+
+        approved_count = frappe.db.count(
+            "Booking",
+            filters={
+                "property": ["in", property_names],
+                "status": "Approved"
+            }
+        )
+
+        revenue_result = frappe.db.sql(
+            """
+            SELECT COALESCE(SUM(total_amount), 0) AS revenue
+            FROM `tabBooking`
+            WHERE property IN %(property_names)s
+              AND status IN ('Approved', 'Completed')
+            """,
+            {"property_names": tuple(property_names)},
+            as_dict=True
+        )
+        revenue = revenue_result[0].revenue if revenue_result else 0
+    else:
+        pending_count = 0
+        approved_count = 0
+        revenue = 0
 
     return {
         "user": user,
         "properties": properties,
         "bookings": bookings,
+        "bookings_total": bookings_total,
+        "bookings_has_more": len(bookings) < bookings_total,
         "stats": {
             "total_properties": len(properties),
-            "total_bookings": len(bookings),
+            "total_bookings": bookings_total,
             "pending_bookings": pending_count,
             "approved_bookings": approved_count,
             "revenue": revenue
@@ -1210,4 +1239,336 @@ def respond_to_booking(booking_name, decision):
         "booking": booking.name,
         "previous_status": current_status,
         "status": booking.status
+    }
+
+# --------------------------------------------------
+# HOST PROPERTY INLINE EDITOR
+# --------------------------------------------------
+
+@frappe.whitelist()
+def get_my_property_details(property_name):
+    """Return a property and editor options only if the user owns it."""
+
+    user = frappe.session.user
+
+    if user == "Guest":
+        frappe.throw("Please log in to edit your property.", frappe.PermissionError)
+
+    if property_name not in _get_host_property_names(user):
+        frappe.throw("You are not allowed to edit this property.", frappe.PermissionError)
+
+    doc = frappe.get_doc("Property Listing", property_name)
+
+    try:
+        stored_photos = frappe.parse_json(doc.uploaded_photo_json or "[]")
+    except Exception:
+        stored_photos = []
+
+    if isinstance(stored_photos, dict):
+        stored_photos = stored_photos.get("photos", [])
+
+    stored_photos = [
+        item.get("file_url") or item.get("url")
+        if isinstance(item, dict) else item
+        for item in (stored_photos or [])
+    ]
+    stored_photos = [url for url in stored_photos if url]
+
+    return {
+        "property": {
+            "name": doc.name,
+            "listing_title": doc.listing_title or "",
+            "description": doc.description or "",
+            "property_type": doc.property_type or "",
+            "custom_property_type": doc.custom_property_type or "",
+            "use_custom_property_type": doc.use_custom_property_type or 0,
+            "booking_arrangement": doc.booking_arrangement or "",
+            "custom_booking_arrangement": doc.custom_booking_arrangement or "",
+            "use_custom_booking_arrangement": doc.use_custom_booking_arrangement or 0,
+            "address": doc.address or "",
+            "state": doc.state or "",
+            "city": doc.city or "",
+            "custom_city": doc.custom_city or "",
+            "use_custom_city": doc.use_custom_city or 0,
+            "locality": doc.locality or "",
+            "latitude": doc.latitude,
+            "longitude": doc.longitude,
+            "price_per_night": doc.price_per_night or 0,
+            "maximum_capacity": doc.maximum_capacity or 1,
+            "cover_image": doc.cover_image or "",
+            "photos": stored_photos[:5],
+            "custom_amenities": doc.custom_amenities or "",
+            "amenities": [
+                row.amenity for row in doc.select_amenities if row.amenity
+            ],
+        },
+        "options": {
+            "property_types": frappe.get_all(
+                "Property Type", pluck="name", order_by="name asc"
+            ),
+            "states": frappe.get_all(
+                "State", pluck="name", order_by="name asc"
+            ),
+            "cities": frappe.get_all(
+                "City",
+                filters={"is_active": 1},
+                fields=["name", "city_name"],
+                order_by="city_name asc"
+            ),
+            "localities": frappe.get_all(
+                "Locality",
+                fields=["name", "locality_name"],
+                order_by="locality_name asc"
+            ),
+            "amenities": frappe.get_all(
+                "Amenties", pluck="name", order_by="name asc"
+            ),
+        },
+    }
+
+
+@frappe.whitelist()
+def update_my_property(property_name, values):
+    """Update a controlled set of fields after verifying property ownership."""
+
+    import json
+
+    user = frappe.session.user
+
+    if user == "Guest":
+        frappe.throw("Please log in to edit your property.", frappe.PermissionError)
+
+    if property_name not in _get_host_property_names(user):
+        frappe.throw("You are not allowed to edit this property.", frappe.PermissionError)
+
+    if isinstance(values, str):
+        try:
+            values = json.loads(values)
+        except (TypeError, ValueError):
+            frappe.throw("Invalid property data.")
+
+    if not isinstance(values, dict):
+        frappe.throw("Invalid property data.")
+
+    allowed_fields = {
+        "listing_title",
+        "description",
+        "property_type",
+        "custom_property_type",
+        "use_custom_property_type",
+        "booking_arrangement",
+        "custom_booking_arrangement",
+        "use_custom_booking_arrangement",
+        "address",
+        "state",
+        "city",
+        "custom_city",
+        "use_custom_city",
+        "locality",
+        "latitude",
+        "longitude",
+        "price_per_night",
+        "maximum_capacity",
+        "cover_image",
+        "photos",
+        "custom_amenities",
+        "amenities",
+    }
+
+    unexpected = set(values) - allowed_fields
+    if unexpected:
+        frappe.throw("Unsupported fields: " + ", ".join(sorted(unexpected)))
+
+    doc = frappe.get_doc("Property Listing", property_name)
+
+    text_fields = {
+        "listing_title", "description", "custom_property_type",
+        "custom_booking_arrangement", "address", "custom_city",
+        "cover_image", "custom_amenities",
+    }
+
+    for field in text_fields:
+        if field in values:
+            doc.set(field, values[field] or "")
+
+    link_fields = {
+        "property_type": "Property Type",
+        "state": "State",
+        "city": "City",
+        "locality": "Locality",
+    }
+
+    for field, doctype in link_fields.items():
+        if field in values:
+            value = values[field] or ""
+            if value and not frappe.db.exists(doctype, value):
+                frappe.throw(f"Invalid {field.replace('_', ' ')}: {value}")
+            doc.set(field, value)
+
+    select_fields = {
+        "booking_arrangement": {
+            "Entire Place", "Private Room", "Shared Room", "Other"
+        },
+    }
+
+    for field, allowed in select_fields.items():
+        if field in values:
+            value = values[field] or ""
+            if value and value not in allowed:
+                frappe.throw(f"Invalid {field.replace('_', ' ')}.")
+            doc.set(field, value)
+
+    for field in (
+        "use_custom_property_type",
+        "use_custom_booking_arrangement",
+        "use_custom_city",
+    ):
+        if field in values:
+            doc.set(field, 1 if values[field] else 0)
+
+    if "price_per_night" in values:
+        price = frappe.utils.flt(values["price_per_night"])
+        if price < 0:
+            frappe.throw("Price per night cannot be negative.")
+        doc.price_per_night = price
+
+    if "maximum_capacity" in values:
+        capacity = frappe.utils.cint(values["maximum_capacity"])
+        if capacity < 1:
+            frappe.throw("Maximum capacity must be at least 1.")
+        doc.maximum_capacity = capacity
+
+    for field, minimum, maximum in (
+        ("latitude", -90, 90),
+        ("longitude", -180, 180),
+    ):
+        if field in values:
+            raw = values[field]
+            if raw in (None, ""):
+                doc.set(field, None)
+            else:
+                number = frappe.utils.flt(raw)
+                if not minimum <= number <= maximum:
+                    frappe.throw(f"Invalid {field}.")
+                doc.set(field, number)
+
+    if "photos" in values:
+        photos = values["photos"] or []
+
+        if not isinstance(photos, list):
+            frappe.throw("Invalid property photo list.")
+
+        photos = list(dict.fromkeys(str(url).strip() for url in photos if url))
+
+        if len(photos) > 5:
+            frappe.throw("You can add a maximum of 5 additional photos.")
+
+        for file_url in photos:
+            if not frappe.db.exists(
+                "File",
+                {
+                    "file_url": file_url,
+                    "attached_to_doctype": "Property Listing",
+                    "attached_to_name": property_name,
+                },
+            ):
+                frappe.throw("One or more photos are not attached to this property.")
+
+        doc.uploaded_photo_json = frappe.as_json(photos)
+
+    if "amenities" in values:
+        amenities = values["amenities"] or []
+        if not isinstance(amenities, list):
+            frappe.throw("Invalid amenities list.")
+
+        cleaned = list(dict.fromkeys(
+            str(item).strip() for item in amenities if str(item).strip()
+        ))
+
+        for amenity in cleaned:
+            if not frappe.db.exists("Amenties", amenity):
+                frappe.throw(f"Unknown amenity: {amenity}")
+
+        doc.set("select_amenities", [])
+        for amenity in cleaned:
+            doc.append("select_amenities", {"amenity": amenity})
+
+    # Ownership was explicitly verified above. Do not trust browser permissions
+    # as the authorization boundary for this host-specific operation.
+    doc.save(ignore_permissions=True)
+    frappe.db.commit()
+
+    return {
+        "success": True,
+        "name": doc.name,
+        "listing_title": doc.listing_title,
+        "city": doc.city,
+        "property_type": doc.property_type,
+        "price_per_night": doc.price_per_night,
+        "maximum_capacity": doc.maximum_capacity,
+        "cover_image": doc.cover_image,
+    }
+
+
+@frappe.whitelist()
+def get_host_bookings_page(start=0, page_length=50):
+    """Return a page of bookings belonging to the logged-in host."""
+
+    user = frappe.session.user
+    if user == "Guest":
+        frappe.throw(
+            "Please log in to view bookings.",
+            frappe.PermissionError
+        )
+
+    property_names = _get_host_property_names(user)
+    start = max(0, frappe.utils.cint(start))
+    page_length = min(50, max(1, frappe.utils.cint(page_length) or 50))
+
+    if not property_names:
+        return {"bookings": [], "total": 0, "has_more": False}
+
+    filters = {"property": ["in", property_names]}
+    total = frappe.db.count("Booking", filters=filters)
+
+    bookings = frappe.get_all(
+        "Booking",
+        filters=filters,
+        fields=[
+            "name",
+            "property",
+            "customer",
+            "number_of_guests",
+            "check_in",
+            "check_in_time",
+            "check_out",
+            "check_out_time",
+            "price_per_night",
+            "total_amount",
+            "status",
+            "creation"
+        ],
+        order_by="creation desc",
+        limit_start=start,
+        limit_page_length=page_length
+    )
+
+    property_rows = frappe.get_all(
+        "Property Listing",
+        filters={"name": ["in", property_names]},
+        fields=["name", "listing_title"]
+    )
+    property_titles = {
+        row.name: row.listing_title for row in property_rows
+    }
+
+    for booking in bookings:
+        booking["property_title"] = property_titles.get(
+            booking.property, booking.property
+        )
+
+    return {
+        "bookings": bookings,
+        "total": total,
+        "has_more": start + len(bookings) < total
     }
